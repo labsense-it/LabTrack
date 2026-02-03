@@ -163,6 +163,74 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
+exports.Prisma.ChemicalScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  casNumber: 'casNumber',
+  category: 'category',
+  hazardClass: 'hazardClass',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ContainerScalarFieldEnum = {
+  id: 'id',
+  barcode: 'barcode',
+  chemicalId: 'chemicalId',
+  lotNumber: 'lotNumber',
+  supplier: 'supplier',
+  receiveDate: 'receiveDate',
+  expiryDate: 'expiryDate',
+  initialAmount: 'initialAmount',
+  currentAmount: 'currentAmount',
+  unit: 'unit',
+  location: 'location',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProjectScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EmployeeScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProjectEmployeeScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  employeeId: 'employeeId',
+  role: 'role',
+  assignedAt: 'assignedAt'
+};
+
+exports.Prisma.UsageLogScalarFieldEnum = {
+  id: 'id',
+  containerId: 'containerId',
+  projectId: 'projectId',
+  employeeId: 'employeeId',
+  amountUsed: 'amountUsed',
+  usageDate: 'usageDate',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -172,14 +240,31 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.ContainerStatus = exports.$Enums.ContainerStatus = {
+  IN_USE: 'IN_USE',
+  EMPTY: 'EMPTY',
+  EXPIRED: 'EXPIRED',
+  QUARANTINE: 'QUARANTINE'
+};
 
+exports.ProjectStatus = exports.$Enums.ProjectStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  ON_HOLD: 'ON_HOLD'
+};
 
 exports.Prisma.ModelName = {
   Post: 'Post',
   Account: 'Account',
   Session: 'Session',
   User: 'User',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  Chemical: 'Chemical',
+  Container: 'Container',
+  Project: 'Project',
+  Employee: 'Employee',
+  ProjectEmployee: 'ProjectEmployee',
+  UsageLog: 'UsageLog'
 };
 
 /**

@@ -38,6 +38,68 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
+/**
+ * Model Chemical
+ * 
+ */
+export type Chemical = $Result.DefaultSelection<Prisma.$ChemicalPayload>
+/**
+ * Model Container
+ * 
+ */
+export type Container = $Result.DefaultSelection<Prisma.$ContainerPayload>
+/**
+ * Model Project
+ * 
+ */
+export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
+/**
+ * Model Employee
+ * 
+ */
+export type Employee = $Result.DefaultSelection<Prisma.$EmployeePayload>
+/**
+ * Model ProjectEmployee
+ * 
+ */
+export type ProjectEmployee = $Result.DefaultSelection<Prisma.$ProjectEmployeePayload>
+/**
+ * Model UsageLog
+ * 
+ */
+export type UsageLog = $Result.DefaultSelection<Prisma.$UsageLogPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const ContainerStatus: {
+  IN_USE: 'IN_USE',
+  EMPTY: 'EMPTY',
+  EXPIRED: 'EXPIRED',
+  QUARANTINE: 'QUARANTINE'
+};
+
+export type ContainerStatus = (typeof ContainerStatus)[keyof typeof ContainerStatus]
+
+
+export const ProjectStatus: {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  ON_HOLD: 'ON_HOLD'
+};
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+}
+
+export type ContainerStatus = $Enums.ContainerStatus
+
+export const ContainerStatus: typeof $Enums.ContainerStatus
+
+export type ProjectStatus = $Enums.ProjectStatus
+
+export const ProjectStatus: typeof $Enums.ProjectStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -206,6 +268,66 @@ export class PrismaClient<
     * ```
     */
   get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chemical`: Exposes CRUD operations for the **Chemical** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Chemicals
+    * const chemicals = await prisma.chemical.findMany()
+    * ```
+    */
+  get chemical(): Prisma.ChemicalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.container`: Exposes CRUD operations for the **Container** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Containers
+    * const containers = await prisma.container.findMany()
+    * ```
+    */
+  get container(): Prisma.ContainerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.project`: Exposes CRUD operations for the **Project** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Projects
+    * const projects = await prisma.project.findMany()
+    * ```
+    */
+  get project(): Prisma.ProjectDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.employee`: Exposes CRUD operations for the **Employee** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Employees
+    * const employees = await prisma.employee.findMany()
+    * ```
+    */
+  get employee(): Prisma.EmployeeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.projectEmployee`: Exposes CRUD operations for the **ProjectEmployee** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProjectEmployees
+    * const projectEmployees = await prisma.projectEmployee.findMany()
+    * ```
+    */
+  get projectEmployee(): Prisma.ProjectEmployeeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.usageLog`: Exposes CRUD operations for the **UsageLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UsageLogs
+    * const usageLogs = await prisma.usageLog.findMany()
+    * ```
+    */
+  get usageLog(): Prisma.UsageLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -651,7 +773,13 @@ export namespace Prisma {
     Account: 'Account',
     Session: 'Session',
     User: 'User',
-    VerificationToken: 'VerificationToken'
+    VerificationToken: 'VerificationToken',
+    Chemical: 'Chemical',
+    Container: 'Container',
+    Project: 'Project',
+    Employee: 'Employee',
+    ProjectEmployee: 'ProjectEmployee',
+    UsageLog: 'UsageLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,7 +798,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "account" | "session" | "user" | "verificationToken"
+      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "chemical" | "container" | "project" | "employee" | "projectEmployee" | "usageLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1044,6 +1172,450 @@ export namespace Prisma {
           }
         }
       }
+      Chemical: {
+        payload: Prisma.$ChemicalPayload<ExtArgs>
+        fields: Prisma.ChemicalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChemicalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChemicalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          findFirst: {
+            args: Prisma.ChemicalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChemicalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          findMany: {
+            args: Prisma.ChemicalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>[]
+          }
+          create: {
+            args: Prisma.ChemicalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          createMany: {
+            args: Prisma.ChemicalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChemicalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>[]
+          }
+          delete: {
+            args: Prisma.ChemicalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          update: {
+            args: Prisma.ChemicalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChemicalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChemicalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChemicalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChemicalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChemicalPayload>
+          }
+          aggregate: {
+            args: Prisma.ChemicalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChemical>
+          }
+          groupBy: {
+            args: Prisma.ChemicalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChemicalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChemicalCountArgs<ExtArgs>
+            result: $Utils.Optional<ChemicalCountAggregateOutputType> | number
+          }
+        }
+      }
+      Container: {
+        payload: Prisma.$ContainerPayload<ExtArgs>
+        fields: Prisma.ContainerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ContainerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ContainerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          findFirst: {
+            args: Prisma.ContainerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ContainerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          findMany: {
+            args: Prisma.ContainerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>[]
+          }
+          create: {
+            args: Prisma.ContainerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          createMany: {
+            args: Prisma.ContainerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ContainerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>[]
+          }
+          delete: {
+            args: Prisma.ContainerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          update: {
+            args: Prisma.ContainerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          deleteMany: {
+            args: Prisma.ContainerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ContainerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ContainerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>[]
+          }
+          upsert: {
+            args: Prisma.ContainerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ContainerPayload>
+          }
+          aggregate: {
+            args: Prisma.ContainerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateContainer>
+          }
+          groupBy: {
+            args: Prisma.ContainerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ContainerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ContainerCountArgs<ExtArgs>
+            result: $Utils.Optional<ContainerCountAggregateOutputType> | number
+          }
+        }
+      }
+      Project: {
+        payload: Prisma.$ProjectPayload<ExtArgs>
+        fields: Prisma.ProjectFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProjectFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProjectFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findFirst: {
+            args: Prisma.ProjectFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProjectFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findMany: {
+            args: Prisma.ProjectFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          create: {
+            args: Prisma.ProjectCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          createMany: {
+            args: Prisma.ProjectCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProjectCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          delete: {
+            args: Prisma.ProjectDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          update: {
+            args: Prisma.ProjectUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProjectDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProjectUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProjectUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProjectUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProject>
+          }
+          groupBy: {
+            args: Prisma.ProjectGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProjectCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectCountAggregateOutputType> | number
+          }
+        }
+      }
+      Employee: {
+        payload: Prisma.$EmployeePayload<ExtArgs>
+        fields: Prisma.EmployeeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmployeeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmployeeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          findFirst: {
+            args: Prisma.EmployeeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmployeeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          findMany: {
+            args: Prisma.EmployeeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          create: {
+            args: Prisma.EmployeeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          createMany: {
+            args: Prisma.EmployeeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmployeeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          delete: {
+            args: Prisma.EmployeeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          update: {
+            args: Prisma.EmployeeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmployeeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmployeeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmployeeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmployeeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          aggregate: {
+            args: Prisma.EmployeeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmployee>
+          }
+          groupBy: {
+            args: Prisma.EmployeeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmployeeCountArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProjectEmployee: {
+        payload: Prisma.$ProjectEmployeePayload<ExtArgs>
+        fields: Prisma.ProjectEmployeeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProjectEmployeeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProjectEmployeeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          findFirst: {
+            args: Prisma.ProjectEmployeeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProjectEmployeeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          findMany: {
+            args: Prisma.ProjectEmployeeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>[]
+          }
+          create: {
+            args: Prisma.ProjectEmployeeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          createMany: {
+            args: Prisma.ProjectEmployeeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProjectEmployeeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>[]
+          }
+          delete: {
+            args: Prisma.ProjectEmployeeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          update: {
+            args: Prisma.ProjectEmployeeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProjectEmployeeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProjectEmployeeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProjectEmployeeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>[]
+          }
+          upsert: {
+            args: Prisma.ProjectEmployeeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectEmployeePayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectEmployeeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProjectEmployee>
+          }
+          groupBy: {
+            args: Prisma.ProjectEmployeeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectEmployeeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProjectEmployeeCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectEmployeeCountAggregateOutputType> | number
+          }
+        }
+      }
+      UsageLog: {
+        payload: Prisma.$UsageLogPayload<ExtArgs>
+        fields: Prisma.UsageLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UsageLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UsageLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          findFirst: {
+            args: Prisma.UsageLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UsageLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          findMany: {
+            args: Prisma.UsageLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>[]
+          }
+          create: {
+            args: Prisma.UsageLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          createMany: {
+            args: Prisma.UsageLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UsageLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>[]
+          }
+          delete: {
+            args: Prisma.UsageLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          update: {
+            args: Prisma.UsageLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.UsageLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UsageLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UsageLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.UsageLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsageLogPayload>
+          }
+          aggregate: {
+            args: Prisma.UsageLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUsageLog>
+          }
+          groupBy: {
+            args: Prisma.UsageLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UsageLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UsageLogCountArgs<ExtArgs>
+            result: $Utils.Optional<UsageLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1145,6 +1717,12 @@ export namespace Prisma {
     session?: SessionOmit
     user?: UserOmit
     verificationToken?: VerificationTokenOmit
+    chemical?: ChemicalOmit
+    container?: ContainerOmit
+    project?: ProjectOmit
+    employee?: EmployeeOmit
+    projectEmployee?: ProjectEmployeeOmit
+    usageLog?: UsageLogOmit
   }
 
   /* Types for Logging */
@@ -1266,6 +1844,148 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountPostsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PostWhereInput
+  }
+
+
+  /**
+   * Count Type ChemicalCountOutputType
+   */
+
+  export type ChemicalCountOutputType = {
+    containers: number
+  }
+
+  export type ChemicalCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    containers?: boolean | ChemicalCountOutputTypeCountContainersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ChemicalCountOutputType without action
+   */
+  export type ChemicalCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChemicalCountOutputType
+     */
+    select?: ChemicalCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ChemicalCountOutputType without action
+   */
+  export type ChemicalCountOutputTypeCountContainersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ContainerWhereInput
+  }
+
+
+  /**
+   * Count Type ContainerCountOutputType
+   */
+
+  export type ContainerCountOutputType = {
+    usageLogs: number
+  }
+
+  export type ContainerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usageLogs?: boolean | ContainerCountOutputTypeCountUsageLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ContainerCountOutputType without action
+   */
+  export type ContainerCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ContainerCountOutputType
+     */
+    select?: ContainerCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ContainerCountOutputType without action
+   */
+  export type ContainerCountOutputTypeCountUsageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsageLogWhereInput
+  }
+
+
+  /**
+   * Count Type ProjectCountOutputType
+   */
+
+  export type ProjectCountOutputType = {
+    employees: number
+    usageLogs: number
+  }
+
+  export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employees?: boolean | ProjectCountOutputTypeCountEmployeesArgs
+    usageLogs?: boolean | ProjectCountOutputTypeCountUsageLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectCountOutputType
+     */
+    select?: ProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountEmployeesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectEmployeeWhereInput
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountUsageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsageLogWhereInput
+  }
+
+
+  /**
+   * Count Type EmployeeCountOutputType
+   */
+
+  export type EmployeeCountOutputType = {
+    projects: number
+    usageLogs: number
+  }
+
+  export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    projects?: boolean | EmployeeCountOutputTypeCountProjectsArgs
+    usageLogs?: boolean | EmployeeCountOutputTypeCountUsageLogsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCountOutputType
+     */
+    select?: EmployeeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectEmployeeWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountUsageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsageLogWhereInput
   }
 
 
@@ -6696,6 +7416,6820 @@ export namespace Prisma {
 
 
   /**
+   * Model Chemical
+   */
+
+  export type AggregateChemical = {
+    _count: ChemicalCountAggregateOutputType | null
+    _min: ChemicalMinAggregateOutputType | null
+    _max: ChemicalMaxAggregateOutputType | null
+  }
+
+  export type ChemicalMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    casNumber: string | null
+    category: string | null
+    hazardClass: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChemicalMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    casNumber: string | null
+    category: string | null
+    hazardClass: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChemicalCountAggregateOutputType = {
+    id: number
+    name: number
+    casNumber: number
+    category: number
+    hazardClass: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChemicalMinAggregateInputType = {
+    id?: true
+    name?: true
+    casNumber?: true
+    category?: true
+    hazardClass?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChemicalMaxAggregateInputType = {
+    id?: true
+    name?: true
+    casNumber?: true
+    category?: true
+    hazardClass?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChemicalCountAggregateInputType = {
+    id?: true
+    name?: true
+    casNumber?: true
+    category?: true
+    hazardClass?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChemicalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Chemical to aggregate.
+     */
+    where?: ChemicalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chemicals to fetch.
+     */
+    orderBy?: ChemicalOrderByWithRelationInput | ChemicalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChemicalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chemicals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chemicals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Chemicals
+    **/
+    _count?: true | ChemicalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChemicalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChemicalMaxAggregateInputType
+  }
+
+  export type GetChemicalAggregateType<T extends ChemicalAggregateArgs> = {
+        [P in keyof T & keyof AggregateChemical]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChemical[P]>
+      : GetScalarType<T[P], AggregateChemical[P]>
+  }
+
+
+
+
+  export type ChemicalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChemicalWhereInput
+    orderBy?: ChemicalOrderByWithAggregationInput | ChemicalOrderByWithAggregationInput[]
+    by: ChemicalScalarFieldEnum[] | ChemicalScalarFieldEnum
+    having?: ChemicalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChemicalCountAggregateInputType | true
+    _min?: ChemicalMinAggregateInputType
+    _max?: ChemicalMaxAggregateInputType
+  }
+
+  export type ChemicalGroupByOutputType = {
+    id: string
+    name: string
+    casNumber: string | null
+    category: string
+    hazardClass: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ChemicalCountAggregateOutputType | null
+    _min: ChemicalMinAggregateOutputType | null
+    _max: ChemicalMaxAggregateOutputType | null
+  }
+
+  type GetChemicalGroupByPayload<T extends ChemicalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChemicalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChemicalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChemicalGroupByOutputType[P]>
+            : GetScalarType<T[P], ChemicalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChemicalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    casNumber?: boolean
+    category?: boolean
+    hazardClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    containers?: boolean | Chemical$containersArgs<ExtArgs>
+    _count?: boolean | ChemicalCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chemical"]>
+
+  export type ChemicalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    casNumber?: boolean
+    category?: boolean
+    hazardClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["chemical"]>
+
+  export type ChemicalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    casNumber?: boolean
+    category?: boolean
+    hazardClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["chemical"]>
+
+  export type ChemicalSelectScalar = {
+    id?: boolean
+    name?: boolean
+    casNumber?: boolean
+    category?: boolean
+    hazardClass?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChemicalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "casNumber" | "category" | "hazardClass" | "createdAt" | "updatedAt", ExtArgs["result"]["chemical"]>
+  export type ChemicalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    containers?: boolean | Chemical$containersArgs<ExtArgs>
+    _count?: boolean | ChemicalCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ChemicalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ChemicalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ChemicalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Chemical"
+    objects: {
+      containers: Prisma.$ContainerPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      casNumber: string | null
+      category: string
+      hazardClass: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chemical"]>
+    composites: {}
+  }
+
+  type ChemicalGetPayload<S extends boolean | null | undefined | ChemicalDefaultArgs> = $Result.GetResult<Prisma.$ChemicalPayload, S>
+
+  type ChemicalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChemicalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChemicalCountAggregateInputType | true
+    }
+
+  export interface ChemicalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Chemical'], meta: { name: 'Chemical' } }
+    /**
+     * Find zero or one Chemical that matches the filter.
+     * @param {ChemicalFindUniqueArgs} args - Arguments to find a Chemical
+     * @example
+     * // Get one Chemical
+     * const chemical = await prisma.chemical.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChemicalFindUniqueArgs>(args: SelectSubset<T, ChemicalFindUniqueArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Chemical that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChemicalFindUniqueOrThrowArgs} args - Arguments to find a Chemical
+     * @example
+     * // Get one Chemical
+     * const chemical = await prisma.chemical.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChemicalFindUniqueOrThrowArgs>(args: SelectSubset<T, ChemicalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Chemical that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalFindFirstArgs} args - Arguments to find a Chemical
+     * @example
+     * // Get one Chemical
+     * const chemical = await prisma.chemical.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChemicalFindFirstArgs>(args?: SelectSubset<T, ChemicalFindFirstArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Chemical that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalFindFirstOrThrowArgs} args - Arguments to find a Chemical
+     * @example
+     * // Get one Chemical
+     * const chemical = await prisma.chemical.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChemicalFindFirstOrThrowArgs>(args?: SelectSubset<T, ChemicalFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Chemicals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Chemicals
+     * const chemicals = await prisma.chemical.findMany()
+     * 
+     * // Get first 10 Chemicals
+     * const chemicals = await prisma.chemical.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chemicalWithIdOnly = await prisma.chemical.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChemicalFindManyArgs>(args?: SelectSubset<T, ChemicalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Chemical.
+     * @param {ChemicalCreateArgs} args - Arguments to create a Chemical.
+     * @example
+     * // Create one Chemical
+     * const Chemical = await prisma.chemical.create({
+     *   data: {
+     *     // ... data to create a Chemical
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChemicalCreateArgs>(args: SelectSubset<T, ChemicalCreateArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Chemicals.
+     * @param {ChemicalCreateManyArgs} args - Arguments to create many Chemicals.
+     * @example
+     * // Create many Chemicals
+     * const chemical = await prisma.chemical.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChemicalCreateManyArgs>(args?: SelectSubset<T, ChemicalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Chemicals and returns the data saved in the database.
+     * @param {ChemicalCreateManyAndReturnArgs} args - Arguments to create many Chemicals.
+     * @example
+     * // Create many Chemicals
+     * const chemical = await prisma.chemical.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Chemicals and only return the `id`
+     * const chemicalWithIdOnly = await prisma.chemical.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChemicalCreateManyAndReturnArgs>(args?: SelectSubset<T, ChemicalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Chemical.
+     * @param {ChemicalDeleteArgs} args - Arguments to delete one Chemical.
+     * @example
+     * // Delete one Chemical
+     * const Chemical = await prisma.chemical.delete({
+     *   where: {
+     *     // ... filter to delete one Chemical
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChemicalDeleteArgs>(args: SelectSubset<T, ChemicalDeleteArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Chemical.
+     * @param {ChemicalUpdateArgs} args - Arguments to update one Chemical.
+     * @example
+     * // Update one Chemical
+     * const chemical = await prisma.chemical.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChemicalUpdateArgs>(args: SelectSubset<T, ChemicalUpdateArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Chemicals.
+     * @param {ChemicalDeleteManyArgs} args - Arguments to filter Chemicals to delete.
+     * @example
+     * // Delete a few Chemicals
+     * const { count } = await prisma.chemical.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChemicalDeleteManyArgs>(args?: SelectSubset<T, ChemicalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Chemicals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Chemicals
+     * const chemical = await prisma.chemical.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChemicalUpdateManyArgs>(args: SelectSubset<T, ChemicalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Chemicals and returns the data updated in the database.
+     * @param {ChemicalUpdateManyAndReturnArgs} args - Arguments to update many Chemicals.
+     * @example
+     * // Update many Chemicals
+     * const chemical = await prisma.chemical.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Chemicals and only return the `id`
+     * const chemicalWithIdOnly = await prisma.chemical.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChemicalUpdateManyAndReturnArgs>(args: SelectSubset<T, ChemicalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Chemical.
+     * @param {ChemicalUpsertArgs} args - Arguments to update or create a Chemical.
+     * @example
+     * // Update or create a Chemical
+     * const chemical = await prisma.chemical.upsert({
+     *   create: {
+     *     // ... data to create a Chemical
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Chemical we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChemicalUpsertArgs>(args: SelectSubset<T, ChemicalUpsertArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Chemicals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalCountArgs} args - Arguments to filter Chemicals to count.
+     * @example
+     * // Count the number of Chemicals
+     * const count = await prisma.chemical.count({
+     *   where: {
+     *     // ... the filter for the Chemicals we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChemicalCountArgs>(
+      args?: Subset<T, ChemicalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChemicalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Chemical.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChemicalAggregateArgs>(args: Subset<T, ChemicalAggregateArgs>): Prisma.PrismaPromise<GetChemicalAggregateType<T>>
+
+    /**
+     * Group by Chemical.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChemicalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChemicalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChemicalGroupByArgs['orderBy'] }
+        : { orderBy?: ChemicalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChemicalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChemicalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Chemical model
+   */
+  readonly fields: ChemicalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Chemical.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChemicalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    containers<T extends Chemical$containersArgs<ExtArgs> = {}>(args?: Subset<T, Chemical$containersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Chemical model
+   */
+  interface ChemicalFieldRefs {
+    readonly id: FieldRef<"Chemical", 'String'>
+    readonly name: FieldRef<"Chemical", 'String'>
+    readonly casNumber: FieldRef<"Chemical", 'String'>
+    readonly category: FieldRef<"Chemical", 'String'>
+    readonly hazardClass: FieldRef<"Chemical", 'String'>
+    readonly createdAt: FieldRef<"Chemical", 'DateTime'>
+    readonly updatedAt: FieldRef<"Chemical", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Chemical findUnique
+   */
+  export type ChemicalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter, which Chemical to fetch.
+     */
+    where: ChemicalWhereUniqueInput
+  }
+
+  /**
+   * Chemical findUniqueOrThrow
+   */
+  export type ChemicalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter, which Chemical to fetch.
+     */
+    where: ChemicalWhereUniqueInput
+  }
+
+  /**
+   * Chemical findFirst
+   */
+  export type ChemicalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter, which Chemical to fetch.
+     */
+    where?: ChemicalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chemicals to fetch.
+     */
+    orderBy?: ChemicalOrderByWithRelationInput | ChemicalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Chemicals.
+     */
+    cursor?: ChemicalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chemicals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chemicals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Chemicals.
+     */
+    distinct?: ChemicalScalarFieldEnum | ChemicalScalarFieldEnum[]
+  }
+
+  /**
+   * Chemical findFirstOrThrow
+   */
+  export type ChemicalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter, which Chemical to fetch.
+     */
+    where?: ChemicalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chemicals to fetch.
+     */
+    orderBy?: ChemicalOrderByWithRelationInput | ChemicalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Chemicals.
+     */
+    cursor?: ChemicalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chemicals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chemicals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Chemicals.
+     */
+    distinct?: ChemicalScalarFieldEnum | ChemicalScalarFieldEnum[]
+  }
+
+  /**
+   * Chemical findMany
+   */
+  export type ChemicalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter, which Chemicals to fetch.
+     */
+    where?: ChemicalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Chemicals to fetch.
+     */
+    orderBy?: ChemicalOrderByWithRelationInput | ChemicalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Chemicals.
+     */
+    cursor?: ChemicalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Chemicals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Chemicals.
+     */
+    skip?: number
+    distinct?: ChemicalScalarFieldEnum | ChemicalScalarFieldEnum[]
+  }
+
+  /**
+   * Chemical create
+   */
+  export type ChemicalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Chemical.
+     */
+    data: XOR<ChemicalCreateInput, ChemicalUncheckedCreateInput>
+  }
+
+  /**
+   * Chemical createMany
+   */
+  export type ChemicalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Chemicals.
+     */
+    data: ChemicalCreateManyInput | ChemicalCreateManyInput[]
+  }
+
+  /**
+   * Chemical createManyAndReturn
+   */
+  export type ChemicalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * The data used to create many Chemicals.
+     */
+    data: ChemicalCreateManyInput | ChemicalCreateManyInput[]
+  }
+
+  /**
+   * Chemical update
+   */
+  export type ChemicalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Chemical.
+     */
+    data: XOR<ChemicalUpdateInput, ChemicalUncheckedUpdateInput>
+    /**
+     * Choose, which Chemical to update.
+     */
+    where: ChemicalWhereUniqueInput
+  }
+
+  /**
+   * Chemical updateMany
+   */
+  export type ChemicalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Chemicals.
+     */
+    data: XOR<ChemicalUpdateManyMutationInput, ChemicalUncheckedUpdateManyInput>
+    /**
+     * Filter which Chemicals to update
+     */
+    where?: ChemicalWhereInput
+    /**
+     * Limit how many Chemicals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Chemical updateManyAndReturn
+   */
+  export type ChemicalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * The data used to update Chemicals.
+     */
+    data: XOR<ChemicalUpdateManyMutationInput, ChemicalUncheckedUpdateManyInput>
+    /**
+     * Filter which Chemicals to update
+     */
+    where?: ChemicalWhereInput
+    /**
+     * Limit how many Chemicals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Chemical upsert
+   */
+  export type ChemicalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Chemical to update in case it exists.
+     */
+    where: ChemicalWhereUniqueInput
+    /**
+     * In case the Chemical found by the `where` argument doesn't exist, create a new Chemical with this data.
+     */
+    create: XOR<ChemicalCreateInput, ChemicalUncheckedCreateInput>
+    /**
+     * In case the Chemical was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChemicalUpdateInput, ChemicalUncheckedUpdateInput>
+  }
+
+  /**
+   * Chemical delete
+   */
+  export type ChemicalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+    /**
+     * Filter which Chemical to delete.
+     */
+    where: ChemicalWhereUniqueInput
+  }
+
+  /**
+   * Chemical deleteMany
+   */
+  export type ChemicalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Chemicals to delete
+     */
+    where?: ChemicalWhereInput
+    /**
+     * Limit how many Chemicals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Chemical.containers
+   */
+  export type Chemical$containersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    where?: ContainerWhereInput
+    orderBy?: ContainerOrderByWithRelationInput | ContainerOrderByWithRelationInput[]
+    cursor?: ContainerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ContainerScalarFieldEnum | ContainerScalarFieldEnum[]
+  }
+
+  /**
+   * Chemical without action
+   */
+  export type ChemicalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chemical
+     */
+    select?: ChemicalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chemical
+     */
+    omit?: ChemicalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChemicalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Container
+   */
+
+  export type AggregateContainer = {
+    _count: ContainerCountAggregateOutputType | null
+    _avg: ContainerAvgAggregateOutputType | null
+    _sum: ContainerSumAggregateOutputType | null
+    _min: ContainerMinAggregateOutputType | null
+    _max: ContainerMaxAggregateOutputType | null
+  }
+
+  export type ContainerAvgAggregateOutputType = {
+    initialAmount: number | null
+    currentAmount: number | null
+  }
+
+  export type ContainerSumAggregateOutputType = {
+    initialAmount: number | null
+    currentAmount: number | null
+  }
+
+  export type ContainerMinAggregateOutputType = {
+    id: string | null
+    barcode: string | null
+    chemicalId: string | null
+    lotNumber: string | null
+    supplier: string | null
+    receiveDate: Date | null
+    expiryDate: Date | null
+    initialAmount: number | null
+    currentAmount: number | null
+    unit: string | null
+    location: string | null
+    status: $Enums.ContainerStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ContainerMaxAggregateOutputType = {
+    id: string | null
+    barcode: string | null
+    chemicalId: string | null
+    lotNumber: string | null
+    supplier: string | null
+    receiveDate: Date | null
+    expiryDate: Date | null
+    initialAmount: number | null
+    currentAmount: number | null
+    unit: string | null
+    location: string | null
+    status: $Enums.ContainerStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ContainerCountAggregateOutputType = {
+    id: number
+    barcode: number
+    chemicalId: number
+    lotNumber: number
+    supplier: number
+    receiveDate: number
+    expiryDate: number
+    initialAmount: number
+    currentAmount: number
+    unit: number
+    location: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ContainerAvgAggregateInputType = {
+    initialAmount?: true
+    currentAmount?: true
+  }
+
+  export type ContainerSumAggregateInputType = {
+    initialAmount?: true
+    currentAmount?: true
+  }
+
+  export type ContainerMinAggregateInputType = {
+    id?: true
+    barcode?: true
+    chemicalId?: true
+    lotNumber?: true
+    supplier?: true
+    receiveDate?: true
+    expiryDate?: true
+    initialAmount?: true
+    currentAmount?: true
+    unit?: true
+    location?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ContainerMaxAggregateInputType = {
+    id?: true
+    barcode?: true
+    chemicalId?: true
+    lotNumber?: true
+    supplier?: true
+    receiveDate?: true
+    expiryDate?: true
+    initialAmount?: true
+    currentAmount?: true
+    unit?: true
+    location?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ContainerCountAggregateInputType = {
+    id?: true
+    barcode?: true
+    chemicalId?: true
+    lotNumber?: true
+    supplier?: true
+    receiveDate?: true
+    expiryDate?: true
+    initialAmount?: true
+    currentAmount?: true
+    unit?: true
+    location?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ContainerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Container to aggregate.
+     */
+    where?: ContainerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Containers to fetch.
+     */
+    orderBy?: ContainerOrderByWithRelationInput | ContainerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ContainerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Containers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Containers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Containers
+    **/
+    _count?: true | ContainerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ContainerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ContainerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ContainerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ContainerMaxAggregateInputType
+  }
+
+  export type GetContainerAggregateType<T extends ContainerAggregateArgs> = {
+        [P in keyof T & keyof AggregateContainer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateContainer[P]>
+      : GetScalarType<T[P], AggregateContainer[P]>
+  }
+
+
+
+
+  export type ContainerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ContainerWhereInput
+    orderBy?: ContainerOrderByWithAggregationInput | ContainerOrderByWithAggregationInput[]
+    by: ContainerScalarFieldEnum[] | ContainerScalarFieldEnum
+    having?: ContainerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ContainerCountAggregateInputType | true
+    _avg?: ContainerAvgAggregateInputType
+    _sum?: ContainerSumAggregateInputType
+    _min?: ContainerMinAggregateInputType
+    _max?: ContainerMaxAggregateInputType
+  }
+
+  export type ContainerGroupByOutputType = {
+    id: string
+    barcode: string
+    chemicalId: string
+    lotNumber: string
+    supplier: string
+    receiveDate: Date
+    expiryDate: Date | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location: string | null
+    status: $Enums.ContainerStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: ContainerCountAggregateOutputType | null
+    _avg: ContainerAvgAggregateOutputType | null
+    _sum: ContainerSumAggregateOutputType | null
+    _min: ContainerMinAggregateOutputType | null
+    _max: ContainerMaxAggregateOutputType | null
+  }
+
+  type GetContainerGroupByPayload<T extends ContainerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ContainerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ContainerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ContainerGroupByOutputType[P]>
+            : GetScalarType<T[P], ContainerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ContainerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    barcode?: boolean
+    chemicalId?: boolean
+    lotNumber?: boolean
+    supplier?: boolean
+    receiveDate?: boolean
+    expiryDate?: boolean
+    initialAmount?: boolean
+    currentAmount?: boolean
+    unit?: boolean
+    location?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+    usageLogs?: boolean | Container$usageLogsArgs<ExtArgs>
+    _count?: boolean | ContainerCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["container"]>
+
+  export type ContainerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    barcode?: boolean
+    chemicalId?: boolean
+    lotNumber?: boolean
+    supplier?: boolean
+    receiveDate?: boolean
+    expiryDate?: boolean
+    initialAmount?: boolean
+    currentAmount?: boolean
+    unit?: boolean
+    location?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["container"]>
+
+  export type ContainerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    barcode?: boolean
+    chemicalId?: boolean
+    lotNumber?: boolean
+    supplier?: boolean
+    receiveDate?: boolean
+    expiryDate?: boolean
+    initialAmount?: boolean
+    currentAmount?: boolean
+    unit?: boolean
+    location?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["container"]>
+
+  export type ContainerSelectScalar = {
+    id?: boolean
+    barcode?: boolean
+    chemicalId?: boolean
+    lotNumber?: boolean
+    supplier?: boolean
+    receiveDate?: boolean
+    expiryDate?: boolean
+    initialAmount?: boolean
+    currentAmount?: boolean
+    unit?: boolean
+    location?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ContainerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "barcode" | "chemicalId" | "lotNumber" | "supplier" | "receiveDate" | "expiryDate" | "initialAmount" | "currentAmount" | "unit" | "location" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["container"]>
+  export type ContainerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+    usageLogs?: boolean | Container$usageLogsArgs<ExtArgs>
+    _count?: boolean | ContainerCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ContainerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+  }
+  export type ContainerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    chemical?: boolean | ChemicalDefaultArgs<ExtArgs>
+  }
+
+  export type $ContainerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Container"
+    objects: {
+      chemical: Prisma.$ChemicalPayload<ExtArgs>
+      usageLogs: Prisma.$UsageLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      barcode: string
+      chemicalId: string
+      lotNumber: string
+      supplier: string
+      receiveDate: Date
+      expiryDate: Date | null
+      initialAmount: number
+      currentAmount: number
+      unit: string
+      location: string | null
+      status: $Enums.ContainerStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["container"]>
+    composites: {}
+  }
+
+  type ContainerGetPayload<S extends boolean | null | undefined | ContainerDefaultArgs> = $Result.GetResult<Prisma.$ContainerPayload, S>
+
+  type ContainerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ContainerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ContainerCountAggregateInputType | true
+    }
+
+  export interface ContainerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Container'], meta: { name: 'Container' } }
+    /**
+     * Find zero or one Container that matches the filter.
+     * @param {ContainerFindUniqueArgs} args - Arguments to find a Container
+     * @example
+     * // Get one Container
+     * const container = await prisma.container.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ContainerFindUniqueArgs>(args: SelectSubset<T, ContainerFindUniqueArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Container that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ContainerFindUniqueOrThrowArgs} args - Arguments to find a Container
+     * @example
+     * // Get one Container
+     * const container = await prisma.container.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ContainerFindUniqueOrThrowArgs>(args: SelectSubset<T, ContainerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Container that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerFindFirstArgs} args - Arguments to find a Container
+     * @example
+     * // Get one Container
+     * const container = await prisma.container.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ContainerFindFirstArgs>(args?: SelectSubset<T, ContainerFindFirstArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Container that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerFindFirstOrThrowArgs} args - Arguments to find a Container
+     * @example
+     * // Get one Container
+     * const container = await prisma.container.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ContainerFindFirstOrThrowArgs>(args?: SelectSubset<T, ContainerFindFirstOrThrowArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Containers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Containers
+     * const containers = await prisma.container.findMany()
+     * 
+     * // Get first 10 Containers
+     * const containers = await prisma.container.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const containerWithIdOnly = await prisma.container.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ContainerFindManyArgs>(args?: SelectSubset<T, ContainerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Container.
+     * @param {ContainerCreateArgs} args - Arguments to create a Container.
+     * @example
+     * // Create one Container
+     * const Container = await prisma.container.create({
+     *   data: {
+     *     // ... data to create a Container
+     *   }
+     * })
+     * 
+     */
+    create<T extends ContainerCreateArgs>(args: SelectSubset<T, ContainerCreateArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Containers.
+     * @param {ContainerCreateManyArgs} args - Arguments to create many Containers.
+     * @example
+     * // Create many Containers
+     * const container = await prisma.container.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ContainerCreateManyArgs>(args?: SelectSubset<T, ContainerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Containers and returns the data saved in the database.
+     * @param {ContainerCreateManyAndReturnArgs} args - Arguments to create many Containers.
+     * @example
+     * // Create many Containers
+     * const container = await prisma.container.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Containers and only return the `id`
+     * const containerWithIdOnly = await prisma.container.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ContainerCreateManyAndReturnArgs>(args?: SelectSubset<T, ContainerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Container.
+     * @param {ContainerDeleteArgs} args - Arguments to delete one Container.
+     * @example
+     * // Delete one Container
+     * const Container = await prisma.container.delete({
+     *   where: {
+     *     // ... filter to delete one Container
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ContainerDeleteArgs>(args: SelectSubset<T, ContainerDeleteArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Container.
+     * @param {ContainerUpdateArgs} args - Arguments to update one Container.
+     * @example
+     * // Update one Container
+     * const container = await prisma.container.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ContainerUpdateArgs>(args: SelectSubset<T, ContainerUpdateArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Containers.
+     * @param {ContainerDeleteManyArgs} args - Arguments to filter Containers to delete.
+     * @example
+     * // Delete a few Containers
+     * const { count } = await prisma.container.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ContainerDeleteManyArgs>(args?: SelectSubset<T, ContainerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Containers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Containers
+     * const container = await prisma.container.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ContainerUpdateManyArgs>(args: SelectSubset<T, ContainerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Containers and returns the data updated in the database.
+     * @param {ContainerUpdateManyAndReturnArgs} args - Arguments to update many Containers.
+     * @example
+     * // Update many Containers
+     * const container = await prisma.container.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Containers and only return the `id`
+     * const containerWithIdOnly = await prisma.container.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ContainerUpdateManyAndReturnArgs>(args: SelectSubset<T, ContainerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Container.
+     * @param {ContainerUpsertArgs} args - Arguments to update or create a Container.
+     * @example
+     * // Update or create a Container
+     * const container = await prisma.container.upsert({
+     *   create: {
+     *     // ... data to create a Container
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Container we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ContainerUpsertArgs>(args: SelectSubset<T, ContainerUpsertArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Containers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerCountArgs} args - Arguments to filter Containers to count.
+     * @example
+     * // Count the number of Containers
+     * const count = await prisma.container.count({
+     *   where: {
+     *     // ... the filter for the Containers we want to count
+     *   }
+     * })
+    **/
+    count<T extends ContainerCountArgs>(
+      args?: Subset<T, ContainerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ContainerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Container.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ContainerAggregateArgs>(args: Subset<T, ContainerAggregateArgs>): Prisma.PrismaPromise<GetContainerAggregateType<T>>
+
+    /**
+     * Group by Container.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ContainerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ContainerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ContainerGroupByArgs['orderBy'] }
+        : { orderBy?: ContainerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ContainerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetContainerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Container model
+   */
+  readonly fields: ContainerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Container.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ContainerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    chemical<T extends ChemicalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChemicalDefaultArgs<ExtArgs>>): Prisma__ChemicalClient<$Result.GetResult<Prisma.$ChemicalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    usageLogs<T extends Container$usageLogsArgs<ExtArgs> = {}>(args?: Subset<T, Container$usageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Container model
+   */
+  interface ContainerFieldRefs {
+    readonly id: FieldRef<"Container", 'String'>
+    readonly barcode: FieldRef<"Container", 'String'>
+    readonly chemicalId: FieldRef<"Container", 'String'>
+    readonly lotNumber: FieldRef<"Container", 'String'>
+    readonly supplier: FieldRef<"Container", 'String'>
+    readonly receiveDate: FieldRef<"Container", 'DateTime'>
+    readonly expiryDate: FieldRef<"Container", 'DateTime'>
+    readonly initialAmount: FieldRef<"Container", 'Float'>
+    readonly currentAmount: FieldRef<"Container", 'Float'>
+    readonly unit: FieldRef<"Container", 'String'>
+    readonly location: FieldRef<"Container", 'String'>
+    readonly status: FieldRef<"Container", 'ContainerStatus'>
+    readonly createdAt: FieldRef<"Container", 'DateTime'>
+    readonly updatedAt: FieldRef<"Container", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Container findUnique
+   */
+  export type ContainerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter, which Container to fetch.
+     */
+    where: ContainerWhereUniqueInput
+  }
+
+  /**
+   * Container findUniqueOrThrow
+   */
+  export type ContainerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter, which Container to fetch.
+     */
+    where: ContainerWhereUniqueInput
+  }
+
+  /**
+   * Container findFirst
+   */
+  export type ContainerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter, which Container to fetch.
+     */
+    where?: ContainerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Containers to fetch.
+     */
+    orderBy?: ContainerOrderByWithRelationInput | ContainerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Containers.
+     */
+    cursor?: ContainerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Containers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Containers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Containers.
+     */
+    distinct?: ContainerScalarFieldEnum | ContainerScalarFieldEnum[]
+  }
+
+  /**
+   * Container findFirstOrThrow
+   */
+  export type ContainerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter, which Container to fetch.
+     */
+    where?: ContainerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Containers to fetch.
+     */
+    orderBy?: ContainerOrderByWithRelationInput | ContainerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Containers.
+     */
+    cursor?: ContainerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Containers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Containers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Containers.
+     */
+    distinct?: ContainerScalarFieldEnum | ContainerScalarFieldEnum[]
+  }
+
+  /**
+   * Container findMany
+   */
+  export type ContainerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter, which Containers to fetch.
+     */
+    where?: ContainerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Containers to fetch.
+     */
+    orderBy?: ContainerOrderByWithRelationInput | ContainerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Containers.
+     */
+    cursor?: ContainerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Containers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Containers.
+     */
+    skip?: number
+    distinct?: ContainerScalarFieldEnum | ContainerScalarFieldEnum[]
+  }
+
+  /**
+   * Container create
+   */
+  export type ContainerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Container.
+     */
+    data: XOR<ContainerCreateInput, ContainerUncheckedCreateInput>
+  }
+
+  /**
+   * Container createMany
+   */
+  export type ContainerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Containers.
+     */
+    data: ContainerCreateManyInput | ContainerCreateManyInput[]
+  }
+
+  /**
+   * Container createManyAndReturn
+   */
+  export type ContainerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * The data used to create many Containers.
+     */
+    data: ContainerCreateManyInput | ContainerCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Container update
+   */
+  export type ContainerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Container.
+     */
+    data: XOR<ContainerUpdateInput, ContainerUncheckedUpdateInput>
+    /**
+     * Choose, which Container to update.
+     */
+    where: ContainerWhereUniqueInput
+  }
+
+  /**
+   * Container updateMany
+   */
+  export type ContainerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Containers.
+     */
+    data: XOR<ContainerUpdateManyMutationInput, ContainerUncheckedUpdateManyInput>
+    /**
+     * Filter which Containers to update
+     */
+    where?: ContainerWhereInput
+    /**
+     * Limit how many Containers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Container updateManyAndReturn
+   */
+  export type ContainerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * The data used to update Containers.
+     */
+    data: XOR<ContainerUpdateManyMutationInput, ContainerUncheckedUpdateManyInput>
+    /**
+     * Filter which Containers to update
+     */
+    where?: ContainerWhereInput
+    /**
+     * Limit how many Containers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Container upsert
+   */
+  export type ContainerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Container to update in case it exists.
+     */
+    where: ContainerWhereUniqueInput
+    /**
+     * In case the Container found by the `where` argument doesn't exist, create a new Container with this data.
+     */
+    create: XOR<ContainerCreateInput, ContainerUncheckedCreateInput>
+    /**
+     * In case the Container was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ContainerUpdateInput, ContainerUncheckedUpdateInput>
+  }
+
+  /**
+   * Container delete
+   */
+  export type ContainerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+    /**
+     * Filter which Container to delete.
+     */
+    where: ContainerWhereUniqueInput
+  }
+
+  /**
+   * Container deleteMany
+   */
+  export type ContainerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Containers to delete
+     */
+    where?: ContainerWhereInput
+    /**
+     * Limit how many Containers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Container.usageLogs
+   */
+  export type Container$usageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    where?: UsageLogWhereInput
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    cursor?: UsageLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * Container without action
+   */
+  export type ContainerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Container
+     */
+    select?: ContainerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Container
+     */
+    omit?: ContainerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ContainerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Project
+   */
+
+  export type AggregateProject = {
+    _count: ProjectCountAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  export type ProjectMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    code: string | null
+    description: string | null
+    startDate: Date | null
+    endDate: Date | null
+    status: $Enums.ProjectStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProjectMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    code: string | null
+    description: string | null
+    startDate: Date | null
+    endDate: Date | null
+    status: $Enums.ProjectStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProjectCountAggregateOutputType = {
+    id: number
+    name: number
+    code: number
+    description: number
+    startDate: number
+    endDate: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProjectMinAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    description?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProjectMaxAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    description?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProjectCountAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    description?: true
+    startDate?: true
+    endDate?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProjectAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Project to aggregate.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Projects
+    **/
+    _count?: true | ProjectCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type GetProjectAggregateType<T extends ProjectAggregateArgs> = {
+        [P in keyof T & keyof AggregateProject]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProject[P]>
+      : GetScalarType<T[P], AggregateProject[P]>
+  }
+
+
+
+
+  export type ProjectGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithAggregationInput | ProjectOrderByWithAggregationInput[]
+    by: ProjectScalarFieldEnum[] | ProjectScalarFieldEnum
+    having?: ProjectScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectCountAggregateInputType | true
+    _min?: ProjectMinAggregateInputType
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type ProjectGroupByOutputType = {
+    id: string
+    name: string
+    code: string
+    description: string | null
+    startDate: Date
+    endDate: Date | null
+    status: $Enums.ProjectStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: ProjectCountAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  type GetProjectGroupByPayload<T extends ProjectGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employees?: boolean | Project$employeesArgs<ExtArgs>
+    usageLogs?: boolean | Project$usageLogsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectScalar = {
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "code" | "description" | "startDate" | "endDate" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employees?: boolean | Project$employeesArgs<ExtArgs>
+    usageLogs?: boolean | Project$usageLogsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Project"
+    objects: {
+      employees: Prisma.$ProjectEmployeePayload<ExtArgs>[]
+      usageLogs: Prisma.$UsageLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      code: string
+      description: string | null
+      startDate: Date
+      endDate: Date | null
+      status: $Enums.ProjectStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["project"]>
+    composites: {}
+  }
+
+  type ProjectGetPayload<S extends boolean | null | undefined | ProjectDefaultArgs> = $Result.GetResult<Prisma.$ProjectPayload, S>
+
+  type ProjectCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProjectFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectCountAggregateInputType | true
+    }
+
+  export interface ProjectDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Project'], meta: { name: 'Project' } }
+    /**
+     * Find zero or one Project that matches the filter.
+     * @param {ProjectFindUniqueArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProjectFindUniqueArgs>(args: SelectSubset<T, ProjectFindUniqueArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Project that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProjectFindUniqueOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProjectFindUniqueOrThrowArgs>(args: SelectSubset<T, ProjectFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProjectFindFirstArgs>(args?: SelectSubset<T, ProjectFindFirstArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProjectFindFirstOrThrowArgs>(args?: SelectSubset<T, ProjectFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Projects
+     * const projects = await prisma.project.findMany()
+     * 
+     * // Get first 10 Projects
+     * const projects = await prisma.project.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectWithIdOnly = await prisma.project.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProjectFindManyArgs>(args?: SelectSubset<T, ProjectFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Project.
+     * @param {ProjectCreateArgs} args - Arguments to create a Project.
+     * @example
+     * // Create one Project
+     * const Project = await prisma.project.create({
+     *   data: {
+     *     // ... data to create a Project
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProjectCreateArgs>(args: SelectSubset<T, ProjectCreateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Projects.
+     * @param {ProjectCreateManyArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProjectCreateManyArgs>(args?: SelectSubset<T, ProjectCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Projects and returns the data saved in the database.
+     * @param {ProjectCreateManyAndReturnArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProjectCreateManyAndReturnArgs>(args?: SelectSubset<T, ProjectCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Project.
+     * @param {ProjectDeleteArgs} args - Arguments to delete one Project.
+     * @example
+     * // Delete one Project
+     * const Project = await prisma.project.delete({
+     *   where: {
+     *     // ... filter to delete one Project
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProjectDeleteArgs>(args: SelectSubset<T, ProjectDeleteArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Project.
+     * @param {ProjectUpdateArgs} args - Arguments to update one Project.
+     * @example
+     * // Update one Project
+     * const project = await prisma.project.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProjectUpdateArgs>(args: SelectSubset<T, ProjectUpdateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Projects.
+     * @param {ProjectDeleteManyArgs} args - Arguments to filter Projects to delete.
+     * @example
+     * // Delete a few Projects
+     * const { count } = await prisma.project.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProjectDeleteManyArgs>(args?: SelectSubset<T, ProjectDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProjectUpdateManyArgs>(args: SelectSubset<T, ProjectUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects and returns the data updated in the database.
+     * @param {ProjectUpdateManyAndReturnArgs} args - Arguments to update many Projects.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProjectUpdateManyAndReturnArgs>(args: SelectSubset<T, ProjectUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Project.
+     * @param {ProjectUpsertArgs} args - Arguments to update or create a Project.
+     * @example
+     * // Update or create a Project
+     * const project = await prisma.project.upsert({
+     *   create: {
+     *     // ... data to create a Project
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Project we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProjectUpsertArgs>(args: SelectSubset<T, ProjectUpsertArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectCountArgs} args - Arguments to filter Projects to count.
+     * @example
+     * // Count the number of Projects
+     * const count = await prisma.project.count({
+     *   where: {
+     *     // ... the filter for the Projects we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProjectCountArgs>(
+      args?: Subset<T, ProjectCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectAggregateArgs>(args: Subset<T, ProjectAggregateArgs>): Prisma.PrismaPromise<GetProjectAggregateType<T>>
+
+    /**
+     * Group by Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProjectGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProjectGroupByArgs['orderBy'] }
+        : { orderBy?: ProjectGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProjectGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Project model
+   */
+  readonly fields: ProjectFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Project.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employees<T extends Project$employeesArgs<ExtArgs> = {}>(args?: Subset<T, Project$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    usageLogs<T extends Project$usageLogsArgs<ExtArgs> = {}>(args?: Subset<T, Project$usageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Project model
+   */
+  interface ProjectFieldRefs {
+    readonly id: FieldRef<"Project", 'String'>
+    readonly name: FieldRef<"Project", 'String'>
+    readonly code: FieldRef<"Project", 'String'>
+    readonly description: FieldRef<"Project", 'String'>
+    readonly startDate: FieldRef<"Project", 'DateTime'>
+    readonly endDate: FieldRef<"Project", 'DateTime'>
+    readonly status: FieldRef<"Project", 'ProjectStatus'>
+    readonly createdAt: FieldRef<"Project", 'DateTime'>
+    readonly updatedAt: FieldRef<"Project", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Project findUnique
+   */
+  export type ProjectFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findUniqueOrThrow
+   */
+  export type ProjectFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findFirst
+   */
+  export type ProjectFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findFirstOrThrow
+   */
+  export type ProjectFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findMany
+   */
+  export type ProjectFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Projects to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project create
+   */
+  export type ProjectCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Project.
+     */
+    data: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+  }
+
+  /**
+   * Project createMany
+   */
+  export type ProjectCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+  }
+
+  /**
+   * Project createManyAndReturn
+   */
+  export type ProjectCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+  }
+
+  /**
+   * Project update
+   */
+  export type ProjectUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Project.
+     */
+    data: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+    /**
+     * Choose, which Project to update.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project updateMany
+   */
+  export type ProjectUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project updateManyAndReturn
+   */
+  export type ProjectUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project upsert
+   */
+  export type ProjectUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Project to update in case it exists.
+     */
+    where: ProjectWhereUniqueInput
+    /**
+     * In case the Project found by the `where` argument doesn't exist, create a new Project with this data.
+     */
+    create: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+    /**
+     * In case the Project was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+  }
+
+  /**
+   * Project delete
+   */
+  export type ProjectDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter which Project to delete.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project deleteMany
+   */
+  export type ProjectDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Projects to delete
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project.employees
+   */
+  export type Project$employeesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    where?: ProjectEmployeeWhereInput
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    cursor?: ProjectEmployeeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectEmployeeScalarFieldEnum | ProjectEmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Project.usageLogs
+   */
+  export type Project$usageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    where?: UsageLogWhereInput
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    cursor?: UsageLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * Project without action
+   */
+  export type ProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Employee
+   */
+
+  export type AggregateEmployee = {
+    _count: EmployeeCountAggregateOutputType | null
+    _min: EmployeeMinAggregateOutputType | null
+    _max: EmployeeMaxAggregateOutputType | null
+  }
+
+  export type EmployeeMinAggregateOutputType = {
+    id: string | null
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+    position: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmployeeMaxAggregateOutputType = {
+    id: string | null
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+    position: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmployeeCountAggregateOutputType = {
+    id: number
+    firstName: number
+    lastName: number
+    email: number
+    position: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type EmployeeMinAggregateInputType = {
+    id?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    position?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmployeeMaxAggregateInputType = {
+    id?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    position?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmployeeCountAggregateInputType = {
+    id?: true
+    firstName?: true
+    lastName?: true
+    email?: true
+    position?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type EmployeeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Employee to aggregate.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Employees
+    **/
+    _count?: true | EmployeeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmployeeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmployeeMaxAggregateInputType
+  }
+
+  export type GetEmployeeAggregateType<T extends EmployeeAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmployee]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmployee[P]>
+      : GetScalarType<T[P], AggregateEmployee[P]>
+  }
+
+
+
+
+  export type EmployeeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeWhereInput
+    orderBy?: EmployeeOrderByWithAggregationInput | EmployeeOrderByWithAggregationInput[]
+    by: EmployeeScalarFieldEnum[] | EmployeeScalarFieldEnum
+    having?: EmployeeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmployeeCountAggregateInputType | true
+    _min?: EmployeeMinAggregateInputType
+    _max?: EmployeeMaxAggregateInputType
+  }
+
+  export type EmployeeGroupByOutputType = {
+    id: string
+    firstName: string
+    lastName: string
+    email: string
+    position: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: EmployeeCountAggregateOutputType | null
+    _min: EmployeeMinAggregateOutputType | null
+    _max: EmployeeMaxAggregateOutputType | null
+  }
+
+  type GetEmployeeGroupByPayload<T extends EmployeeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmployeeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmployeeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmployeeGroupByOutputType[P]>
+            : GetScalarType<T[P], EmployeeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmployeeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    position?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    projects?: boolean | Employee$projectsArgs<ExtArgs>
+    usageLogs?: boolean | Employee$usageLogsArgs<ExtArgs>
+    _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    position?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    position?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectScalar = {
+    id?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    email?: boolean
+    position?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type EmployeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
+  export type EmployeeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    projects?: boolean | Employee$projectsArgs<ExtArgs>
+    usageLogs?: boolean | Employee$usageLogsArgs<ExtArgs>
+    _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EmployeeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type EmployeeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $EmployeePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Employee"
+    objects: {
+      projects: Prisma.$ProjectEmployeePayload<ExtArgs>[]
+      usageLogs: Prisma.$UsageLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      firstName: string
+      lastName: string
+      email: string
+      position: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["employee"]>
+    composites: {}
+  }
+
+  type EmployeeGetPayload<S extends boolean | null | undefined | EmployeeDefaultArgs> = $Result.GetResult<Prisma.$EmployeePayload, S>
+
+  type EmployeeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmployeeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmployeeCountAggregateInputType | true
+    }
+
+  export interface EmployeeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Employee'], meta: { name: 'Employee' } }
+    /**
+     * Find zero or one Employee that matches the filter.
+     * @param {EmployeeFindUniqueArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmployeeFindUniqueArgs>(args: SelectSubset<T, EmployeeFindUniqueArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Employee that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmployeeFindUniqueOrThrowArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmployeeFindUniqueOrThrowArgs>(args: SelectSubset<T, EmployeeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Employee that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindFirstArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmployeeFindFirstArgs>(args?: SelectSubset<T, EmployeeFindFirstArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Employee that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindFirstOrThrowArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmployeeFindFirstOrThrowArgs>(args?: SelectSubset<T, EmployeeFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Employees that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Employees
+     * const employees = await prisma.employee.findMany()
+     * 
+     * // Get first 10 Employees
+     * const employees = await prisma.employee.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const employeeWithIdOnly = await prisma.employee.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmployeeFindManyArgs>(args?: SelectSubset<T, EmployeeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Employee.
+     * @param {EmployeeCreateArgs} args - Arguments to create a Employee.
+     * @example
+     * // Create one Employee
+     * const Employee = await prisma.employee.create({
+     *   data: {
+     *     // ... data to create a Employee
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmployeeCreateArgs>(args: SelectSubset<T, EmployeeCreateArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Employees.
+     * @param {EmployeeCreateManyArgs} args - Arguments to create many Employees.
+     * @example
+     * // Create many Employees
+     * const employee = await prisma.employee.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmployeeCreateManyArgs>(args?: SelectSubset<T, EmployeeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Employees and returns the data saved in the database.
+     * @param {EmployeeCreateManyAndReturnArgs} args - Arguments to create many Employees.
+     * @example
+     * // Create many Employees
+     * const employee = await prisma.employee.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Employees and only return the `id`
+     * const employeeWithIdOnly = await prisma.employee.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmployeeCreateManyAndReturnArgs>(args?: SelectSubset<T, EmployeeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Employee.
+     * @param {EmployeeDeleteArgs} args - Arguments to delete one Employee.
+     * @example
+     * // Delete one Employee
+     * const Employee = await prisma.employee.delete({
+     *   where: {
+     *     // ... filter to delete one Employee
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmployeeDeleteArgs>(args: SelectSubset<T, EmployeeDeleteArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Employee.
+     * @param {EmployeeUpdateArgs} args - Arguments to update one Employee.
+     * @example
+     * // Update one Employee
+     * const employee = await prisma.employee.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmployeeUpdateArgs>(args: SelectSubset<T, EmployeeUpdateArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Employees.
+     * @param {EmployeeDeleteManyArgs} args - Arguments to filter Employees to delete.
+     * @example
+     * // Delete a few Employees
+     * const { count } = await prisma.employee.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmployeeDeleteManyArgs>(args?: SelectSubset<T, EmployeeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Employees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Employees
+     * const employee = await prisma.employee.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmployeeUpdateManyArgs>(args: SelectSubset<T, EmployeeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Employees and returns the data updated in the database.
+     * @param {EmployeeUpdateManyAndReturnArgs} args - Arguments to update many Employees.
+     * @example
+     * // Update many Employees
+     * const employee = await prisma.employee.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Employees and only return the `id`
+     * const employeeWithIdOnly = await prisma.employee.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmployeeUpdateManyAndReturnArgs>(args: SelectSubset<T, EmployeeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Employee.
+     * @param {EmployeeUpsertArgs} args - Arguments to update or create a Employee.
+     * @example
+     * // Update or create a Employee
+     * const employee = await prisma.employee.upsert({
+     *   create: {
+     *     // ... data to create a Employee
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Employee we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmployeeUpsertArgs>(args: SelectSubset<T, EmployeeUpsertArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Employees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCountArgs} args - Arguments to filter Employees to count.
+     * @example
+     * // Count the number of Employees
+     * const count = await prisma.employee.count({
+     *   where: {
+     *     // ... the filter for the Employees we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmployeeCountArgs>(
+      args?: Subset<T, EmployeeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmployeeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Employee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmployeeAggregateArgs>(args: Subset<T, EmployeeAggregateArgs>): Prisma.PrismaPromise<GetEmployeeAggregateType<T>>
+
+    /**
+     * Group by Employee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmployeeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmployeeGroupByArgs['orderBy'] }
+        : { orderBy?: EmployeeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmployeeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmployeeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Employee model
+   */
+  readonly fields: EmployeeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Employee.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmployeeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    projects<T extends Employee$projectsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    usageLogs<T extends Employee$usageLogsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$usageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Employee model
+   */
+  interface EmployeeFieldRefs {
+    readonly id: FieldRef<"Employee", 'String'>
+    readonly firstName: FieldRef<"Employee", 'String'>
+    readonly lastName: FieldRef<"Employee", 'String'>
+    readonly email: FieldRef<"Employee", 'String'>
+    readonly position: FieldRef<"Employee", 'String'>
+    readonly createdAt: FieldRef<"Employee", 'DateTime'>
+    readonly updatedAt: FieldRef<"Employee", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Employee findUnique
+   */
+  export type EmployeeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee findUniqueOrThrow
+   */
+  export type EmployeeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee findFirst
+   */
+  export type EmployeeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Employees.
+     */
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee findFirstOrThrow
+   */
+  export type EmployeeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Employees.
+     */
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee findMany
+   */
+  export type EmployeeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employees to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee create
+   */
+  export type EmployeeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Employee.
+     */
+    data: XOR<EmployeeCreateInput, EmployeeUncheckedCreateInput>
+  }
+
+  /**
+   * Employee createMany
+   */
+  export type EmployeeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Employees.
+     */
+    data: EmployeeCreateManyInput | EmployeeCreateManyInput[]
+  }
+
+  /**
+   * Employee createManyAndReturn
+   */
+  export type EmployeeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to create many Employees.
+     */
+    data: EmployeeCreateManyInput | EmployeeCreateManyInput[]
+  }
+
+  /**
+   * Employee update
+   */
+  export type EmployeeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Employee.
+     */
+    data: XOR<EmployeeUpdateInput, EmployeeUncheckedUpdateInput>
+    /**
+     * Choose, which Employee to update.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee updateMany
+   */
+  export type EmployeeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Employees.
+     */
+    data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which Employees to update
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee updateManyAndReturn
+   */
+  export type EmployeeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to update Employees.
+     */
+    data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which Employees to update
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee upsert
+   */
+  export type EmployeeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Employee to update in case it exists.
+     */
+    where: EmployeeWhereUniqueInput
+    /**
+     * In case the Employee found by the `where` argument doesn't exist, create a new Employee with this data.
+     */
+    create: XOR<EmployeeCreateInput, EmployeeUncheckedCreateInput>
+    /**
+     * In case the Employee was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmployeeUpdateInput, EmployeeUncheckedUpdateInput>
+  }
+
+  /**
+   * Employee delete
+   */
+  export type EmployeeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter which Employee to delete.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee deleteMany
+   */
+  export type EmployeeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Employees to delete
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee.projects
+   */
+  export type Employee$projectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    where?: ProjectEmployeeWhereInput
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    cursor?: ProjectEmployeeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectEmployeeScalarFieldEnum | ProjectEmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.usageLogs
+   */
+  export type Employee$usageLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    where?: UsageLogWhereInput
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    cursor?: UsageLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * Employee without action
+   */
+  export type EmployeeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProjectEmployee
+   */
+
+  export type AggregateProjectEmployee = {
+    _count: ProjectEmployeeCountAggregateOutputType | null
+    _min: ProjectEmployeeMinAggregateOutputType | null
+    _max: ProjectEmployeeMaxAggregateOutputType | null
+  }
+
+  export type ProjectEmployeeMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    employeeId: string | null
+    role: string | null
+    assignedAt: Date | null
+  }
+
+  export type ProjectEmployeeMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    employeeId: string | null
+    role: string | null
+    assignedAt: Date | null
+  }
+
+  export type ProjectEmployeeCountAggregateOutputType = {
+    id: number
+    projectId: number
+    employeeId: number
+    role: number
+    assignedAt: number
+    _all: number
+  }
+
+
+  export type ProjectEmployeeMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    employeeId?: true
+    role?: true
+    assignedAt?: true
+  }
+
+  export type ProjectEmployeeMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    employeeId?: true
+    role?: true
+    assignedAt?: true
+  }
+
+  export type ProjectEmployeeCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    employeeId?: true
+    role?: true
+    assignedAt?: true
+    _all?: true
+  }
+
+  export type ProjectEmployeeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProjectEmployee to aggregate.
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProjectEmployees to fetch.
+     */
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProjectEmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProjectEmployees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProjectEmployees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProjectEmployees
+    **/
+    _count?: true | ProjectEmployeeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectEmployeeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectEmployeeMaxAggregateInputType
+  }
+
+  export type GetProjectEmployeeAggregateType<T extends ProjectEmployeeAggregateArgs> = {
+        [P in keyof T & keyof AggregateProjectEmployee]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProjectEmployee[P]>
+      : GetScalarType<T[P], AggregateProjectEmployee[P]>
+  }
+
+
+
+
+  export type ProjectEmployeeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectEmployeeWhereInput
+    orderBy?: ProjectEmployeeOrderByWithAggregationInput | ProjectEmployeeOrderByWithAggregationInput[]
+    by: ProjectEmployeeScalarFieldEnum[] | ProjectEmployeeScalarFieldEnum
+    having?: ProjectEmployeeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectEmployeeCountAggregateInputType | true
+    _min?: ProjectEmployeeMinAggregateInputType
+    _max?: ProjectEmployeeMaxAggregateInputType
+  }
+
+  export type ProjectEmployeeGroupByOutputType = {
+    id: string
+    projectId: string
+    employeeId: string
+    role: string | null
+    assignedAt: Date
+    _count: ProjectEmployeeCountAggregateOutputType | null
+    _min: ProjectEmployeeMinAggregateOutputType | null
+    _max: ProjectEmployeeMaxAggregateOutputType | null
+  }
+
+  type GetProjectEmployeeGroupByPayload<T extends ProjectEmployeeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectEmployeeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectEmployeeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectEmployeeGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectEmployeeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProjectEmployeeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    role?: boolean
+    assignedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["projectEmployee"]>
+
+  export type ProjectEmployeeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    role?: boolean
+    assignedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["projectEmployee"]>
+
+  export type ProjectEmployeeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    role?: boolean
+    assignedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["projectEmployee"]>
+
+  export type ProjectEmployeeSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    role?: boolean
+    assignedAt?: boolean
+  }
+
+  export type ProjectEmployeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "employeeId" | "role" | "assignedAt", ExtArgs["result"]["projectEmployee"]>
+  export type ProjectEmployeeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type ProjectEmployeeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type ProjectEmployeeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $ProjectEmployeePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProjectEmployee"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      employeeId: string
+      role: string | null
+      assignedAt: Date
+    }, ExtArgs["result"]["projectEmployee"]>
+    composites: {}
+  }
+
+  type ProjectEmployeeGetPayload<S extends boolean | null | undefined | ProjectEmployeeDefaultArgs> = $Result.GetResult<Prisma.$ProjectEmployeePayload, S>
+
+  type ProjectEmployeeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProjectEmployeeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectEmployeeCountAggregateInputType | true
+    }
+
+  export interface ProjectEmployeeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProjectEmployee'], meta: { name: 'ProjectEmployee' } }
+    /**
+     * Find zero or one ProjectEmployee that matches the filter.
+     * @param {ProjectEmployeeFindUniqueArgs} args - Arguments to find a ProjectEmployee
+     * @example
+     * // Get one ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProjectEmployeeFindUniqueArgs>(args: SelectSubset<T, ProjectEmployeeFindUniqueArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProjectEmployee that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProjectEmployeeFindUniqueOrThrowArgs} args - Arguments to find a ProjectEmployee
+     * @example
+     * // Get one ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProjectEmployeeFindUniqueOrThrowArgs>(args: SelectSubset<T, ProjectEmployeeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProjectEmployee that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeFindFirstArgs} args - Arguments to find a ProjectEmployee
+     * @example
+     * // Get one ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProjectEmployeeFindFirstArgs>(args?: SelectSubset<T, ProjectEmployeeFindFirstArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProjectEmployee that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeFindFirstOrThrowArgs} args - Arguments to find a ProjectEmployee
+     * @example
+     * // Get one ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProjectEmployeeFindFirstOrThrowArgs>(args?: SelectSubset<T, ProjectEmployeeFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProjectEmployees that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProjectEmployees
+     * const projectEmployees = await prisma.projectEmployee.findMany()
+     * 
+     * // Get first 10 ProjectEmployees
+     * const projectEmployees = await prisma.projectEmployee.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectEmployeeWithIdOnly = await prisma.projectEmployee.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProjectEmployeeFindManyArgs>(args?: SelectSubset<T, ProjectEmployeeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProjectEmployee.
+     * @param {ProjectEmployeeCreateArgs} args - Arguments to create a ProjectEmployee.
+     * @example
+     * // Create one ProjectEmployee
+     * const ProjectEmployee = await prisma.projectEmployee.create({
+     *   data: {
+     *     // ... data to create a ProjectEmployee
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProjectEmployeeCreateArgs>(args: SelectSubset<T, ProjectEmployeeCreateArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProjectEmployees.
+     * @param {ProjectEmployeeCreateManyArgs} args - Arguments to create many ProjectEmployees.
+     * @example
+     * // Create many ProjectEmployees
+     * const projectEmployee = await prisma.projectEmployee.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProjectEmployeeCreateManyArgs>(args?: SelectSubset<T, ProjectEmployeeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProjectEmployees and returns the data saved in the database.
+     * @param {ProjectEmployeeCreateManyAndReturnArgs} args - Arguments to create many ProjectEmployees.
+     * @example
+     * // Create many ProjectEmployees
+     * const projectEmployee = await prisma.projectEmployee.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProjectEmployees and only return the `id`
+     * const projectEmployeeWithIdOnly = await prisma.projectEmployee.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProjectEmployeeCreateManyAndReturnArgs>(args?: SelectSubset<T, ProjectEmployeeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProjectEmployee.
+     * @param {ProjectEmployeeDeleteArgs} args - Arguments to delete one ProjectEmployee.
+     * @example
+     * // Delete one ProjectEmployee
+     * const ProjectEmployee = await prisma.projectEmployee.delete({
+     *   where: {
+     *     // ... filter to delete one ProjectEmployee
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProjectEmployeeDeleteArgs>(args: SelectSubset<T, ProjectEmployeeDeleteArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProjectEmployee.
+     * @param {ProjectEmployeeUpdateArgs} args - Arguments to update one ProjectEmployee.
+     * @example
+     * // Update one ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProjectEmployeeUpdateArgs>(args: SelectSubset<T, ProjectEmployeeUpdateArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProjectEmployees.
+     * @param {ProjectEmployeeDeleteManyArgs} args - Arguments to filter ProjectEmployees to delete.
+     * @example
+     * // Delete a few ProjectEmployees
+     * const { count } = await prisma.projectEmployee.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProjectEmployeeDeleteManyArgs>(args?: SelectSubset<T, ProjectEmployeeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProjectEmployees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProjectEmployees
+     * const projectEmployee = await prisma.projectEmployee.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProjectEmployeeUpdateManyArgs>(args: SelectSubset<T, ProjectEmployeeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProjectEmployees and returns the data updated in the database.
+     * @param {ProjectEmployeeUpdateManyAndReturnArgs} args - Arguments to update many ProjectEmployees.
+     * @example
+     * // Update many ProjectEmployees
+     * const projectEmployee = await prisma.projectEmployee.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProjectEmployees and only return the `id`
+     * const projectEmployeeWithIdOnly = await prisma.projectEmployee.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProjectEmployeeUpdateManyAndReturnArgs>(args: SelectSubset<T, ProjectEmployeeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProjectEmployee.
+     * @param {ProjectEmployeeUpsertArgs} args - Arguments to update or create a ProjectEmployee.
+     * @example
+     * // Update or create a ProjectEmployee
+     * const projectEmployee = await prisma.projectEmployee.upsert({
+     *   create: {
+     *     // ... data to create a ProjectEmployee
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProjectEmployee we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProjectEmployeeUpsertArgs>(args: SelectSubset<T, ProjectEmployeeUpsertArgs<ExtArgs>>): Prisma__ProjectEmployeeClient<$Result.GetResult<Prisma.$ProjectEmployeePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProjectEmployees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeCountArgs} args - Arguments to filter ProjectEmployees to count.
+     * @example
+     * // Count the number of ProjectEmployees
+     * const count = await prisma.projectEmployee.count({
+     *   where: {
+     *     // ... the filter for the ProjectEmployees we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProjectEmployeeCountArgs>(
+      args?: Subset<T, ProjectEmployeeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectEmployeeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProjectEmployee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectEmployeeAggregateArgs>(args: Subset<T, ProjectEmployeeAggregateArgs>): Prisma.PrismaPromise<GetProjectEmployeeAggregateType<T>>
+
+    /**
+     * Group by ProjectEmployee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectEmployeeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProjectEmployeeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProjectEmployeeGroupByArgs['orderBy'] }
+        : { orderBy?: ProjectEmployeeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProjectEmployeeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectEmployeeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProjectEmployee model
+   */
+  readonly fields: ProjectEmployeeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProjectEmployee.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProjectEmployeeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProjectEmployee model
+   */
+  interface ProjectEmployeeFieldRefs {
+    readonly id: FieldRef<"ProjectEmployee", 'String'>
+    readonly projectId: FieldRef<"ProjectEmployee", 'String'>
+    readonly employeeId: FieldRef<"ProjectEmployee", 'String'>
+    readonly role: FieldRef<"ProjectEmployee", 'String'>
+    readonly assignedAt: FieldRef<"ProjectEmployee", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProjectEmployee findUnique
+   */
+  export type ProjectEmployeeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which ProjectEmployee to fetch.
+     */
+    where: ProjectEmployeeWhereUniqueInput
+  }
+
+  /**
+   * ProjectEmployee findUniqueOrThrow
+   */
+  export type ProjectEmployeeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which ProjectEmployee to fetch.
+     */
+    where: ProjectEmployeeWhereUniqueInput
+  }
+
+  /**
+   * ProjectEmployee findFirst
+   */
+  export type ProjectEmployeeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which ProjectEmployee to fetch.
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProjectEmployees to fetch.
+     */
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProjectEmployees.
+     */
+    cursor?: ProjectEmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProjectEmployees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProjectEmployees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProjectEmployees.
+     */
+    distinct?: ProjectEmployeeScalarFieldEnum | ProjectEmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProjectEmployee findFirstOrThrow
+   */
+  export type ProjectEmployeeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which ProjectEmployee to fetch.
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProjectEmployees to fetch.
+     */
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProjectEmployees.
+     */
+    cursor?: ProjectEmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProjectEmployees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProjectEmployees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProjectEmployees.
+     */
+    distinct?: ProjectEmployeeScalarFieldEnum | ProjectEmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProjectEmployee findMany
+   */
+  export type ProjectEmployeeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which ProjectEmployees to fetch.
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProjectEmployees to fetch.
+     */
+    orderBy?: ProjectEmployeeOrderByWithRelationInput | ProjectEmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProjectEmployees.
+     */
+    cursor?: ProjectEmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProjectEmployees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProjectEmployees.
+     */
+    skip?: number
+    distinct?: ProjectEmployeeScalarFieldEnum | ProjectEmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProjectEmployee create
+   */
+  export type ProjectEmployeeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProjectEmployee.
+     */
+    data: XOR<ProjectEmployeeCreateInput, ProjectEmployeeUncheckedCreateInput>
+  }
+
+  /**
+   * ProjectEmployee createMany
+   */
+  export type ProjectEmployeeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProjectEmployees.
+     */
+    data: ProjectEmployeeCreateManyInput | ProjectEmployeeCreateManyInput[]
+  }
+
+  /**
+   * ProjectEmployee createManyAndReturn
+   */
+  export type ProjectEmployeeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProjectEmployees.
+     */
+    data: ProjectEmployeeCreateManyInput | ProjectEmployeeCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProjectEmployee update
+   */
+  export type ProjectEmployeeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProjectEmployee.
+     */
+    data: XOR<ProjectEmployeeUpdateInput, ProjectEmployeeUncheckedUpdateInput>
+    /**
+     * Choose, which ProjectEmployee to update.
+     */
+    where: ProjectEmployeeWhereUniqueInput
+  }
+
+  /**
+   * ProjectEmployee updateMany
+   */
+  export type ProjectEmployeeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProjectEmployees.
+     */
+    data: XOR<ProjectEmployeeUpdateManyMutationInput, ProjectEmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which ProjectEmployees to update
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * Limit how many ProjectEmployees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProjectEmployee updateManyAndReturn
+   */
+  export type ProjectEmployeeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to update ProjectEmployees.
+     */
+    data: XOR<ProjectEmployeeUpdateManyMutationInput, ProjectEmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which ProjectEmployees to update
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * Limit how many ProjectEmployees to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProjectEmployee upsert
+   */
+  export type ProjectEmployeeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProjectEmployee to update in case it exists.
+     */
+    where: ProjectEmployeeWhereUniqueInput
+    /**
+     * In case the ProjectEmployee found by the `where` argument doesn't exist, create a new ProjectEmployee with this data.
+     */
+    create: XOR<ProjectEmployeeCreateInput, ProjectEmployeeUncheckedCreateInput>
+    /**
+     * In case the ProjectEmployee was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProjectEmployeeUpdateInput, ProjectEmployeeUncheckedUpdateInput>
+  }
+
+  /**
+   * ProjectEmployee delete
+   */
+  export type ProjectEmployeeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+    /**
+     * Filter which ProjectEmployee to delete.
+     */
+    where: ProjectEmployeeWhereUniqueInput
+  }
+
+  /**
+   * ProjectEmployee deleteMany
+   */
+  export type ProjectEmployeeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProjectEmployees to delete
+     */
+    where?: ProjectEmployeeWhereInput
+    /**
+     * Limit how many ProjectEmployees to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProjectEmployee without action
+   */
+  export type ProjectEmployeeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectEmployee
+     */
+    select?: ProjectEmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProjectEmployee
+     */
+    omit?: ProjectEmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectEmployeeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UsageLog
+   */
+
+  export type AggregateUsageLog = {
+    _count: UsageLogCountAggregateOutputType | null
+    _avg: UsageLogAvgAggregateOutputType | null
+    _sum: UsageLogSumAggregateOutputType | null
+    _min: UsageLogMinAggregateOutputType | null
+    _max: UsageLogMaxAggregateOutputType | null
+  }
+
+  export type UsageLogAvgAggregateOutputType = {
+    amountUsed: number | null
+  }
+
+  export type UsageLogSumAggregateOutputType = {
+    amountUsed: number | null
+  }
+
+  export type UsageLogMinAggregateOutputType = {
+    id: string | null
+    containerId: string | null
+    projectId: string | null
+    employeeId: string | null
+    amountUsed: number | null
+    usageDate: Date | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type UsageLogMaxAggregateOutputType = {
+    id: string | null
+    containerId: string | null
+    projectId: string | null
+    employeeId: string | null
+    amountUsed: number | null
+    usageDate: Date | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type UsageLogCountAggregateOutputType = {
+    id: number
+    containerId: number
+    projectId: number
+    employeeId: number
+    amountUsed: number
+    usageDate: number
+    notes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UsageLogAvgAggregateInputType = {
+    amountUsed?: true
+  }
+
+  export type UsageLogSumAggregateInputType = {
+    amountUsed?: true
+  }
+
+  export type UsageLogMinAggregateInputType = {
+    id?: true
+    containerId?: true
+    projectId?: true
+    employeeId?: true
+    amountUsed?: true
+    usageDate?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type UsageLogMaxAggregateInputType = {
+    id?: true
+    containerId?: true
+    projectId?: true
+    employeeId?: true
+    amountUsed?: true
+    usageDate?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type UsageLogCountAggregateInputType = {
+    id?: true
+    containerId?: true
+    projectId?: true
+    employeeId?: true
+    amountUsed?: true
+    usageDate?: true
+    notes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UsageLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UsageLog to aggregate.
+     */
+    where?: UsageLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UsageLogs to fetch.
+     */
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UsageLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UsageLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UsageLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UsageLogs
+    **/
+    _count?: true | UsageLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UsageLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UsageLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UsageLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UsageLogMaxAggregateInputType
+  }
+
+  export type GetUsageLogAggregateType<T extends UsageLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateUsageLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUsageLog[P]>
+      : GetScalarType<T[P], AggregateUsageLog[P]>
+  }
+
+
+
+
+  export type UsageLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsageLogWhereInput
+    orderBy?: UsageLogOrderByWithAggregationInput | UsageLogOrderByWithAggregationInput[]
+    by: UsageLogScalarFieldEnum[] | UsageLogScalarFieldEnum
+    having?: UsageLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UsageLogCountAggregateInputType | true
+    _avg?: UsageLogAvgAggregateInputType
+    _sum?: UsageLogSumAggregateInputType
+    _min?: UsageLogMinAggregateInputType
+    _max?: UsageLogMaxAggregateInputType
+  }
+
+  export type UsageLogGroupByOutputType = {
+    id: string
+    containerId: string
+    projectId: string
+    employeeId: string
+    amountUsed: number
+    usageDate: Date
+    notes: string | null
+    createdAt: Date
+    _count: UsageLogCountAggregateOutputType | null
+    _avg: UsageLogAvgAggregateOutputType | null
+    _sum: UsageLogSumAggregateOutputType | null
+    _min: UsageLogMinAggregateOutputType | null
+    _max: UsageLogMaxAggregateOutputType | null
+  }
+
+  type GetUsageLogGroupByPayload<T extends UsageLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UsageLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UsageLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UsageLogGroupByOutputType[P]>
+            : GetScalarType<T[P], UsageLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UsageLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    containerId?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    amountUsed?: boolean
+    usageDate?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usageLog"]>
+
+  export type UsageLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    containerId?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    amountUsed?: boolean
+    usageDate?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usageLog"]>
+
+  export type UsageLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    containerId?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    amountUsed?: boolean
+    usageDate?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usageLog"]>
+
+  export type UsageLogSelectScalar = {
+    id?: boolean
+    containerId?: boolean
+    projectId?: boolean
+    employeeId?: boolean
+    amountUsed?: boolean
+    usageDate?: boolean
+    notes?: boolean
+    createdAt?: boolean
+  }
+
+  export type UsageLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "containerId" | "projectId" | "employeeId" | "amountUsed" | "usageDate" | "notes" | "createdAt", ExtArgs["result"]["usageLog"]>
+  export type UsageLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type UsageLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type UsageLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    container?: boolean | ContainerDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $UsageLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UsageLog"
+    objects: {
+      container: Prisma.$ContainerPayload<ExtArgs>
+      project: Prisma.$ProjectPayload<ExtArgs>
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      containerId: string
+      projectId: string
+      employeeId: string
+      amountUsed: number
+      usageDate: Date
+      notes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["usageLog"]>
+    composites: {}
+  }
+
+  type UsageLogGetPayload<S extends boolean | null | undefined | UsageLogDefaultArgs> = $Result.GetResult<Prisma.$UsageLogPayload, S>
+
+  type UsageLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UsageLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UsageLogCountAggregateInputType | true
+    }
+
+  export interface UsageLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UsageLog'], meta: { name: 'UsageLog' } }
+    /**
+     * Find zero or one UsageLog that matches the filter.
+     * @param {UsageLogFindUniqueArgs} args - Arguments to find a UsageLog
+     * @example
+     * // Get one UsageLog
+     * const usageLog = await prisma.usageLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UsageLogFindUniqueArgs>(args: SelectSubset<T, UsageLogFindUniqueArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UsageLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UsageLogFindUniqueOrThrowArgs} args - Arguments to find a UsageLog
+     * @example
+     * // Get one UsageLog
+     * const usageLog = await prisma.usageLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UsageLogFindUniqueOrThrowArgs>(args: SelectSubset<T, UsageLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UsageLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogFindFirstArgs} args - Arguments to find a UsageLog
+     * @example
+     * // Get one UsageLog
+     * const usageLog = await prisma.usageLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UsageLogFindFirstArgs>(args?: SelectSubset<T, UsageLogFindFirstArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UsageLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogFindFirstOrThrowArgs} args - Arguments to find a UsageLog
+     * @example
+     * // Get one UsageLog
+     * const usageLog = await prisma.usageLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UsageLogFindFirstOrThrowArgs>(args?: SelectSubset<T, UsageLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UsageLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UsageLogs
+     * const usageLogs = await prisma.usageLog.findMany()
+     * 
+     * // Get first 10 UsageLogs
+     * const usageLogs = await prisma.usageLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const usageLogWithIdOnly = await prisma.usageLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UsageLogFindManyArgs>(args?: SelectSubset<T, UsageLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UsageLog.
+     * @param {UsageLogCreateArgs} args - Arguments to create a UsageLog.
+     * @example
+     * // Create one UsageLog
+     * const UsageLog = await prisma.usageLog.create({
+     *   data: {
+     *     // ... data to create a UsageLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends UsageLogCreateArgs>(args: SelectSubset<T, UsageLogCreateArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UsageLogs.
+     * @param {UsageLogCreateManyArgs} args - Arguments to create many UsageLogs.
+     * @example
+     * // Create many UsageLogs
+     * const usageLog = await prisma.usageLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UsageLogCreateManyArgs>(args?: SelectSubset<T, UsageLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UsageLogs and returns the data saved in the database.
+     * @param {UsageLogCreateManyAndReturnArgs} args - Arguments to create many UsageLogs.
+     * @example
+     * // Create many UsageLogs
+     * const usageLog = await prisma.usageLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UsageLogs and only return the `id`
+     * const usageLogWithIdOnly = await prisma.usageLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UsageLogCreateManyAndReturnArgs>(args?: SelectSubset<T, UsageLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UsageLog.
+     * @param {UsageLogDeleteArgs} args - Arguments to delete one UsageLog.
+     * @example
+     * // Delete one UsageLog
+     * const UsageLog = await prisma.usageLog.delete({
+     *   where: {
+     *     // ... filter to delete one UsageLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UsageLogDeleteArgs>(args: SelectSubset<T, UsageLogDeleteArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UsageLog.
+     * @param {UsageLogUpdateArgs} args - Arguments to update one UsageLog.
+     * @example
+     * // Update one UsageLog
+     * const usageLog = await prisma.usageLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UsageLogUpdateArgs>(args: SelectSubset<T, UsageLogUpdateArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UsageLogs.
+     * @param {UsageLogDeleteManyArgs} args - Arguments to filter UsageLogs to delete.
+     * @example
+     * // Delete a few UsageLogs
+     * const { count } = await prisma.usageLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UsageLogDeleteManyArgs>(args?: SelectSubset<T, UsageLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UsageLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UsageLogs
+     * const usageLog = await prisma.usageLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UsageLogUpdateManyArgs>(args: SelectSubset<T, UsageLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UsageLogs and returns the data updated in the database.
+     * @param {UsageLogUpdateManyAndReturnArgs} args - Arguments to update many UsageLogs.
+     * @example
+     * // Update many UsageLogs
+     * const usageLog = await prisma.usageLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UsageLogs and only return the `id`
+     * const usageLogWithIdOnly = await prisma.usageLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UsageLogUpdateManyAndReturnArgs>(args: SelectSubset<T, UsageLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UsageLog.
+     * @param {UsageLogUpsertArgs} args - Arguments to update or create a UsageLog.
+     * @example
+     * // Update or create a UsageLog
+     * const usageLog = await prisma.usageLog.upsert({
+     *   create: {
+     *     // ... data to create a UsageLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UsageLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UsageLogUpsertArgs>(args: SelectSubset<T, UsageLogUpsertArgs<ExtArgs>>): Prisma__UsageLogClient<$Result.GetResult<Prisma.$UsageLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UsageLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogCountArgs} args - Arguments to filter UsageLogs to count.
+     * @example
+     * // Count the number of UsageLogs
+     * const count = await prisma.usageLog.count({
+     *   where: {
+     *     // ... the filter for the UsageLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends UsageLogCountArgs>(
+      args?: Subset<T, UsageLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UsageLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UsageLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UsageLogAggregateArgs>(args: Subset<T, UsageLogAggregateArgs>): Prisma.PrismaPromise<GetUsageLogAggregateType<T>>
+
+    /**
+     * Group by UsageLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsageLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UsageLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UsageLogGroupByArgs['orderBy'] }
+        : { orderBy?: UsageLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UsageLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUsageLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UsageLog model
+   */
+  readonly fields: UsageLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UsageLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UsageLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    container<T extends ContainerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ContainerDefaultArgs<ExtArgs>>): Prisma__ContainerClient<$Result.GetResult<Prisma.$ContainerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UsageLog model
+   */
+  interface UsageLogFieldRefs {
+    readonly id: FieldRef<"UsageLog", 'String'>
+    readonly containerId: FieldRef<"UsageLog", 'String'>
+    readonly projectId: FieldRef<"UsageLog", 'String'>
+    readonly employeeId: FieldRef<"UsageLog", 'String'>
+    readonly amountUsed: FieldRef<"UsageLog", 'Float'>
+    readonly usageDate: FieldRef<"UsageLog", 'DateTime'>
+    readonly notes: FieldRef<"UsageLog", 'String'>
+    readonly createdAt: FieldRef<"UsageLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UsageLog findUnique
+   */
+  export type UsageLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter, which UsageLog to fetch.
+     */
+    where: UsageLogWhereUniqueInput
+  }
+
+  /**
+   * UsageLog findUniqueOrThrow
+   */
+  export type UsageLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter, which UsageLog to fetch.
+     */
+    where: UsageLogWhereUniqueInput
+  }
+
+  /**
+   * UsageLog findFirst
+   */
+  export type UsageLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter, which UsageLog to fetch.
+     */
+    where?: UsageLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UsageLogs to fetch.
+     */
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UsageLogs.
+     */
+    cursor?: UsageLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UsageLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UsageLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UsageLogs.
+     */
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * UsageLog findFirstOrThrow
+   */
+  export type UsageLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter, which UsageLog to fetch.
+     */
+    where?: UsageLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UsageLogs to fetch.
+     */
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UsageLogs.
+     */
+    cursor?: UsageLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UsageLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UsageLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UsageLogs.
+     */
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * UsageLog findMany
+   */
+  export type UsageLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter, which UsageLogs to fetch.
+     */
+    where?: UsageLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UsageLogs to fetch.
+     */
+    orderBy?: UsageLogOrderByWithRelationInput | UsageLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UsageLogs.
+     */
+    cursor?: UsageLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UsageLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UsageLogs.
+     */
+    skip?: number
+    distinct?: UsageLogScalarFieldEnum | UsageLogScalarFieldEnum[]
+  }
+
+  /**
+   * UsageLog create
+   */
+  export type UsageLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UsageLog.
+     */
+    data: XOR<UsageLogCreateInput, UsageLogUncheckedCreateInput>
+  }
+
+  /**
+   * UsageLog createMany
+   */
+  export type UsageLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UsageLogs.
+     */
+    data: UsageLogCreateManyInput | UsageLogCreateManyInput[]
+  }
+
+  /**
+   * UsageLog createManyAndReturn
+   */
+  export type UsageLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many UsageLogs.
+     */
+    data: UsageLogCreateManyInput | UsageLogCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UsageLog update
+   */
+  export type UsageLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UsageLog.
+     */
+    data: XOR<UsageLogUpdateInput, UsageLogUncheckedUpdateInput>
+    /**
+     * Choose, which UsageLog to update.
+     */
+    where: UsageLogWhereUniqueInput
+  }
+
+  /**
+   * UsageLog updateMany
+   */
+  export type UsageLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UsageLogs.
+     */
+    data: XOR<UsageLogUpdateManyMutationInput, UsageLogUncheckedUpdateManyInput>
+    /**
+     * Filter which UsageLogs to update
+     */
+    where?: UsageLogWhereInput
+    /**
+     * Limit how many UsageLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UsageLog updateManyAndReturn
+   */
+  export type UsageLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * The data used to update UsageLogs.
+     */
+    data: XOR<UsageLogUpdateManyMutationInput, UsageLogUncheckedUpdateManyInput>
+    /**
+     * Filter which UsageLogs to update
+     */
+    where?: UsageLogWhereInput
+    /**
+     * Limit how many UsageLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UsageLog upsert
+   */
+  export type UsageLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UsageLog to update in case it exists.
+     */
+    where: UsageLogWhereUniqueInput
+    /**
+     * In case the UsageLog found by the `where` argument doesn't exist, create a new UsageLog with this data.
+     */
+    create: XOR<UsageLogCreateInput, UsageLogUncheckedCreateInput>
+    /**
+     * In case the UsageLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UsageLogUpdateInput, UsageLogUncheckedUpdateInput>
+  }
+
+  /**
+   * UsageLog delete
+   */
+  export type UsageLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+    /**
+     * Filter which UsageLog to delete.
+     */
+    where: UsageLogWhereUniqueInput
+  }
+
+  /**
+   * UsageLog deleteMany
+   */
+  export type UsageLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UsageLogs to delete
+     */
+    where?: UsageLogWhereInput
+    /**
+     * Limit how many UsageLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UsageLog without action
+   */
+  export type UsageLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsageLog
+     */
+    select?: UsageLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsageLog
+     */
+    omit?: UsageLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsageLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -6766,6 +14300,92 @@ export namespace Prisma {
   export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
+  export const ChemicalScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    casNumber: 'casNumber',
+    category: 'category',
+    hazardClass: 'hazardClass',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChemicalScalarFieldEnum = (typeof ChemicalScalarFieldEnum)[keyof typeof ChemicalScalarFieldEnum]
+
+
+  export const ContainerScalarFieldEnum: {
+    id: 'id',
+    barcode: 'barcode',
+    chemicalId: 'chemicalId',
+    lotNumber: 'lotNumber',
+    supplier: 'supplier',
+    receiveDate: 'receiveDate',
+    expiryDate: 'expiryDate',
+    initialAmount: 'initialAmount',
+    currentAmount: 'currentAmount',
+    unit: 'unit',
+    location: 'location',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ContainerScalarFieldEnum = (typeof ContainerScalarFieldEnum)[keyof typeof ContainerScalarFieldEnum]
+
+
+  export const ProjectScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    code: 'code',
+    description: 'description',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+  export const EmployeeScalarFieldEnum: {
+    id: 'id',
+    firstName: 'firstName',
+    lastName: 'lastName',
+    email: 'email',
+    position: 'position',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
+
+
+  export const ProjectEmployeeScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    employeeId: 'employeeId',
+    role: 'role',
+    assignedAt: 'assignedAt'
+  };
+
+  export type ProjectEmployeeScalarFieldEnum = (typeof ProjectEmployeeScalarFieldEnum)[keyof typeof ProjectEmployeeScalarFieldEnum]
+
+
+  export const UsageLogScalarFieldEnum: {
+    id: 'id',
+    containerId: 'containerId',
+    projectId: 'projectId',
+    employeeId: 'employeeId',
+    amountUsed: 'amountUsed',
+    usageDate: 'usageDate',
+    notes: 'notes',
+    createdAt: 'createdAt'
+  };
+
+  export type UsageLogScalarFieldEnum = (typeof UsageLogScalarFieldEnum)[keyof typeof UsageLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -6812,6 +14432,20 @@ export namespace Prisma {
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'ContainerStatus'
+   */
+  export type EnumContainerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContainerStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProjectStatus'
+   */
+  export type EnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus'>
     
   /**
    * Deep Input Types
@@ -7125,6 +14759,459 @@ export namespace Prisma {
     identifier?: StringWithAggregatesFilter<"VerificationToken"> | string
     token?: StringWithAggregatesFilter<"VerificationToken"> | string
     expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
+  }
+
+  export type ChemicalWhereInput = {
+    AND?: ChemicalWhereInput | ChemicalWhereInput[]
+    OR?: ChemicalWhereInput[]
+    NOT?: ChemicalWhereInput | ChemicalWhereInput[]
+    id?: StringFilter<"Chemical"> | string
+    name?: StringFilter<"Chemical"> | string
+    casNumber?: StringNullableFilter<"Chemical"> | string | null
+    category?: StringFilter<"Chemical"> | string
+    hazardClass?: StringNullableFilter<"Chemical"> | string | null
+    createdAt?: DateTimeFilter<"Chemical"> | Date | string
+    updatedAt?: DateTimeFilter<"Chemical"> | Date | string
+    containers?: ContainerListRelationFilter
+  }
+
+  export type ChemicalOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    casNumber?: SortOrderInput | SortOrder
+    category?: SortOrder
+    hazardClass?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    containers?: ContainerOrderByRelationAggregateInput
+  }
+
+  export type ChemicalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    name?: string
+    casNumber?: string
+    AND?: ChemicalWhereInput | ChemicalWhereInput[]
+    OR?: ChemicalWhereInput[]
+    NOT?: ChemicalWhereInput | ChemicalWhereInput[]
+    category?: StringFilter<"Chemical"> | string
+    hazardClass?: StringNullableFilter<"Chemical"> | string | null
+    createdAt?: DateTimeFilter<"Chemical"> | Date | string
+    updatedAt?: DateTimeFilter<"Chemical"> | Date | string
+    containers?: ContainerListRelationFilter
+  }, "id" | "name" | "casNumber">
+
+  export type ChemicalOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    casNumber?: SortOrderInput | SortOrder
+    category?: SortOrder
+    hazardClass?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChemicalCountOrderByAggregateInput
+    _max?: ChemicalMaxOrderByAggregateInput
+    _min?: ChemicalMinOrderByAggregateInput
+  }
+
+  export type ChemicalScalarWhereWithAggregatesInput = {
+    AND?: ChemicalScalarWhereWithAggregatesInput | ChemicalScalarWhereWithAggregatesInput[]
+    OR?: ChemicalScalarWhereWithAggregatesInput[]
+    NOT?: ChemicalScalarWhereWithAggregatesInput | ChemicalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Chemical"> | string
+    name?: StringWithAggregatesFilter<"Chemical"> | string
+    casNumber?: StringNullableWithAggregatesFilter<"Chemical"> | string | null
+    category?: StringWithAggregatesFilter<"Chemical"> | string
+    hazardClass?: StringNullableWithAggregatesFilter<"Chemical"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Chemical"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Chemical"> | Date | string
+  }
+
+  export type ContainerWhereInput = {
+    AND?: ContainerWhereInput | ContainerWhereInput[]
+    OR?: ContainerWhereInput[]
+    NOT?: ContainerWhereInput | ContainerWhereInput[]
+    id?: StringFilter<"Container"> | string
+    barcode?: StringFilter<"Container"> | string
+    chemicalId?: StringFilter<"Container"> | string
+    lotNumber?: StringFilter<"Container"> | string
+    supplier?: StringFilter<"Container"> | string
+    receiveDate?: DateTimeFilter<"Container"> | Date | string
+    expiryDate?: DateTimeNullableFilter<"Container"> | Date | string | null
+    initialAmount?: FloatFilter<"Container"> | number
+    currentAmount?: FloatFilter<"Container"> | number
+    unit?: StringFilter<"Container"> | string
+    location?: StringNullableFilter<"Container"> | string | null
+    status?: EnumContainerStatusFilter<"Container"> | $Enums.ContainerStatus
+    createdAt?: DateTimeFilter<"Container"> | Date | string
+    updatedAt?: DateTimeFilter<"Container"> | Date | string
+    chemical?: XOR<ChemicalScalarRelationFilter, ChemicalWhereInput>
+    usageLogs?: UsageLogListRelationFilter
+  }
+
+  export type ContainerOrderByWithRelationInput = {
+    id?: SortOrder
+    barcode?: SortOrder
+    chemicalId?: SortOrder
+    lotNumber?: SortOrder
+    supplier?: SortOrder
+    receiveDate?: SortOrder
+    expiryDate?: SortOrderInput | SortOrder
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+    unit?: SortOrder
+    location?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    chemical?: ChemicalOrderByWithRelationInput
+    usageLogs?: UsageLogOrderByRelationAggregateInput
+  }
+
+  export type ContainerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    barcode?: string
+    AND?: ContainerWhereInput | ContainerWhereInput[]
+    OR?: ContainerWhereInput[]
+    NOT?: ContainerWhereInput | ContainerWhereInput[]
+    chemicalId?: StringFilter<"Container"> | string
+    lotNumber?: StringFilter<"Container"> | string
+    supplier?: StringFilter<"Container"> | string
+    receiveDate?: DateTimeFilter<"Container"> | Date | string
+    expiryDate?: DateTimeNullableFilter<"Container"> | Date | string | null
+    initialAmount?: FloatFilter<"Container"> | number
+    currentAmount?: FloatFilter<"Container"> | number
+    unit?: StringFilter<"Container"> | string
+    location?: StringNullableFilter<"Container"> | string | null
+    status?: EnumContainerStatusFilter<"Container"> | $Enums.ContainerStatus
+    createdAt?: DateTimeFilter<"Container"> | Date | string
+    updatedAt?: DateTimeFilter<"Container"> | Date | string
+    chemical?: XOR<ChemicalScalarRelationFilter, ChemicalWhereInput>
+    usageLogs?: UsageLogListRelationFilter
+  }, "id" | "barcode">
+
+  export type ContainerOrderByWithAggregationInput = {
+    id?: SortOrder
+    barcode?: SortOrder
+    chemicalId?: SortOrder
+    lotNumber?: SortOrder
+    supplier?: SortOrder
+    receiveDate?: SortOrder
+    expiryDate?: SortOrderInput | SortOrder
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+    unit?: SortOrder
+    location?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ContainerCountOrderByAggregateInput
+    _avg?: ContainerAvgOrderByAggregateInput
+    _max?: ContainerMaxOrderByAggregateInput
+    _min?: ContainerMinOrderByAggregateInput
+    _sum?: ContainerSumOrderByAggregateInput
+  }
+
+  export type ContainerScalarWhereWithAggregatesInput = {
+    AND?: ContainerScalarWhereWithAggregatesInput | ContainerScalarWhereWithAggregatesInput[]
+    OR?: ContainerScalarWhereWithAggregatesInput[]
+    NOT?: ContainerScalarWhereWithAggregatesInput | ContainerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Container"> | string
+    barcode?: StringWithAggregatesFilter<"Container"> | string
+    chemicalId?: StringWithAggregatesFilter<"Container"> | string
+    lotNumber?: StringWithAggregatesFilter<"Container"> | string
+    supplier?: StringWithAggregatesFilter<"Container"> | string
+    receiveDate?: DateTimeWithAggregatesFilter<"Container"> | Date | string
+    expiryDate?: DateTimeNullableWithAggregatesFilter<"Container"> | Date | string | null
+    initialAmount?: FloatWithAggregatesFilter<"Container"> | number
+    currentAmount?: FloatWithAggregatesFilter<"Container"> | number
+    unit?: StringWithAggregatesFilter<"Container"> | string
+    location?: StringNullableWithAggregatesFilter<"Container"> | string | null
+    status?: EnumContainerStatusWithAggregatesFilter<"Container"> | $Enums.ContainerStatus
+    createdAt?: DateTimeWithAggregatesFilter<"Container"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Container"> | Date | string
+  }
+
+  export type ProjectWhereInput = {
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    id?: StringFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    code?: StringFilter<"Project"> | string
+    description?: StringNullableFilter<"Project"> | string | null
+    startDate?: DateTimeFilter<"Project"> | Date | string
+    endDate?: DateTimeNullableFilter<"Project"> | Date | string | null
+    status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
+    employees?: ProjectEmployeeListRelationFilter
+    usageLogs?: UsageLogListRelationFilter
+  }
+
+  export type ProjectOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employees?: ProjectEmployeeOrderByRelationAggregateInput
+    usageLogs?: UsageLogOrderByRelationAggregateInput
+  }
+
+  export type ProjectWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    name?: StringFilter<"Project"> | string
+    description?: StringNullableFilter<"Project"> | string | null
+    startDate?: DateTimeFilter<"Project"> | Date | string
+    endDate?: DateTimeNullableFilter<"Project"> | Date | string | null
+    status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
+    employees?: ProjectEmployeeListRelationFilter
+    usageLogs?: UsageLogListRelationFilter
+  }, "id" | "code">
+
+  export type ProjectOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProjectCountOrderByAggregateInput
+    _max?: ProjectMaxOrderByAggregateInput
+    _min?: ProjectMinOrderByAggregateInput
+  }
+
+  export type ProjectScalarWhereWithAggregatesInput = {
+    AND?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    OR?: ProjectScalarWhereWithAggregatesInput[]
+    NOT?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Project"> | string
+    name?: StringWithAggregatesFilter<"Project"> | string
+    code?: StringWithAggregatesFilter<"Project"> | string
+    description?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    startDate?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+    endDate?: DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+    status?: EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
+    createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+  }
+
+  export type EmployeeWhereInput = {
+    AND?: EmployeeWhereInput | EmployeeWhereInput[]
+    OR?: EmployeeWhereInput[]
+    NOT?: EmployeeWhereInput | EmployeeWhereInput[]
+    id?: StringFilter<"Employee"> | string
+    firstName?: StringFilter<"Employee"> | string
+    lastName?: StringFilter<"Employee"> | string
+    email?: StringFilter<"Employee"> | string
+    position?: StringNullableFilter<"Employee"> | string | null
+    createdAt?: DateTimeFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeFilter<"Employee"> | Date | string
+    projects?: ProjectEmployeeListRelationFilter
+    usageLogs?: UsageLogListRelationFilter
+  }
+
+  export type EmployeeOrderByWithRelationInput = {
+    id?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    position?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    projects?: ProjectEmployeeOrderByRelationAggregateInput
+    usageLogs?: UsageLogOrderByRelationAggregateInput
+  }
+
+  export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: EmployeeWhereInput | EmployeeWhereInput[]
+    OR?: EmployeeWhereInput[]
+    NOT?: EmployeeWhereInput | EmployeeWhereInput[]
+    firstName?: StringFilter<"Employee"> | string
+    lastName?: StringFilter<"Employee"> | string
+    position?: StringNullableFilter<"Employee"> | string | null
+    createdAt?: DateTimeFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeFilter<"Employee"> | Date | string
+    projects?: ProjectEmployeeListRelationFilter
+    usageLogs?: UsageLogListRelationFilter
+  }, "id" | "email">
+
+  export type EmployeeOrderByWithAggregationInput = {
+    id?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    position?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: EmployeeCountOrderByAggregateInput
+    _max?: EmployeeMaxOrderByAggregateInput
+    _min?: EmployeeMinOrderByAggregateInput
+  }
+
+  export type EmployeeScalarWhereWithAggregatesInput = {
+    AND?: EmployeeScalarWhereWithAggregatesInput | EmployeeScalarWhereWithAggregatesInput[]
+    OR?: EmployeeScalarWhereWithAggregatesInput[]
+    NOT?: EmployeeScalarWhereWithAggregatesInput | EmployeeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Employee"> | string
+    firstName?: StringWithAggregatesFilter<"Employee"> | string
+    lastName?: StringWithAggregatesFilter<"Employee"> | string
+    email?: StringWithAggregatesFilter<"Employee"> | string
+    position?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Employee"> | Date | string
+  }
+
+  export type ProjectEmployeeWhereInput = {
+    AND?: ProjectEmployeeWhereInput | ProjectEmployeeWhereInput[]
+    OR?: ProjectEmployeeWhereInput[]
+    NOT?: ProjectEmployeeWhereInput | ProjectEmployeeWhereInput[]
+    id?: StringFilter<"ProjectEmployee"> | string
+    projectId?: StringFilter<"ProjectEmployee"> | string
+    employeeId?: StringFilter<"ProjectEmployee"> | string
+    role?: StringNullableFilter<"ProjectEmployee"> | string | null
+    assignedAt?: DateTimeFilter<"ProjectEmployee"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type ProjectEmployeeOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    role?: SortOrderInput | SortOrder
+    assignedAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+    employee?: EmployeeOrderByWithRelationInput
+  }
+
+  export type ProjectEmployeeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    projectId_employeeId?: ProjectEmployeeProjectIdEmployeeIdCompoundUniqueInput
+    AND?: ProjectEmployeeWhereInput | ProjectEmployeeWhereInput[]
+    OR?: ProjectEmployeeWhereInput[]
+    NOT?: ProjectEmployeeWhereInput | ProjectEmployeeWhereInput[]
+    projectId?: StringFilter<"ProjectEmployee"> | string
+    employeeId?: StringFilter<"ProjectEmployee"> | string
+    role?: StringNullableFilter<"ProjectEmployee"> | string | null
+    assignedAt?: DateTimeFilter<"ProjectEmployee"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "projectId_employeeId">
+
+  export type ProjectEmployeeOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    role?: SortOrderInput | SortOrder
+    assignedAt?: SortOrder
+    _count?: ProjectEmployeeCountOrderByAggregateInput
+    _max?: ProjectEmployeeMaxOrderByAggregateInput
+    _min?: ProjectEmployeeMinOrderByAggregateInput
+  }
+
+  export type ProjectEmployeeScalarWhereWithAggregatesInput = {
+    AND?: ProjectEmployeeScalarWhereWithAggregatesInput | ProjectEmployeeScalarWhereWithAggregatesInput[]
+    OR?: ProjectEmployeeScalarWhereWithAggregatesInput[]
+    NOT?: ProjectEmployeeScalarWhereWithAggregatesInput | ProjectEmployeeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProjectEmployee"> | string
+    projectId?: StringWithAggregatesFilter<"ProjectEmployee"> | string
+    employeeId?: StringWithAggregatesFilter<"ProjectEmployee"> | string
+    role?: StringNullableWithAggregatesFilter<"ProjectEmployee"> | string | null
+    assignedAt?: DateTimeWithAggregatesFilter<"ProjectEmployee"> | Date | string
+  }
+
+  export type UsageLogWhereInput = {
+    AND?: UsageLogWhereInput | UsageLogWhereInput[]
+    OR?: UsageLogWhereInput[]
+    NOT?: UsageLogWhereInput | UsageLogWhereInput[]
+    id?: StringFilter<"UsageLog"> | string
+    containerId?: StringFilter<"UsageLog"> | string
+    projectId?: StringFilter<"UsageLog"> | string
+    employeeId?: StringFilter<"UsageLog"> | string
+    amountUsed?: FloatFilter<"UsageLog"> | number
+    usageDate?: DateTimeFilter<"UsageLog"> | Date | string
+    notes?: StringNullableFilter<"UsageLog"> | string | null
+    createdAt?: DateTimeFilter<"UsageLog"> | Date | string
+    container?: XOR<ContainerScalarRelationFilter, ContainerWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type UsageLogOrderByWithRelationInput = {
+    id?: SortOrder
+    containerId?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    amountUsed?: SortOrder
+    usageDate?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    container?: ContainerOrderByWithRelationInput
+    project?: ProjectOrderByWithRelationInput
+    employee?: EmployeeOrderByWithRelationInput
+  }
+
+  export type UsageLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UsageLogWhereInput | UsageLogWhereInput[]
+    OR?: UsageLogWhereInput[]
+    NOT?: UsageLogWhereInput | UsageLogWhereInput[]
+    containerId?: StringFilter<"UsageLog"> | string
+    projectId?: StringFilter<"UsageLog"> | string
+    employeeId?: StringFilter<"UsageLog"> | string
+    amountUsed?: FloatFilter<"UsageLog"> | number
+    usageDate?: DateTimeFilter<"UsageLog"> | Date | string
+    notes?: StringNullableFilter<"UsageLog"> | string | null
+    createdAt?: DateTimeFilter<"UsageLog"> | Date | string
+    container?: XOR<ContainerScalarRelationFilter, ContainerWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id">
+
+  export type UsageLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    containerId?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    amountUsed?: SortOrder
+    usageDate?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: UsageLogCountOrderByAggregateInput
+    _avg?: UsageLogAvgOrderByAggregateInput
+    _max?: UsageLogMaxOrderByAggregateInput
+    _min?: UsageLogMinOrderByAggregateInput
+    _sum?: UsageLogSumOrderByAggregateInput
+  }
+
+  export type UsageLogScalarWhereWithAggregatesInput = {
+    AND?: UsageLogScalarWhereWithAggregatesInput | UsageLogScalarWhereWithAggregatesInput[]
+    OR?: UsageLogScalarWhereWithAggregatesInput[]
+    NOT?: UsageLogScalarWhereWithAggregatesInput | UsageLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UsageLog"> | string
+    containerId?: StringWithAggregatesFilter<"UsageLog"> | string
+    projectId?: StringWithAggregatesFilter<"UsageLog"> | string
+    employeeId?: StringWithAggregatesFilter<"UsageLog"> | string
+    amountUsed?: FloatWithAggregatesFilter<"UsageLog"> | number
+    usageDate?: DateTimeWithAggregatesFilter<"UsageLog"> | Date | string
+    notes?: StringNullableWithAggregatesFilter<"UsageLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UsageLog"> | Date | string
   }
 
   export type PostCreateInput = {
@@ -7446,6 +15533,500 @@ export namespace Prisma {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChemicalCreateInput = {
+    id?: string
+    name: string
+    casNumber?: string | null
+    category: string
+    hazardClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    containers?: ContainerCreateNestedManyWithoutChemicalInput
+  }
+
+  export type ChemicalUncheckedCreateInput = {
+    id?: string
+    name: string
+    casNumber?: string | null
+    category: string
+    hazardClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    containers?: ContainerUncheckedCreateNestedManyWithoutChemicalInput
+  }
+
+  export type ChemicalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    containers?: ContainerUpdateManyWithoutChemicalNestedInput
+  }
+
+  export type ChemicalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    containers?: ContainerUncheckedUpdateManyWithoutChemicalNestedInput
+  }
+
+  export type ChemicalCreateManyInput = {
+    id?: string
+    name: string
+    casNumber?: string | null
+    category: string
+    hazardClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChemicalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChemicalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ContainerCreateInput = {
+    id?: string
+    barcode: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chemical: ChemicalCreateNestedOneWithoutContainersInput
+    usageLogs?: UsageLogCreateNestedManyWithoutContainerInput
+  }
+
+  export type ContainerUncheckedCreateInput = {
+    id?: string
+    barcode: string
+    chemicalId: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutContainerInput
+  }
+
+  export type ContainerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chemical?: ChemicalUpdateOneRequiredWithoutContainersNestedInput
+    usageLogs?: UsageLogUpdateManyWithoutContainerNestedInput
+  }
+
+  export type ContainerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    chemicalId?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutContainerNestedInput
+  }
+
+  export type ContainerCreateManyInput = {
+    id?: string
+    barcode: string
+    chemicalId: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ContainerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ContainerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    chemicalId?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectCreateInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employees?: ProjectEmployeeCreateNestedManyWithoutProjectInput
+    usageLogs?: UsageLogCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employees?: ProjectEmployeeUncheckedCreateNestedManyWithoutProjectInput
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employees?: ProjectEmployeeUpdateManyWithoutProjectNestedInput
+    usageLogs?: UsageLogUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employees?: ProjectEmployeeUncheckedUpdateManyWithoutProjectNestedInput
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectCreateManyInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProjectUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCreateInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projects?: ProjectEmployeeCreateNestedManyWithoutEmployeeInput
+    usageLogs?: UsageLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projects?: ProjectEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectEmployeeUpdateManyWithoutEmployeeNestedInput
+    usageLogs?: UsageLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeCreateManyInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmployeeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeCreateInput = {
+    id?: string
+    role?: string | null
+    assignedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutEmployeesInput
+    employee: EmployeeCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectEmployeeUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    employeeId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type ProjectEmployeeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutEmployeesNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutProjectsNestedInput
+  }
+
+  export type ProjectEmployeeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeCreateManyInput = {
+    id?: string
+    projectId: string
+    employeeId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type ProjectEmployeeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogCreateInput = {
+    id?: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+    container: ContainerCreateNestedOneWithoutUsageLogsInput
+    project: ProjectCreateNestedOneWithoutUsageLogsInput
+    employee: EmployeeCreateNestedOneWithoutUsageLogsInput
+  }
+
+  export type UsageLogUncheckedCreateInput = {
+    id?: string
+    containerId: string
+    projectId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    container?: ContainerUpdateOneRequiredWithoutUsageLogsNestedInput
+    project?: ProjectUpdateOneRequiredWithoutUsageLogsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutUsageLogsNestedInput
+  }
+
+  export type UsageLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogCreateManyInput = {
+    id?: string
+    containerId: string
+    projectId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -7817,6 +16398,344 @@ export namespace Prisma {
     expires?: SortOrder
   }
 
+  export type ContainerListRelationFilter = {
+    every?: ContainerWhereInput
+    some?: ContainerWhereInput
+    none?: ContainerWhereInput
+  }
+
+  export type ContainerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChemicalCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    casNumber?: SortOrder
+    category?: SortOrder
+    hazardClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChemicalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    casNumber?: SortOrder
+    category?: SortOrder
+    hazardClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChemicalMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    casNumber?: SortOrder
+    category?: SortOrder
+    hazardClass?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type EnumContainerStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ContainerStatus | EnumContainerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ContainerStatus[]
+    notIn?: $Enums.ContainerStatus[]
+    not?: NestedEnumContainerStatusFilter<$PrismaModel> | $Enums.ContainerStatus
+  }
+
+  export type ChemicalScalarRelationFilter = {
+    is?: ChemicalWhereInput
+    isNot?: ChemicalWhereInput
+  }
+
+  export type UsageLogListRelationFilter = {
+    every?: UsageLogWhereInput
+    some?: UsageLogWhereInput
+    none?: UsageLogWhereInput
+  }
+
+  export type UsageLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ContainerCountOrderByAggregateInput = {
+    id?: SortOrder
+    barcode?: SortOrder
+    chemicalId?: SortOrder
+    lotNumber?: SortOrder
+    supplier?: SortOrder
+    receiveDate?: SortOrder
+    expiryDate?: SortOrder
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+    unit?: SortOrder
+    location?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ContainerAvgOrderByAggregateInput = {
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+  }
+
+  export type ContainerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    barcode?: SortOrder
+    chemicalId?: SortOrder
+    lotNumber?: SortOrder
+    supplier?: SortOrder
+    receiveDate?: SortOrder
+    expiryDate?: SortOrder
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+    unit?: SortOrder
+    location?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ContainerMinOrderByAggregateInput = {
+    id?: SortOrder
+    barcode?: SortOrder
+    chemicalId?: SortOrder
+    lotNumber?: SortOrder
+    supplier?: SortOrder
+    receiveDate?: SortOrder
+    expiryDate?: SortOrder
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+    unit?: SortOrder
+    location?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ContainerSumOrderByAggregateInput = {
+    initialAmount?: SortOrder
+    currentAmount?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type EnumContainerStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ContainerStatus | EnumContainerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ContainerStatus[]
+    notIn?: $Enums.ContainerStatus[]
+    not?: NestedEnumContainerStatusWithAggregatesFilter<$PrismaModel> | $Enums.ContainerStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumContainerStatusFilter<$PrismaModel>
+    _max?: NestedEnumContainerStatusFilter<$PrismaModel>
+  }
+
+  export type EnumProjectStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[]
+    notIn?: $Enums.ProjectStatus[]
+    not?: NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+  }
+
+  export type ProjectEmployeeListRelationFilter = {
+    every?: ProjectEmployeeWhereInput
+    some?: ProjectEmployeeWhereInput
+    none?: ProjectEmployeeWhereInput
+  }
+
+  export type ProjectEmployeeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProjectCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[]
+    notIn?: $Enums.ProjectStatus[]
+    not?: NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProjectStatusFilter<$PrismaModel>
+    _max?: NestedEnumProjectStatusFilter<$PrismaModel>
+  }
+
+  export type EmployeeCountOrderByAggregateInput = {
+    id?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    position?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmployeeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    position?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmployeeMinOrderByAggregateInput = {
+    id?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    email?: SortOrder
+    position?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectScalarRelationFilter = {
+    is?: ProjectWhereInput
+    isNot?: ProjectWhereInput
+  }
+
+  export type EmployeeScalarRelationFilter = {
+    is?: EmployeeWhereInput
+    isNot?: EmployeeWhereInput
+  }
+
+  export type ProjectEmployeeProjectIdEmployeeIdCompoundUniqueInput = {
+    projectId: string
+    employeeId: string
+  }
+
+  export type ProjectEmployeeCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    role?: SortOrder
+    assignedAt?: SortOrder
+  }
+
+  export type ProjectEmployeeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    role?: SortOrder
+    assignedAt?: SortOrder
+  }
+
+  export type ProjectEmployeeMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    role?: SortOrder
+    assignedAt?: SortOrder
+  }
+
+  export type ContainerScalarRelationFilter = {
+    is?: ContainerWhereInput
+    isNot?: ContainerWhereInput
+  }
+
+  export type UsageLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    containerId?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    amountUsed?: SortOrder
+    usageDate?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UsageLogAvgOrderByAggregateInput = {
+    amountUsed?: SortOrder
+  }
+
+  export type UsageLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    containerId?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    amountUsed?: SortOrder
+    usageDate?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UsageLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    containerId?: SortOrder
+    projectId?: SortOrder
+    employeeId?: SortOrder
+    amountUsed?: SortOrder
+    usageDate?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UsageLogSumOrderByAggregateInput = {
+    amountUsed?: SortOrder
+  }
+
   export type UserCreateNestedOneWithoutPostsInput = {
     create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
     connectOrCreate?: UserCreateOrConnectWithoutPostsInput
@@ -8017,6 +16936,358 @@ export namespace Prisma {
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
   }
 
+  export type ContainerCreateNestedManyWithoutChemicalInput = {
+    create?: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput> | ContainerCreateWithoutChemicalInput[] | ContainerUncheckedCreateWithoutChemicalInput[]
+    connectOrCreate?: ContainerCreateOrConnectWithoutChemicalInput | ContainerCreateOrConnectWithoutChemicalInput[]
+    createMany?: ContainerCreateManyChemicalInputEnvelope
+    connect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+  }
+
+  export type ContainerUncheckedCreateNestedManyWithoutChemicalInput = {
+    create?: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput> | ContainerCreateWithoutChemicalInput[] | ContainerUncheckedCreateWithoutChemicalInput[]
+    connectOrCreate?: ContainerCreateOrConnectWithoutChemicalInput | ContainerCreateOrConnectWithoutChemicalInput[]
+    createMany?: ContainerCreateManyChemicalInputEnvelope
+    connect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+  }
+
+  export type ContainerUpdateManyWithoutChemicalNestedInput = {
+    create?: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput> | ContainerCreateWithoutChemicalInput[] | ContainerUncheckedCreateWithoutChemicalInput[]
+    connectOrCreate?: ContainerCreateOrConnectWithoutChemicalInput | ContainerCreateOrConnectWithoutChemicalInput[]
+    upsert?: ContainerUpsertWithWhereUniqueWithoutChemicalInput | ContainerUpsertWithWhereUniqueWithoutChemicalInput[]
+    createMany?: ContainerCreateManyChemicalInputEnvelope
+    set?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    disconnect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    delete?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    connect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    update?: ContainerUpdateWithWhereUniqueWithoutChemicalInput | ContainerUpdateWithWhereUniqueWithoutChemicalInput[]
+    updateMany?: ContainerUpdateManyWithWhereWithoutChemicalInput | ContainerUpdateManyWithWhereWithoutChemicalInput[]
+    deleteMany?: ContainerScalarWhereInput | ContainerScalarWhereInput[]
+  }
+
+  export type ContainerUncheckedUpdateManyWithoutChemicalNestedInput = {
+    create?: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput> | ContainerCreateWithoutChemicalInput[] | ContainerUncheckedCreateWithoutChemicalInput[]
+    connectOrCreate?: ContainerCreateOrConnectWithoutChemicalInput | ContainerCreateOrConnectWithoutChemicalInput[]
+    upsert?: ContainerUpsertWithWhereUniqueWithoutChemicalInput | ContainerUpsertWithWhereUniqueWithoutChemicalInput[]
+    createMany?: ContainerCreateManyChemicalInputEnvelope
+    set?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    disconnect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    delete?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    connect?: ContainerWhereUniqueInput | ContainerWhereUniqueInput[]
+    update?: ContainerUpdateWithWhereUniqueWithoutChemicalInput | ContainerUpdateWithWhereUniqueWithoutChemicalInput[]
+    updateMany?: ContainerUpdateManyWithWhereWithoutChemicalInput | ContainerUpdateManyWithWhereWithoutChemicalInput[]
+    deleteMany?: ContainerScalarWhereInput | ContainerScalarWhereInput[]
+  }
+
+  export type ChemicalCreateNestedOneWithoutContainersInput = {
+    create?: XOR<ChemicalCreateWithoutContainersInput, ChemicalUncheckedCreateWithoutContainersInput>
+    connectOrCreate?: ChemicalCreateOrConnectWithoutContainersInput
+    connect?: ChemicalWhereUniqueInput
+  }
+
+  export type UsageLogCreateNestedManyWithoutContainerInput = {
+    create?: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput> | UsageLogCreateWithoutContainerInput[] | UsageLogUncheckedCreateWithoutContainerInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutContainerInput | UsageLogCreateOrConnectWithoutContainerInput[]
+    createMany?: UsageLogCreateManyContainerInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type UsageLogUncheckedCreateNestedManyWithoutContainerInput = {
+    create?: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput> | UsageLogCreateWithoutContainerInput[] | UsageLogUncheckedCreateWithoutContainerInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutContainerInput | UsageLogCreateOrConnectWithoutContainerInput[]
+    createMany?: UsageLogCreateManyContainerInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumContainerStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ContainerStatus
+  }
+
+  export type ChemicalUpdateOneRequiredWithoutContainersNestedInput = {
+    create?: XOR<ChemicalCreateWithoutContainersInput, ChemicalUncheckedCreateWithoutContainersInput>
+    connectOrCreate?: ChemicalCreateOrConnectWithoutContainersInput
+    upsert?: ChemicalUpsertWithoutContainersInput
+    connect?: ChemicalWhereUniqueInput
+    update?: XOR<XOR<ChemicalUpdateToOneWithWhereWithoutContainersInput, ChemicalUpdateWithoutContainersInput>, ChemicalUncheckedUpdateWithoutContainersInput>
+  }
+
+  export type UsageLogUpdateManyWithoutContainerNestedInput = {
+    create?: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput> | UsageLogCreateWithoutContainerInput[] | UsageLogUncheckedCreateWithoutContainerInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutContainerInput | UsageLogCreateOrConnectWithoutContainerInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutContainerInput | UsageLogUpsertWithWhereUniqueWithoutContainerInput[]
+    createMany?: UsageLogCreateManyContainerInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutContainerInput | UsageLogUpdateWithWhereUniqueWithoutContainerInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutContainerInput | UsageLogUpdateManyWithWhereWithoutContainerInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutContainerNestedInput = {
+    create?: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput> | UsageLogCreateWithoutContainerInput[] | UsageLogUncheckedCreateWithoutContainerInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutContainerInput | UsageLogCreateOrConnectWithoutContainerInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutContainerInput | UsageLogUpsertWithWhereUniqueWithoutContainerInput[]
+    createMany?: UsageLogCreateManyContainerInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutContainerInput | UsageLogUpdateWithWhereUniqueWithoutContainerInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutContainerInput | UsageLogUpdateManyWithWhereWithoutContainerInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type ProjectEmployeeCreateNestedManyWithoutProjectInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput> | ProjectEmployeeCreateWithoutProjectInput[] | ProjectEmployeeUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutProjectInput | ProjectEmployeeCreateOrConnectWithoutProjectInput[]
+    createMany?: ProjectEmployeeCreateManyProjectInputEnvelope
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+  }
+
+  export type UsageLogCreateNestedManyWithoutProjectInput = {
+    create?: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput> | UsageLogCreateWithoutProjectInput[] | UsageLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutProjectInput | UsageLogCreateOrConnectWithoutProjectInput[]
+    createMany?: UsageLogCreateManyProjectInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type ProjectEmployeeUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput> | ProjectEmployeeCreateWithoutProjectInput[] | ProjectEmployeeUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutProjectInput | ProjectEmployeeCreateOrConnectWithoutProjectInput[]
+    createMany?: ProjectEmployeeCreateManyProjectInputEnvelope
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+  }
+
+  export type UsageLogUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput> | UsageLogCreateWithoutProjectInput[] | UsageLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutProjectInput | UsageLogCreateOrConnectWithoutProjectInput[]
+    createMany?: UsageLogCreateManyProjectInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type EnumProjectStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ProjectStatus
+  }
+
+  export type ProjectEmployeeUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput> | ProjectEmployeeCreateWithoutProjectInput[] | ProjectEmployeeUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutProjectInput | ProjectEmployeeCreateOrConnectWithoutProjectInput[]
+    upsert?: ProjectEmployeeUpsertWithWhereUniqueWithoutProjectInput | ProjectEmployeeUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: ProjectEmployeeCreateManyProjectInputEnvelope
+    set?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    disconnect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    delete?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    update?: ProjectEmployeeUpdateWithWhereUniqueWithoutProjectInput | ProjectEmployeeUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: ProjectEmployeeUpdateManyWithWhereWithoutProjectInput | ProjectEmployeeUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+  }
+
+  export type UsageLogUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput> | UsageLogCreateWithoutProjectInput[] | UsageLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutProjectInput | UsageLogCreateOrConnectWithoutProjectInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutProjectInput | UsageLogUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: UsageLogCreateManyProjectInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutProjectInput | UsageLogUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutProjectInput | UsageLogUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type ProjectEmployeeUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput> | ProjectEmployeeCreateWithoutProjectInput[] | ProjectEmployeeUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutProjectInput | ProjectEmployeeCreateOrConnectWithoutProjectInput[]
+    upsert?: ProjectEmployeeUpsertWithWhereUniqueWithoutProjectInput | ProjectEmployeeUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: ProjectEmployeeCreateManyProjectInputEnvelope
+    set?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    disconnect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    delete?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    update?: ProjectEmployeeUpdateWithWhereUniqueWithoutProjectInput | ProjectEmployeeUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: ProjectEmployeeUpdateManyWithWhereWithoutProjectInput | ProjectEmployeeUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput> | UsageLogCreateWithoutProjectInput[] | UsageLogUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutProjectInput | UsageLogCreateOrConnectWithoutProjectInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutProjectInput | UsageLogUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: UsageLogCreateManyProjectInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutProjectInput | UsageLogUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutProjectInput | UsageLogUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type ProjectEmployeeCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput> | ProjectEmployeeCreateWithoutEmployeeInput[] | ProjectEmployeeUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutEmployeeInput | ProjectEmployeeCreateOrConnectWithoutEmployeeInput[]
+    createMany?: ProjectEmployeeCreateManyEmployeeInputEnvelope
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+  }
+
+  export type UsageLogCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput> | UsageLogCreateWithoutEmployeeInput[] | UsageLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutEmployeeInput | UsageLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: UsageLogCreateManyEmployeeInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type ProjectEmployeeUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput> | ProjectEmployeeCreateWithoutEmployeeInput[] | ProjectEmployeeUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutEmployeeInput | ProjectEmployeeCreateOrConnectWithoutEmployeeInput[]
+    createMany?: ProjectEmployeeCreateManyEmployeeInputEnvelope
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+  }
+
+  export type UsageLogUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput> | UsageLogCreateWithoutEmployeeInput[] | UsageLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutEmployeeInput | UsageLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: UsageLogCreateManyEmployeeInputEnvelope
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+  }
+
+  export type ProjectEmployeeUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput> | ProjectEmployeeCreateWithoutEmployeeInput[] | ProjectEmployeeUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutEmployeeInput | ProjectEmployeeCreateOrConnectWithoutEmployeeInput[]
+    upsert?: ProjectEmployeeUpsertWithWhereUniqueWithoutEmployeeInput | ProjectEmployeeUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: ProjectEmployeeCreateManyEmployeeInputEnvelope
+    set?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    disconnect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    delete?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    update?: ProjectEmployeeUpdateWithWhereUniqueWithoutEmployeeInput | ProjectEmployeeUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: ProjectEmployeeUpdateManyWithWhereWithoutEmployeeInput | ProjectEmployeeUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+  }
+
+  export type UsageLogUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput> | UsageLogCreateWithoutEmployeeInput[] | UsageLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutEmployeeInput | UsageLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutEmployeeInput | UsageLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: UsageLogCreateManyEmployeeInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutEmployeeInput | UsageLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutEmployeeInput | UsageLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type ProjectEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput> | ProjectEmployeeCreateWithoutEmployeeInput[] | ProjectEmployeeUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: ProjectEmployeeCreateOrConnectWithoutEmployeeInput | ProjectEmployeeCreateOrConnectWithoutEmployeeInput[]
+    upsert?: ProjectEmployeeUpsertWithWhereUniqueWithoutEmployeeInput | ProjectEmployeeUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: ProjectEmployeeCreateManyEmployeeInputEnvelope
+    set?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    disconnect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    delete?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    connect?: ProjectEmployeeWhereUniqueInput | ProjectEmployeeWhereUniqueInput[]
+    update?: ProjectEmployeeUpdateWithWhereUniqueWithoutEmployeeInput | ProjectEmployeeUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: ProjectEmployeeUpdateManyWithWhereWithoutEmployeeInput | ProjectEmployeeUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput> | UsageLogCreateWithoutEmployeeInput[] | UsageLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: UsageLogCreateOrConnectWithoutEmployeeInput | UsageLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: UsageLogUpsertWithWhereUniqueWithoutEmployeeInput | UsageLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: UsageLogCreateManyEmployeeInputEnvelope
+    set?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    disconnect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    delete?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    connect?: UsageLogWhereUniqueInput | UsageLogWhereUniqueInput[]
+    update?: UsageLogUpdateWithWhereUniqueWithoutEmployeeInput | UsageLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: UsageLogUpdateManyWithWhereWithoutEmployeeInput | UsageLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+  }
+
+  export type ProjectCreateNestedOneWithoutEmployeesInput = {
+    create?: XOR<ProjectCreateWithoutEmployeesInput, ProjectUncheckedCreateWithoutEmployeesInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutEmployeesInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutProjectsInput = {
+    create?: XOR<EmployeeCreateWithoutProjectsInput, EmployeeUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProjectsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type ProjectUpdateOneRequiredWithoutEmployeesNestedInput = {
+    create?: XOR<ProjectCreateWithoutEmployeesInput, ProjectUncheckedCreateWithoutEmployeesInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutEmployeesInput
+    upsert?: ProjectUpsertWithoutEmployeesInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutEmployeesInput, ProjectUpdateWithoutEmployeesInput>, ProjectUncheckedUpdateWithoutEmployeesInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutProjectsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutProjectsInput, EmployeeUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProjectsInput
+    upsert?: EmployeeUpsertWithoutProjectsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProjectsInput, EmployeeUpdateWithoutProjectsInput>, EmployeeUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type ContainerCreateNestedOneWithoutUsageLogsInput = {
+    create?: XOR<ContainerCreateWithoutUsageLogsInput, ContainerUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: ContainerCreateOrConnectWithoutUsageLogsInput
+    connect?: ContainerWhereUniqueInput
+  }
+
+  export type ProjectCreateNestedOneWithoutUsageLogsInput = {
+    create?: XOR<ProjectCreateWithoutUsageLogsInput, ProjectUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutUsageLogsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutUsageLogsInput = {
+    create?: XOR<EmployeeCreateWithoutUsageLogsInput, EmployeeUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutUsageLogsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type ContainerUpdateOneRequiredWithoutUsageLogsNestedInput = {
+    create?: XOR<ContainerCreateWithoutUsageLogsInput, ContainerUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: ContainerCreateOrConnectWithoutUsageLogsInput
+    upsert?: ContainerUpsertWithoutUsageLogsInput
+    connect?: ContainerWhereUniqueInput
+    update?: XOR<XOR<ContainerUpdateToOneWithWhereWithoutUsageLogsInput, ContainerUpdateWithoutUsageLogsInput>, ContainerUncheckedUpdateWithoutUsageLogsInput>
+  }
+
+  export type ProjectUpdateOneRequiredWithoutUsageLogsNestedInput = {
+    create?: XOR<ProjectCreateWithoutUsageLogsInput, ProjectUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutUsageLogsInput
+    upsert?: ProjectUpsertWithoutUsageLogsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutUsageLogsInput, ProjectUpdateWithoutUsageLogsInput>, ProjectUncheckedUpdateWithoutUsageLogsInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutUsageLogsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutUsageLogsInput, EmployeeUncheckedCreateWithoutUsageLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutUsageLogsInput
+    upsert?: EmployeeUpsertWithoutUsageLogsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutUsageLogsInput, EmployeeUpdateWithoutUsageLogsInput>, EmployeeUncheckedUpdateWithoutUsageLogsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -8203,6 +17474,56 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumContainerStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ContainerStatus | EnumContainerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ContainerStatus[]
+    notIn?: $Enums.ContainerStatus[]
+    not?: NestedEnumContainerStatusFilter<$PrismaModel> | $Enums.ContainerStatus
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumContainerStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ContainerStatus | EnumContainerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ContainerStatus[]
+    notIn?: $Enums.ContainerStatus[]
+    not?: NestedEnumContainerStatusWithAggregatesFilter<$PrismaModel> | $Enums.ContainerStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumContainerStatusFilter<$PrismaModel>
+    _max?: NestedEnumContainerStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProjectStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[]
+    notIn?: $Enums.ProjectStatus[]
+    not?: NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+  }
+
+  export type NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[]
+    notIn?: $Enums.ProjectStatus[]
+    not?: NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProjectStatusFilter<$PrismaModel>
+    _max?: NestedEnumProjectStatusFilter<$PrismaModel>
   }
 
   export type UserCreateWithoutPostsInput = {
@@ -8543,6 +17864,719 @@ export namespace Prisma {
     createdById?: StringFilter<"Post"> | string
   }
 
+  export type ContainerCreateWithoutChemicalInput = {
+    id?: string
+    barcode: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogCreateNestedManyWithoutContainerInput
+  }
+
+  export type ContainerUncheckedCreateWithoutChemicalInput = {
+    id?: string
+    barcode: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutContainerInput
+  }
+
+  export type ContainerCreateOrConnectWithoutChemicalInput = {
+    where: ContainerWhereUniqueInput
+    create: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput>
+  }
+
+  export type ContainerCreateManyChemicalInputEnvelope = {
+    data: ContainerCreateManyChemicalInput | ContainerCreateManyChemicalInput[]
+  }
+
+  export type ContainerUpsertWithWhereUniqueWithoutChemicalInput = {
+    where: ContainerWhereUniqueInput
+    update: XOR<ContainerUpdateWithoutChemicalInput, ContainerUncheckedUpdateWithoutChemicalInput>
+    create: XOR<ContainerCreateWithoutChemicalInput, ContainerUncheckedCreateWithoutChemicalInput>
+  }
+
+  export type ContainerUpdateWithWhereUniqueWithoutChemicalInput = {
+    where: ContainerWhereUniqueInput
+    data: XOR<ContainerUpdateWithoutChemicalInput, ContainerUncheckedUpdateWithoutChemicalInput>
+  }
+
+  export type ContainerUpdateManyWithWhereWithoutChemicalInput = {
+    where: ContainerScalarWhereInput
+    data: XOR<ContainerUpdateManyMutationInput, ContainerUncheckedUpdateManyWithoutChemicalInput>
+  }
+
+  export type ContainerScalarWhereInput = {
+    AND?: ContainerScalarWhereInput | ContainerScalarWhereInput[]
+    OR?: ContainerScalarWhereInput[]
+    NOT?: ContainerScalarWhereInput | ContainerScalarWhereInput[]
+    id?: StringFilter<"Container"> | string
+    barcode?: StringFilter<"Container"> | string
+    chemicalId?: StringFilter<"Container"> | string
+    lotNumber?: StringFilter<"Container"> | string
+    supplier?: StringFilter<"Container"> | string
+    receiveDate?: DateTimeFilter<"Container"> | Date | string
+    expiryDate?: DateTimeNullableFilter<"Container"> | Date | string | null
+    initialAmount?: FloatFilter<"Container"> | number
+    currentAmount?: FloatFilter<"Container"> | number
+    unit?: StringFilter<"Container"> | string
+    location?: StringNullableFilter<"Container"> | string | null
+    status?: EnumContainerStatusFilter<"Container"> | $Enums.ContainerStatus
+    createdAt?: DateTimeFilter<"Container"> | Date | string
+    updatedAt?: DateTimeFilter<"Container"> | Date | string
+  }
+
+  export type ChemicalCreateWithoutContainersInput = {
+    id?: string
+    name: string
+    casNumber?: string | null
+    category: string
+    hazardClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChemicalUncheckedCreateWithoutContainersInput = {
+    id?: string
+    name: string
+    casNumber?: string | null
+    category: string
+    hazardClass?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChemicalCreateOrConnectWithoutContainersInput = {
+    where: ChemicalWhereUniqueInput
+    create: XOR<ChemicalCreateWithoutContainersInput, ChemicalUncheckedCreateWithoutContainersInput>
+  }
+
+  export type UsageLogCreateWithoutContainerInput = {
+    id?: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutUsageLogsInput
+    employee: EmployeeCreateNestedOneWithoutUsageLogsInput
+  }
+
+  export type UsageLogUncheckedCreateWithoutContainerInput = {
+    id?: string
+    projectId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogCreateOrConnectWithoutContainerInput = {
+    where: UsageLogWhereUniqueInput
+    create: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput>
+  }
+
+  export type UsageLogCreateManyContainerInputEnvelope = {
+    data: UsageLogCreateManyContainerInput | UsageLogCreateManyContainerInput[]
+  }
+
+  export type ChemicalUpsertWithoutContainersInput = {
+    update: XOR<ChemicalUpdateWithoutContainersInput, ChemicalUncheckedUpdateWithoutContainersInput>
+    create: XOR<ChemicalCreateWithoutContainersInput, ChemicalUncheckedCreateWithoutContainersInput>
+    where?: ChemicalWhereInput
+  }
+
+  export type ChemicalUpdateToOneWithWhereWithoutContainersInput = {
+    where?: ChemicalWhereInput
+    data: XOR<ChemicalUpdateWithoutContainersInput, ChemicalUncheckedUpdateWithoutContainersInput>
+  }
+
+  export type ChemicalUpdateWithoutContainersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChemicalUncheckedUpdateWithoutContainersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    casNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    hazardClass?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUpsertWithWhereUniqueWithoutContainerInput = {
+    where: UsageLogWhereUniqueInput
+    update: XOR<UsageLogUpdateWithoutContainerInput, UsageLogUncheckedUpdateWithoutContainerInput>
+    create: XOR<UsageLogCreateWithoutContainerInput, UsageLogUncheckedCreateWithoutContainerInput>
+  }
+
+  export type UsageLogUpdateWithWhereUniqueWithoutContainerInput = {
+    where: UsageLogWhereUniqueInput
+    data: XOR<UsageLogUpdateWithoutContainerInput, UsageLogUncheckedUpdateWithoutContainerInput>
+  }
+
+  export type UsageLogUpdateManyWithWhereWithoutContainerInput = {
+    where: UsageLogScalarWhereInput
+    data: XOR<UsageLogUpdateManyMutationInput, UsageLogUncheckedUpdateManyWithoutContainerInput>
+  }
+
+  export type UsageLogScalarWhereInput = {
+    AND?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+    OR?: UsageLogScalarWhereInput[]
+    NOT?: UsageLogScalarWhereInput | UsageLogScalarWhereInput[]
+    id?: StringFilter<"UsageLog"> | string
+    containerId?: StringFilter<"UsageLog"> | string
+    projectId?: StringFilter<"UsageLog"> | string
+    employeeId?: StringFilter<"UsageLog"> | string
+    amountUsed?: FloatFilter<"UsageLog"> | number
+    usageDate?: DateTimeFilter<"UsageLog"> | Date | string
+    notes?: StringNullableFilter<"UsageLog"> | string | null
+    createdAt?: DateTimeFilter<"UsageLog"> | Date | string
+  }
+
+  export type ProjectEmployeeCreateWithoutProjectInput = {
+    id?: string
+    role?: string | null
+    assignedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectEmployeeUncheckedCreateWithoutProjectInput = {
+    id?: string
+    employeeId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type ProjectEmployeeCreateOrConnectWithoutProjectInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    create: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput>
+  }
+
+  export type ProjectEmployeeCreateManyProjectInputEnvelope = {
+    data: ProjectEmployeeCreateManyProjectInput | ProjectEmployeeCreateManyProjectInput[]
+  }
+
+  export type UsageLogCreateWithoutProjectInput = {
+    id?: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+    container: ContainerCreateNestedOneWithoutUsageLogsInput
+    employee: EmployeeCreateNestedOneWithoutUsageLogsInput
+  }
+
+  export type UsageLogUncheckedCreateWithoutProjectInput = {
+    id?: string
+    containerId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogCreateOrConnectWithoutProjectInput = {
+    where: UsageLogWhereUniqueInput
+    create: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput>
+  }
+
+  export type UsageLogCreateManyProjectInputEnvelope = {
+    data: UsageLogCreateManyProjectInput | UsageLogCreateManyProjectInput[]
+  }
+
+  export type ProjectEmployeeUpsertWithWhereUniqueWithoutProjectInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    update: XOR<ProjectEmployeeUpdateWithoutProjectInput, ProjectEmployeeUncheckedUpdateWithoutProjectInput>
+    create: XOR<ProjectEmployeeCreateWithoutProjectInput, ProjectEmployeeUncheckedCreateWithoutProjectInput>
+  }
+
+  export type ProjectEmployeeUpdateWithWhereUniqueWithoutProjectInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    data: XOR<ProjectEmployeeUpdateWithoutProjectInput, ProjectEmployeeUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type ProjectEmployeeUpdateManyWithWhereWithoutProjectInput = {
+    where: ProjectEmployeeScalarWhereInput
+    data: XOR<ProjectEmployeeUpdateManyMutationInput, ProjectEmployeeUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type ProjectEmployeeScalarWhereInput = {
+    AND?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+    OR?: ProjectEmployeeScalarWhereInput[]
+    NOT?: ProjectEmployeeScalarWhereInput | ProjectEmployeeScalarWhereInput[]
+    id?: StringFilter<"ProjectEmployee"> | string
+    projectId?: StringFilter<"ProjectEmployee"> | string
+    employeeId?: StringFilter<"ProjectEmployee"> | string
+    role?: StringNullableFilter<"ProjectEmployee"> | string | null
+    assignedAt?: DateTimeFilter<"ProjectEmployee"> | Date | string
+  }
+
+  export type UsageLogUpsertWithWhereUniqueWithoutProjectInput = {
+    where: UsageLogWhereUniqueInput
+    update: XOR<UsageLogUpdateWithoutProjectInput, UsageLogUncheckedUpdateWithoutProjectInput>
+    create: XOR<UsageLogCreateWithoutProjectInput, UsageLogUncheckedCreateWithoutProjectInput>
+  }
+
+  export type UsageLogUpdateWithWhereUniqueWithoutProjectInput = {
+    where: UsageLogWhereUniqueInput
+    data: XOR<UsageLogUpdateWithoutProjectInput, UsageLogUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type UsageLogUpdateManyWithWhereWithoutProjectInput = {
+    where: UsageLogScalarWhereInput
+    data: XOR<UsageLogUpdateManyMutationInput, UsageLogUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type ProjectEmployeeCreateWithoutEmployeeInput = {
+    id?: string
+    role?: string | null
+    assignedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutEmployeesInput
+  }
+
+  export type ProjectEmployeeUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    projectId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type ProjectEmployeeCreateOrConnectWithoutEmployeeInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    create: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type ProjectEmployeeCreateManyEmployeeInputEnvelope = {
+    data: ProjectEmployeeCreateManyEmployeeInput | ProjectEmployeeCreateManyEmployeeInput[]
+  }
+
+  export type UsageLogCreateWithoutEmployeeInput = {
+    id?: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+    container: ContainerCreateNestedOneWithoutUsageLogsInput
+    project: ProjectCreateNestedOneWithoutUsageLogsInput
+  }
+
+  export type UsageLogUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    containerId: string
+    projectId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogCreateOrConnectWithoutEmployeeInput = {
+    where: UsageLogWhereUniqueInput
+    create: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type UsageLogCreateManyEmployeeInputEnvelope = {
+    data: UsageLogCreateManyEmployeeInput | UsageLogCreateManyEmployeeInput[]
+  }
+
+  export type ProjectEmployeeUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    update: XOR<ProjectEmployeeUpdateWithoutEmployeeInput, ProjectEmployeeUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<ProjectEmployeeCreateWithoutEmployeeInput, ProjectEmployeeUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type ProjectEmployeeUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: ProjectEmployeeWhereUniqueInput
+    data: XOR<ProjectEmployeeUpdateWithoutEmployeeInput, ProjectEmployeeUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type ProjectEmployeeUpdateManyWithWhereWithoutEmployeeInput = {
+    where: ProjectEmployeeScalarWhereInput
+    data: XOR<ProjectEmployeeUpdateManyMutationInput, ProjectEmployeeUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type UsageLogUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: UsageLogWhereUniqueInput
+    update: XOR<UsageLogUpdateWithoutEmployeeInput, UsageLogUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<UsageLogCreateWithoutEmployeeInput, UsageLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type UsageLogUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: UsageLogWhereUniqueInput
+    data: XOR<UsageLogUpdateWithoutEmployeeInput, UsageLogUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type UsageLogUpdateManyWithWhereWithoutEmployeeInput = {
+    where: UsageLogScalarWhereInput
+    data: XOR<UsageLogUpdateManyMutationInput, UsageLogUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type ProjectCreateWithoutEmployeesInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutEmployeesInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutEmployeesInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutEmployeesInput, ProjectUncheckedCreateWithoutEmployeesInput>
+  }
+
+  export type EmployeeCreateWithoutProjectsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutProjectsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    usageLogs?: UsageLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutProjectsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutProjectsInput, EmployeeUncheckedCreateWithoutProjectsInput>
+  }
+
+  export type ProjectUpsertWithoutEmployeesInput = {
+    update: XOR<ProjectUpdateWithoutEmployeesInput, ProjectUncheckedUpdateWithoutEmployeesInput>
+    create: XOR<ProjectCreateWithoutEmployeesInput, ProjectUncheckedCreateWithoutEmployeesInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutEmployeesInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutEmployeesInput, ProjectUncheckedUpdateWithoutEmployeesInput>
+  }
+
+  export type ProjectUpdateWithoutEmployeesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutEmployeesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type EmployeeUpsertWithoutProjectsInput = {
+    update: XOR<EmployeeUpdateWithoutProjectsInput, EmployeeUncheckedUpdateWithoutProjectsInput>
+    create: XOR<EmployeeCreateWithoutProjectsInput, EmployeeUncheckedCreateWithoutProjectsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutProjectsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutProjectsInput, EmployeeUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type EmployeeUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type ContainerCreateWithoutUsageLogsInput = {
+    id?: string
+    barcode: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chemical: ChemicalCreateNestedOneWithoutContainersInput
+  }
+
+  export type ContainerUncheckedCreateWithoutUsageLogsInput = {
+    id?: string
+    barcode: string
+    chemicalId: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ContainerCreateOrConnectWithoutUsageLogsInput = {
+    where: ContainerWhereUniqueInput
+    create: XOR<ContainerCreateWithoutUsageLogsInput, ContainerUncheckedCreateWithoutUsageLogsInput>
+  }
+
+  export type ProjectCreateWithoutUsageLogsInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employees?: ProjectEmployeeCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutUsageLogsInput = {
+    id?: string
+    name: string
+    code: string
+    description?: string | null
+    startDate?: Date | string
+    endDate?: Date | string | null
+    status?: $Enums.ProjectStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employees?: ProjectEmployeeUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutUsageLogsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutUsageLogsInput, ProjectUncheckedCreateWithoutUsageLogsInput>
+  }
+
+  export type EmployeeCreateWithoutUsageLogsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projects?: ProjectEmployeeCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutUsageLogsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    position?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projects?: ProjectEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutUsageLogsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutUsageLogsInput, EmployeeUncheckedCreateWithoutUsageLogsInput>
+  }
+
+  export type ContainerUpsertWithoutUsageLogsInput = {
+    update: XOR<ContainerUpdateWithoutUsageLogsInput, ContainerUncheckedUpdateWithoutUsageLogsInput>
+    create: XOR<ContainerCreateWithoutUsageLogsInput, ContainerUncheckedCreateWithoutUsageLogsInput>
+    where?: ContainerWhereInput
+  }
+
+  export type ContainerUpdateToOneWithWhereWithoutUsageLogsInput = {
+    where?: ContainerWhereInput
+    data: XOR<ContainerUpdateWithoutUsageLogsInput, ContainerUncheckedUpdateWithoutUsageLogsInput>
+  }
+
+  export type ContainerUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chemical?: ChemicalUpdateOneRequiredWithoutContainersNestedInput
+  }
+
+  export type ContainerUncheckedUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    chemicalId?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUpsertWithoutUsageLogsInput = {
+    update: XOR<ProjectUpdateWithoutUsageLogsInput, ProjectUncheckedUpdateWithoutUsageLogsInput>
+    create: XOR<ProjectCreateWithoutUsageLogsInput, ProjectUncheckedCreateWithoutUsageLogsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutUsageLogsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutUsageLogsInput, ProjectUncheckedUpdateWithoutUsageLogsInput>
+  }
+
+  export type ProjectUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employees?: ProjectEmployeeUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employees?: ProjectEmployeeUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type EmployeeUpsertWithoutUsageLogsInput = {
+    update: XOR<EmployeeUpdateWithoutUsageLogsInput, EmployeeUncheckedUpdateWithoutUsageLogsInput>
+    create: XOR<EmployeeCreateWithoutUsageLogsInput, EmployeeUncheckedCreateWithoutUsageLogsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutUsageLogsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutUsageLogsInput, EmployeeUncheckedUpdateWithoutUsageLogsInput>
+  }
+
+  export type EmployeeUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectEmployeeUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutUsageLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
   export type AccountCreateManyUserInput = {
     id?: string
     type: string
@@ -8652,6 +18686,248 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ContainerCreateManyChemicalInput = {
+    id?: string
+    barcode: string
+    lotNumber: string
+    supplier: string
+    receiveDate?: Date | string
+    expiryDate?: Date | string | null
+    initialAmount: number
+    currentAmount: number
+    unit: string
+    location?: string | null
+    status?: $Enums.ContainerStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ContainerUpdateWithoutChemicalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUpdateManyWithoutContainerNestedInput
+  }
+
+  export type ContainerUncheckedUpdateWithoutChemicalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usageLogs?: UsageLogUncheckedUpdateManyWithoutContainerNestedInput
+  }
+
+  export type ContainerUncheckedUpdateManyWithoutChemicalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    barcode?: StringFieldUpdateOperationsInput | string
+    lotNumber?: StringFieldUpdateOperationsInput | string
+    supplier?: StringFieldUpdateOperationsInput | string
+    receiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiryDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    initialAmount?: FloatFieldUpdateOperationsInput | number
+    currentAmount?: FloatFieldUpdateOperationsInput | number
+    unit?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumContainerStatusFieldUpdateOperationsInput | $Enums.ContainerStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogCreateManyContainerInput = {
+    id?: string
+    projectId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UsageLogUpdateWithoutContainerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutUsageLogsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutUsageLogsNestedInput
+  }
+
+  export type UsageLogUncheckedUpdateWithoutContainerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutContainerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeCreateManyProjectInput = {
+    id?: string
+    employeeId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type UsageLogCreateManyProjectInput = {
+    id?: string
+    containerId: string
+    employeeId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ProjectEmployeeUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutProjectsNestedInput
+  }
+
+  export type ProjectEmployeeUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    container?: ContainerUpdateOneRequiredWithoutUsageLogsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutUsageLogsNestedInput
+  }
+
+  export type UsageLogUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeCreateManyEmployeeInput = {
+    id?: string
+    projectId: string
+    role?: string | null
+    assignedAt?: Date | string
+  }
+
+  export type UsageLogCreateManyEmployeeInput = {
+    id?: string
+    containerId: string
+    projectId: string
+    amountUsed: number
+    usageDate?: Date | string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ProjectEmployeeUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutEmployeesNestedInput
+  }
+
+  export type ProjectEmployeeUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectEmployeeUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    container?: ContainerUpdateOneRequiredWithoutUsageLogsNestedInput
+    project?: ProjectUpdateOneRequiredWithoutUsageLogsNestedInput
+  }
+
+  export type UsageLogUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsageLogUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    containerId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    amountUsed?: FloatFieldUpdateOperationsInput | number
+    usageDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

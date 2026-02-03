@@ -73,3 +73,131 @@ model VerificationToken {
 
   @@unique([identifier, token])
 }
+
+model Chemical {
+  id          String  @id @default(cuid())
+  name        String  @unique // e.g., "Ethanol"
+  casNumber   String? @unique // CAS registry number
+  category    String // e.g., "Solvent", "Reagent", "Standard"
+  hazardClass String? // GHS classification
+
+  containers Container[] // One chemical can have many Containers
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Individual Container instance
+model Container {
+  id      String @id @default(cuid())
+  barcode String @unique // Generated unique barcode
+
+  chemical   Chemical @relation(fields: [chemicalId], references: [id])
+  chemicalId String
+
+  lotNumber   String // Manufacturer lot number
+  supplier    String
+  receiveDate DateTime  @default(now())
+  expiryDate  DateTime?
+
+  initialAmount Float // Initial quantity (in specified unit)
+  currentAmount Float // Remaining quantity
+  unit          String // e.g., "mL", "g", "kg"
+
+  location String? // Storage location in lab
+  status   ContainerStatus @default(IN_USE)
+
+  usageLogs UsageLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([chemicalId])
+  @@index([status])
+}
+
+enum ContainerStatus {
+  IN_USE
+  EMPTY
+  EXPIRED
+  QUARANTINE
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  code        String        @unique // Project code
+  description String?
+  startDate   DateTime      @default(now())
+  endDate     DateTime?
+  status      ProjectStatus @default(ACTIVE)
+
+  employees ProjectEmployee[]
+  usageLogs UsageLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum ProjectStatus {
+  ACTIVE
+  COMPLETED
+  ON_HOLD
+}
+
+model Employee {
+  id        String  @id @default(cuid())
+  firstName String
+  lastName  String
+  email     String  @unique
+  position  String?
+
+  projects  ProjectEmployee[]
+  usageLogs UsageLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Many-to-many relationship between Projects and Employees
+model ProjectEmployee {
+  id String @id @default(cuid())
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  employeeId String
+
+  role       String? // Role in this project
+  assignedAt DateTime @default(now())
+
+  @@unique([projectId, employeeId])
+  @@index([projectId])
+  @@index([employeeId])
+}
+
+// Usage logging (audit trail)
+model UsageLog {
+  id String @id @default(cuid())
+
+  container   Container @relation(fields: [containerId], references: [id])
+  containerId String
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  employee   Employee @relation(fields: [employeeId], references: [id])
+  employeeId String
+
+  amountUsed Float // Amount consumed
+  usageDate  DateTime @default(now())
+  notes      String? // Analysis notes or purpose
+
+  createdAt DateTime @default(now())
+
+  @@index([containerId])
+  @@index([projectId])
+  @@index([employeeId])
+  @@index([usageDate])
+}

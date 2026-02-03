@@ -98,6 +98,7 @@ model Container {
   supplier              String
   receiveDate           DateTime @default(now())
   expiryDate            DateTime?
+  openingDate           DateTime?
 
   initialAmount         Float    // Initial quantity (in specified unit)
   currentAmount         Float    // Remaining quantity

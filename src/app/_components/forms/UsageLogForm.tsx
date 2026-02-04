@@ -138,6 +138,9 @@ export function UsageLogForm() {
             placeholder={selectedContainer ? `Max: ${selectedContainer.currentAmount}` : "0"}
             required
             />
+            <p className="mt-1 text-xs /60">
+                Unit: {selectedContainer?.unit ?? "container not selected"}
+            </p>
         </div>
 
         {/* Notes */}

@@ -87,7 +87,34 @@ export const containerRouter = createTRPCRouter({
                 },
             },
         });
-    }),     
+    }), 
+    
+    update: publicProcedure.input(
+        z.object({
+            id: z.string(),
+            lotNumber: z.string(),
+            supplier: z.string(),
+            initialAmount: z.number().positive(),
+            unit: z.string(),
+            expiryDate: z.date().optional(),
+            receiveDate: z.date().optional(),
+            openingDate: z.date().optional(),
+            location: z.string().optional(),
+        })).mutation(async ({ ctx, input }) => {
+            const { id, ...data } = input;
+            return ctx.db.container.update({
+                where: { id },
+                data,
+            });
+        }),
+
+    delete: publicProcedure
+        .input(z.object({ id: z.string() }))
+        .mutation(async ({ ctx, input }) => {
+            return ctx.db.container.delete({
+                where: { id: input.id },
+            });
+        }),
 
     // Log usage
     logUsage: publicProcedure

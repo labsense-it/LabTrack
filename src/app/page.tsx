@@ -10,28 +10,28 @@ export default async function Home() {
   const emptyContainers = containers?.filter((b) => b.status === "EMPTY").length ?? 0;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#2e026d] to-[#15162c]">
+    <main className="min-h-screen bg-slate-50 text-blue-900">
       <div className="container mx-auto px-4 py-8">
-        <h1 className="mb-8 text-4xl font-bold text-white">
-          Laboratory Inventory System
+        <h1 className="mb-8 text-4xl font-bold">
+          Dashboards
         </h1>
 
         {/* Stats Cards */}
         <div className="mb-8 grid gap-4 md:grid-cols-4">
-          <div className="rounded-lg bg-white/10 p-6">
-            <h3 className="text-lg font-semibold text-white/80">Total Chemicals</h3>
-            <p className="text-3xl font-bold text-white">{chemicals?.length ?? 0}</p>
+          <div className="rounded-lg bg-blue-50 p-6">
+            <h3 className="text-lg font-semibold">Total Chemicals</h3>
+            <p className="text-3xl font-bold">{chemicals?.length ?? 0}</p>
           </div>
-          <div className="rounded-lg bg-white/10 p-6">
-            <h3 className="text-lg font-semibold text-white/80">Total Containers</h3>
-            <p className="text-3xl font-bold text-white">{totalContainers}</p>
+          <div className="rounded-lg bg-blue-50 p-6">
+            <h3 className="text-lg font-semibold ">Total Containers</h3>
+            <p className="text-3xl font-bold text-blue">{totalContainers}</p>
           </div>
-          <div className="rounded-lg bg-white/10 p-6">
-            <h3 className="text-lg font-semibold text-white/80">Active</h3>
+          <div className="rounded-lg bg-blue-50 p-6">
+            <h3 className="text-lg font-semibold ">Active</h3>
             <p className="text-3xl font-bold text-green-400">{activeContainers}</p>
           </div>
-          <div className="rounded-lg bg-white/10 p-6">
-            <h3 className="text-lg font-semibold text-white/80">Empty</h3>
+          <div className="rounded-lg bg-blue-50 p-6">
+            <h3 className="text-lg font-semibold ">Empty</h3>
             <p className="text-3xl font-bold text-red-400">{emptyContainers}</p>
           </div>
         </div>

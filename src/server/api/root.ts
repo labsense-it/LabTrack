@@ -1,4 +1,3 @@
-import { postRouter } from "~/server/api/routers/post";
 import { chemicalRouter } from "./routers/chemical";
 import { containerRouter } from "./routers/container";
 import { employeeRouter } from "./routers/employee";
@@ -11,7 +10,6 @@ import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
  * All routers added in /api/routers should be manually added here.
  */
 export const appRouter = createTRPCRouter({
-  post: postRouter,
   chemical: chemicalRouter,
   container: containerRouter,
   project: projectRouter,

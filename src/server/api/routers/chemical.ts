@@ -56,7 +56,6 @@ export const chemicalRouter = createTRPCRouter({
             name: z.string().optional(),
             casNumber: z.string().optional(),
             category: z.string().optional(),
-            hazardClass: z.string().optional(),
         })).mutation(async ({ ctx, input }) => {
             const { id, ...data } = input;
             return ctx.db.chemical.update({

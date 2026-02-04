@@ -14,18 +14,6 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
-model Post {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    createdBy   User   @relation(fields: [createdById], references: [id])
-    createdById String
-
-    @@index([name])
-}
-
 // Necessary for Next auth
 model Account {
     id                       String  @id @default(cuid())
@@ -62,7 +50,6 @@ model User {
     image         String?
     accounts      Account[]
     sessions      Session[]
-    posts         Post[]
 }
 
 model VerificationToken {
@@ -91,7 +78,7 @@ model Container {
   id                    String   @id @default(cuid())
   barcode               String   @unique // Generated unique barcode
   
-  chemical              Chemical @relation(fields: [chemicalId], references: [id])
+  chemical              Chemical @relation(fields: [chemicalId], references: [id], onDelete: Cascade)
   chemicalId            String
 
   lotNumber             String   // Manufacturer lot number
@@ -131,15 +118,18 @@ model Project {
   startDate   DateTime @default(now())
   endDate     DateTime?
   status      ProjectStatus @default(ACTIVE)
-  
-  employees   ProjectEmployee[]
+
   usageLogs   UsageLog[]
+
+  employee    Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull) // Project lead
+  employeeId  String?  
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
 
 enum ProjectStatus {
+  NOT_STARTED
   ACTIVE
   COMPLETED
   ON_HOLD
@@ -152,42 +142,24 @@ model Employee {
   email     String   @unique
   position  String?
   
-  projects  ProjectEmployee[]
   usageLogs UsageLog[]
+  projects  Project[]
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
-
-// Many-to-many relationship between Projects and Employees
-model ProjectEmployee {
-  id         String   @id @default(cuid())
-  
-  project    Project  @relation(fields: [projectId], references: [id])
-  projectId  String
-  
-  employee   Employee @relation(fields: [employeeId], references: [id])
-  employeeId String
-  
-  role       String?  // Role in this project
-  assignedAt DateTime @default(now())
-  
-  @@unique([projectId, employeeId])
-  @@index([projectId])
-  @@index([employeeId])
 }
 
 // Usage logging (audit trail)
 model UsageLog {
   id          String   @id @default(cuid())
   
-  container      Container   @relation(fields: [containerId], references: [id])
+  container      Container   @relation(fields: [containerId], references: [id], onDelete: Cascade)
   containerId    String
   
-  project     Project  @relation(fields: [projectId], references: [id])
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   projectId   String
   
-  employee    Employee @relation(fields: [employeeId], references: [id])
+  employee    Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
   employeeId  String
   
   amountUsed  Float    // Amount consumed

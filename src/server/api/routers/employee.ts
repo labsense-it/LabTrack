@@ -8,6 +8,27 @@ export const employeeRouter = createTRPCRouter({
         });
     }),
 
+    // Get emplyee by ID
+    getById: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+        return ctx.db.employee.findUnique({
+            where: { id: input.id },
+            include: {
+                projects: {
+                    include: {
+                        usageLogs: {
+                            include: {
+                                project: true,
+                                employee: true,
+                                },
+                            orderBy: { usageDate: "desc" },
+                            take: 10,
+                        },
+                    },
+                },
+            },
+        });
+        }),
+
     create: publicProcedure
         .input(
         z.object({
@@ -22,4 +43,27 @@ export const employeeRouter = createTRPCRouter({
             data: input,
         });
     }),
+
+    update: publicProcedure.input(
+        z.object({
+            id: z.string(),
+            firstName: z.string().min(1),
+            lastName: z.string().min(1),
+            email: z.string().email(),
+            position: z.string().optional(),
+        })).mutation(async ({ ctx, input }) => {
+            const { id, ...data } = input;
+            return ctx.db.employee.update({
+                where: { id },
+                data,
+            });
+        }),
+
+    delete: publicProcedure
+        .input(z.object({ id: z.string() }))
+        .mutation(async ({ ctx, input }) => {
+            return ctx.db.employee.delete({
+                where: { id: input.id },
+            });
+        }),
 });

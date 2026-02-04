@@ -1,0 +1,196 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { api } from "~/trpc/react";
+
+export default function ContainerDetailsForm({ container }: {
+    container: any;
+}) {
+    const [formData, setFormData] = useState({
+        lotNumber: container.lotNumber,
+        supplier: container.supplier,
+        initialAmount: container.initialAmount,
+        unit: container.unit,
+        expiryDate: container.expiryDate,
+        receiveDate: container.receiveDate,
+        location: container.location,
+    });
+
+    const updateContainer = api.container.update.useMutation({
+        onSuccess: () => {
+            toast.success("Update successfull!"); 
+        },
+        onError: (error) => {
+            toast.error(`Error: ${error.message}`);
+        },
+    });
+
+    const router = useRouter();
+    const deleteContainer = api.container.delete.useMutation({
+        onSuccess: () => {
+            toast.success("Delete successfull!"); 
+            router.push("/containers");
+            router.refresh();
+        },
+        onError: (error) => {
+            toast.error(`Error: ${error.message}`);
+        },
+    })
+
+    const [action, setAction] = useState("");
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        
+        if (action === "update") {
+            updateContainer.mutate({
+                id: container.id, 
+                ...formData, 
+                expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : undefined,
+                receiveDate: formData.receiveDate ? new Date(formData.receiveDate) : undefined,
+            })
+            
+        } else if (action === "delete") {
+            deleteContainer.mutate({
+                id: container.id
+            });
+        }
+    };
+
+    return (
+        <form onSubmit={handleSubmit} className="max-w-2xl rounded-lg bg-blue-100 text-blue-900 p-6">
+            {/* Lot Number */}
+            <div className="mb-4">
+                <label className="mb-2 block ">Lot Number <span className="text-red-400">*</span> </label>
+                <input
+                    type="text"
+                    value={formData.lotNumber}
+                    onChange={(e) => setFormData({ ...formData, lotNumber: e.target.value })}
+                    className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g. LOT12345, B2024-001"
+                    required
+                />
+                <p className="mt-1 text-xs /60">
+                    Manufacturers lot or batch number from the label
+                </p>
+            </div>
+
+            {/* Supplier */}
+            <div className="mb-4">
+            <label className="mb-2 block text-sm font-medium ">
+                Supplier <span className="text-red-400">*</span>
+            </label>
+            <input
+                type="text"
+                value={formData.supplier}
+                onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="e.g., Sigma-Aldrich, Merck, VWR"
+                required
+            />
+            </div>
+
+            {/* Initial Amount and Unit (side by side) */}
+        <div className="mb-4 grid grid-cols-2 gap-4">
+            <div>
+                <label className="mb-2 block text-sm font-medium ">
+                    Initial Amount <span className="text-red-400">*</span>
+                </label>
+                <input
+                    type="number"
+                    step="1"
+                    min="0"
+                    value={formData.initialAmount ?? ""}
+                    onChange={(e) => setFormData({ ...formData, initialAmount: e.target.value ? parseFloat(e.target.value) : null })}
+                    className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="1000"
+                    required
+                />
+            </div>
+            <div>
+                <label className="mb-2 block text-sm font-medium ">
+                    Unit <span className="text-red-400">*</span>
+                </label>
+                <select
+                    value={formData.unit}
+                    onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
+                    className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                    >
+                    <option value="mL" className="bg-blue-200">mL</option>
+                    <option value="L" className="bg-blue-200">L</option>
+                    <option value="g" className="bg-blue-200">g</option>
+                    <option value="kg" className="bg-blue-200">kg</option>
+                    <option value="mg" className="bg-blue-200">mg</option>
+                    <option value="units" className="bg-blue-200">units</option>
+                </select>
+            </div>
+        </div>
+
+        {/* Expiry Date */}
+        <div className="mb-4">
+            <label className="mb-2 block text-sm font-medium ">
+                Expiry Date
+            </label>
+            <input
+                type="date"
+                value={formData.expiryDate}
+                onChange={(e) => setFormData({ ...formData, expiryDate: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+
+        {/* Receive Date */}
+        <div className="mb-4">
+            <label className="mb-2 block text-sm font-medium ">
+                Receive Date
+            </label>
+            <input
+                type="date"
+                value={formData.receiveDate}
+                onChange={(e) => setFormData({ ...formData, receiveDate: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+
+        {/* Storage Location */}
+        <div className="mb-6">
+            <label className="mb-2 block text-sm font-medium ">
+                Storage Location
+            </label>
+            <input
+                type="text"
+                value={formData.location ?? ""}
+                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="e.g., Cabinet A-1, Shelf 3, Fridge 2"
+            />
+        </div>
+
+            <div className="row flex gap-20">
+                <button
+                    type="submit"
+                    onClick={() => setAction("update")}
+                    className="w-full rounded-lg bg-green-600 p-3 font-semibold text-white hover:bg-green-700"
+                    disabled={updateContainer.isPending}
+                >
+                    {updateContainer.isPending ? "Updating..." : "Update"}
+                </button>
+
+                <button
+                    type="submit"
+                    onClick={() => {
+                        if (window.confirm("Are you sure you want to delete this container? All usage history records will be deleted also. This action cannot be undone.")) {
+                            setAction("delete")}
+                        }
+                    }
+                    className="w-full rounded-lg bg-red-600 p-3 font-semibold text-white hover:bg-red-700"
+                    disabled={deleteContainer.isPending}
+                >
+                    {deleteContainer.isPending ? "Deleting..." : "Delete"}
+                </button>
+            </div>
+        </form>
+    ); 
+}

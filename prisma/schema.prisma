@@ -65,7 +65,6 @@ model Chemical {
   name                  String   @unique // e.g., "Ethanol"
   casNumber             String?  @unique // CAS registry number
   category              String   // e.g., "Solvent", "Reagent", "Standard"
-  hazardClass           String?  // GHS classification
 
   containers            Container[] // One chemical can have many Containers
 
@@ -76,14 +75,14 @@ model Chemical {
 // Individual Container instance
 model Container {
   id                    String   @id @default(cuid())
-  barcode               String   @unique // Generated unique barcode
+  barcode               String   @unique // Generated unique barcode (internal reference)
   
   chemical              Chemical @relation(fields: [chemicalId], references: [id], onDelete: Cascade)
   chemicalId            String
 
-  lotNumber             String   // Manufacturer lot number
+  lotNumber             String
   supplier              String
-  receiveDate           DateTime @default(now())
+  receiveDate           DateTime?
   expiryDate            DateTime?
   openingDate           DateTime?
 
@@ -92,7 +91,7 @@ model Container {
   unit                  String   // e.g., "mL", "g", "kg"
 
   location              String?  // Storage location in lab
-  status                ContainerStatus @default(IN_USE)
+  status                ContainerStatus @default(NOT_OPENED)
 
   usageLogs             UsageLog[]
 
@@ -104,6 +103,7 @@ model Container {
 }
 
 enum ContainerStatus {
+  NOT_OPENED
   IN_USE
   EMPTY
   EXPIRED
@@ -115,9 +115,9 @@ model Project {
   name        String
   code        String   @unique // Project code
   description String?
-  startDate   DateTime @default(now())
+  startDate   DateTime?
   endDate     DateTime?
-  status      ProjectStatus @default(ACTIVE)
+  status      ProjectStatus @default(NOT_STARTED)
 
   usageLogs   UsageLog[]
 

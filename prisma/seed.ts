@@ -14,7 +14,6 @@ async function main() {
       name: "Ethanol",
       casNumber: "64-17-5",
       category: "Solvent",
-      hazardClass: "H225",
     },
   });
 
@@ -25,7 +24,6 @@ async function main() {
       name: "Acetone",
       casNumber: "67-64-1",
       category: "Solvent",
-      hazardClass: "H225",
     },
   });
 
@@ -36,7 +34,6 @@ async function main() {
       name: "Hydrochloric Acid",
       casNumber: "7647-01-0",
       category: "Reagent",
-      hazardClass: "H314",
     },
   });
 
@@ -47,7 +44,6 @@ async function main() {
       name: "Sodium Chloride",
       casNumber: "7647-14-5",
       category: "Standard",
-      hazardClass: null,
     },
   });
 
@@ -142,10 +138,10 @@ async function main() {
       expiryDate: new Date("2028-01-15"),
       openingDate: new Date("2026-01-20"),
       initialAmount: 2500,
-      currentAmount: 1850,
+      currentAmount: 2500,
       unit: "mL",
       location: "Cabinet A1-Shelf 2",
-      status: "IN_USE",
+      status: "NOT_OPENED",
     },
   });
 

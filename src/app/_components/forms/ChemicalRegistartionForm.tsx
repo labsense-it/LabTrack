@@ -14,7 +14,8 @@ export function ChemicalRegistrationForm() {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to registrate chemical. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 

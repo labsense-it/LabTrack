@@ -4,7 +4,6 @@ import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 export const projectRouter = createTRPCRouter({
     list: publicProcedure.query(async ({ ctx }) => {
         return ctx.db.project.findMany({
-            where: { status: "ACTIVE" },
             orderBy: { name: "asc" },
         });
     }),
@@ -43,11 +42,12 @@ export const projectRouter = createTRPCRouter({
         )
         .mutation(async ({ ctx, input }) => {
 
-        const {employeeId, ...data} = input; 
+        const {employeeId, startDate, endDate, ...data} = input; 
         return ctx.db.project.create({
             data: {
                 ...data,
-                status: "ACTIVE",
+                status: startDate && new Date(startDate) > new Date() ? "NOT_STARTED" : 
+                    endDate && new Date(endDate) < new Date() ? "COMPLETED" : "ACTIVE",
                 employee: {
                         connect: { id: employeeId }
                     }
@@ -64,14 +64,32 @@ export const projectRouter = createTRPCRouter({
             name: z.string().min(1),
             code: z.string().min(1),
             description: z.string().optional(),
-            startDate: z.date().optional(),
-            endDate: z.date().optional(),
+            startDate: z.date().nullable().optional(),
+            endDate: z.date().nullable().optional(),
             employeeId: z.string().optional()
         })).mutation(async ({ ctx, input }) => {
             const { id, ...data } = input;
+
+            let status = "NOT_STARTED"; 
+            
+            const now = new Date();
+            const start = input.startDate ? new Date(input.startDate) : null;
+            const end = input.endDate ? new Date(input.endDate) : null;
+            
+            if (end && end < now) {
+                status = "COMPLETED";
+            } else if (start && start <= now) {
+                status = "ACTIVE";
+            }
+
             return ctx.db.project.update({
                 where: { id },
-                data,
+                data: {
+                    ...data,
+                    startDate: start,
+                    endDate: end,
+                    status,
+                }
             });
         }),
 

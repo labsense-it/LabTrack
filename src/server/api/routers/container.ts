@@ -12,9 +12,9 @@ export const containerRouter = createTRPCRouter({
             supplier: z.string(),
             initialAmount: z.number().positive(),
             unit: z.string(),
-            expiryDate: z.date().optional(),
-            receiveDate: z.date().optional(),
-            openingDate: z.date().optional(),
+            expiryDate: z.date().nullable().optional(),
+            receiveDate: z.date().nullable().optional(),
+            openingDate: z.date().nullable().optional(),
             location: z.string().optional(),
         })
         )
@@ -27,7 +27,8 @@ export const containerRouter = createTRPCRouter({
                 ...input,
                 barcode,
                 currentAmount: input.initialAmount,
-                status: "IN_USE",
+                status: input.expiryDate && 
+                    new Date(input.expiryDate) < new Date() ? "EXPIRED" : "NOT_OPENED",
             },
             include: {
                 chemical: true,
@@ -40,14 +41,14 @@ export const containerRouter = createTRPCRouter({
         .input(
         z.object({
             chemicalId: z.string().optional(),
-            status: z.enum(["IN_USE", "EMPTY", "EXPIRED", "QUARANTINE"]).optional(),
+            status: z.array(z.string()).optional(),
         }).optional()
         )
         .query(async ({ ctx, input }) => {
         return ctx.db.container.findMany({
             where: {
                 chemicalId: input?.chemicalId,
-                status: input?.status,
+                status: input?.status ? { in: input.status } : undefined,
             },
             include: {
                 chemical: true,
@@ -96,15 +97,25 @@ export const containerRouter = createTRPCRouter({
             supplier: z.string(),
             initialAmount: z.number().positive(),
             unit: z.string(),
-            expiryDate: z.date().optional(),
-            receiveDate: z.date().optional(),
-            openingDate: z.date().optional(),
+            currentAmount: z.number(),
+            expiryDate: z.date().nullable().optional(),
+            receiveDate: z.date().nullable().optional(),
+            openingDate: z.date().nullable().optional(),
             location: z.string().optional(),
         })).mutation(async ({ ctx, input }) => {
             const { id, ...data } = input;
             return ctx.db.container.update({
                 where: { id },
-                data,
+                data: {
+                    ...data, 
+                    status: input.expiryDate && new Date(input.expiryDate) < new Date()
+                        ? "EXPIRED"
+                        : input.currentAmount <= 0 
+                            ? "EMPTY"
+                            : input.openingDate
+                                ? "IN_USE"
+                                : "NOT_OPENED",
+                }
             });
         }),
 
@@ -123,6 +134,7 @@ export const containerRouter = createTRPCRouter({
             containerId: z.string(),
             projectId: z.string(),
             employeeId: z.string(),
+            usageDate: z.date(),
             amountUsed: z.number().positive(),
             notes: z.string().optional(),
         })
@@ -147,6 +159,7 @@ export const containerRouter = createTRPCRouter({
                 containerId: input.containerId,
                 projectId: input.projectId,
                 employeeId: input.employeeId,
+                usageDate: input.usageDate,
                 amountUsed: input.amountUsed,
                 notes: input.notes,
             },
@@ -157,7 +170,8 @@ export const containerRouter = createTRPCRouter({
             where: { id: input.containerId },
             data: {
                 currentAmount: newAmount,
-                status: newAmount <= 0 ? "EMPTY" : "IN_USE",
+                status: newAmount <= 0 ? "EMPTY" : 
+                    container.expiryDate && new Date(container.expiryDate) < new Date() ? "EXPIRED" : "IN_USE",
             },
         });
     }),

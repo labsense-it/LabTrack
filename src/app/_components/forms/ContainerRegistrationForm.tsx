@@ -15,7 +15,8 @@ export function ContainerRegistrationForm() {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to register container. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 
@@ -27,6 +28,7 @@ export function ContainerRegistrationForm() {
         unit: string;
         expiryDate: string;
         receiveDate: string;
+        openingDate: string;
         location: string;
     }>({
         chemicalId: "",
@@ -36,6 +38,7 @@ export function ContainerRegistrationForm() {
         unit: "mL",
         expiryDate: "",
         receiveDate: "",
+        openingDate: "",
         location: "",
     });
 
@@ -47,11 +50,14 @@ export function ContainerRegistrationForm() {
             return;
         }
 
+        console.log(formData);
+
         registerContainer.mutate({
             ...formData,
             initialAmount: formData.initialAmount,
-            expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : undefined,
-            receiveDate: formData.receiveDate ? new Date(formData.receiveDate) : undefined,
+            expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : null,
+            receiveDate: formData.receiveDate ? new Date(formData.receiveDate) : null,
+            openingDate: formData.openingDate ? new Date(formData.openingDate) : null,
         });
     };
 
@@ -143,10 +149,23 @@ export function ContainerRegistrationForm() {
             </div>
         </div>
 
+        {/* Receive Date */}
+        <div className="mb-4">
+            <label className="mb-2 block text-sm font-medium ">
+                Date Received
+            </label>
+            <input
+                type="date"
+                value={formData.receiveDate}
+                onChange={(e) => setFormData({ ...formData, receiveDate: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+
         {/* Expiry Date */}
         <div className="mb-4">
             <label className="mb-2 block text-sm font-medium ">
-                Expiry Date
+                Expiration Date
             </label>
             <input
                 type="date"
@@ -156,15 +175,15 @@ export function ContainerRegistrationForm() {
             />
         </div>
 
-        {/* Receive Date */}
+        {/* Opening Date */}
         <div className="mb-4">
             <label className="mb-2 block text-sm font-medium ">
-                Receive Date
+                Date Opened
             </label>
             <input
                 type="date"
-                value={formData.receiveDate}
-                onChange={(e) => setFormData({ ...formData, receiveDate: e.target.value })}
+                value={formData.openingDate}
+                onChange={(e) => setFormData({ ...formData, openingDate: e.target.value })}
                 className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
         </div>

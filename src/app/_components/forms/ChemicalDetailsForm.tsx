@@ -19,7 +19,8 @@ export default function ChemicalDetailsForm({ chemical }: {
             toast.success("Update successfull!"); 
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to update chemical. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 
@@ -31,7 +32,8 @@ export default function ChemicalDetailsForm({ chemical }: {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to delete chemical. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     })
 

@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 
 export function UsageLogForm() {
     const router = useRouter();
-    const { data: containers } = api.container.list.useQuery({ status: "IN_USE" });
+    const { data: containers } = api.container.list.useQuery({ status: ["IN_USE", "NOT_OPENED"] });
     const { data: projects } = api.project.list.useQuery();
     const { data: employees } = api.employee.list.useQuery();
 
@@ -18,7 +18,8 @@ export function UsageLogForm() {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to log usage. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 
@@ -26,6 +27,7 @@ export function UsageLogForm() {
         containerId: "",
         projectId: "",
         employeeId: "",
+        usageDate: "",
         amountUsed: null as number | null,
         notes: "",
     });
@@ -44,6 +46,7 @@ export function UsageLogForm() {
             containerId: formData.containerId,
             projectId: formData.projectId,
             employeeId: formData.employeeId,
+            usageDate: new Date(formData.usageDate),
             amountUsed: formData.amountUsed,
             notes: formData.notes || undefined,
         });
@@ -117,6 +120,20 @@ export function UsageLogForm() {
             </select>
         </div>
 
+        {/* Date of usage */}
+        <div className="mb-4">
+            <label className="mb-2 block text-sm font-medium">
+                Date of usage
+            </label>
+            <input
+                type="date"
+                value={formData.usageDate}
+                onChange={(e) => setFormData({ ...formData, usageDate: e.target.value })}
+                className="w-full rounded-lg bg-blue-50 p-2 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+            />
+        </div>
+
         {/* Amount Used */}
         <div className="mb-4">
             <label className="mb-2 block text-sm font-medium ">
@@ -135,7 +152,7 @@ export function UsageLogForm() {
                 })
             }
             className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder={selectedContainer ? `Max: ${selectedContainer.currentAmount}` : "0"}
+            placeholder={selectedContainer ? `Max: ${selectedContainer.currentAmount}` : "e.g. 100"}
             required
             />
             <p className="mt-1 text-xs /60">
@@ -153,7 +170,7 @@ export function UsageLogForm() {
             onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
             className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
             rows={3}
-            placeholder="Optional notes about this usage..."
+            placeholder="Optional notes about this usage (e.g. logbook reference)..."
             />
         </div>
 

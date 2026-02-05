@@ -6,9 +6,7 @@ export const chemicalRouter = createTRPCRouter({
     list: publicProcedure.query(async ({ ctx }) => {
         return ctx.db.chemical.findMany({
             include: {
-                containers: {
-                    where: { status: "IN_USE" },
-                },
+                containers: true,
             },
             orderBy: { name: "asc" },
         });

@@ -1,56 +1,218 @@
-import Link from "next/link";
-import { api } from "~/trpc/server";
+"use client";
 
-export default async function ProjectsPage() {
-    const projects = await api.project.list();
+import Link from "next/link";
+import { useState, useMemo } from "react";
+import { api } from "~/trpc/react";
+
+type SortField = "name" | "code" | "status";
+type SortDirection = "asc" | "desc";
+
+export default function ProjectsPage() {
+    const { data: projects } = api.project.list.useQuery();
+    const [sortField, setSortField] = useState<SortField>("name");
+    const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
+    const [searchQuery, setSearchQuery] = useState("");
+    const [statusFilter, setStatusFilter] = useState<string>("all");
+
+    const handleSort = (field: SortField) => {
+        if (sortField === field) {
+            setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+        } else {
+            setSortField(field);
+            setSortDirection("asc");
+        }
+    };
+
+    // Get unique statuses for filter dropdown
+    const uniqueStatuses = useMemo(() => {
+        if (!projects) return [];
+        const statuses = projects
+            .map(p => p.status)
+            .filter((s): s is string => !!s);
+        return Array.from(new Set(statuses)).sort();
+    }, [projects]);
+
+    const filteredAndSortedProjects = useMemo(() => {
+        if (!projects) return [];
+
+        // Filter
+        let filtered = projects.filter(project => {
+            const matchesSearch = 
+                project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                project.code.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchesStatus = 
+                statusFilter === "all" || 
+                project.status === statusFilter;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        // Sort
+        return filtered.sort((a, b) => {
+            let aValue: string;
+            let bValue: string;
+
+            switch (sortField) {
+                case "name":
+                    aValue = a.name.toLowerCase();
+                    bValue = b.name.toLowerCase();
+                    break;
+                case "code":
+                    aValue = a.code.toLowerCase();
+                    bValue = b.code.toLowerCase();
+                    break;
+                case "status":
+                    aValue = a.status?.toLowerCase() || "";
+                    bValue = b.status?.toLowerCase() || "";
+                    break;
+                default:
+                    return 0;
+            }
+
+            if (aValue < bValue) return sortDirection === "asc" ? -1 : 1;
+            if (aValue > bValue) return sortDirection === "asc" ? 1 : -1;
+            return 0;
+        });
+    }, [projects, sortField, sortDirection, searchQuery, statusFilter]);
+
+    const SortIcon = ({ field }: { field: SortField }) => {
+        if (sortField !== field) {
+            return (
+                <svg className="ml-1 inline h-4 w-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                </svg>
+            );
+        }
+        return sortDirection === "asc" ? (
+            <svg className="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+            </svg>
+        ) : (
+            <svg className="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+        );
+    };
 
     return (
         <main className="min-h-screen bg-slate-50 text-blue-900">
-        <div className="container mx-auto px-4 py-8">
-            <div className="mb-6 flex items-center justify-between">
-                <h1 className="text-3xl font-bold">Projects</h1>
-                <div className="flex flex-col gap-2 justify-center">
-                    { /* 
+            <div className="container mx-auto px-4 py-8">
+                <div className="mb-6 flex items-center justify-between">
+                    <h1 className="text-3xl font-bold">Projects</h1>
                     <Link
-                        href="/"
-                        className="rounded-lg bg-gray-600 px-4 py-2 text-center text-white transition hover:bg-gray-700"
-                    >
-                        Back to Dashboard
-                    </Link>
-                    */ }
-                    <Link
-                    href="/projects/register"
-                    className="rounded-lg bg-blue-600 px-4 py-2 text-center text-white transition hover:bg-blue-700"
+                        href="/projects/register"
+                        className="rounded-lg bg-blue-600 px-4 py-2 text-center text-white transition hover:bg-blue-700"
                     >
                         Register New
                     </Link>
                 </div>
-            </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {projects?.map((project) => {     
-                    return (
-                        <Link
-                        key={project.id}
-                        href={`/projects/${project.id}`}
-                        className="rounded-lg bg-blue-50 p-6 transition hover:bg-blue-100"
+                {/* Filters */}
+                <div className="mb-4 flex flex-col gap-4 md:flex-row">
+                    {/* Search Input */}
+                    <div className="flex-1">
+                        <input
+                            type="text"
+                            placeholder="Search by name or code"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full rounded-lg border border-blue-200 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                    </div>
+
+                    {/* Status Filter */}
+                    <div className="w-full md:w-48">
+                        <select
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value)}
+                            className="w-full rounded-lg border border-blue-200 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
-                        <h3 className="mb-2 text-xl font-semibold">
-                            {project.name}
-                        </h3>
-                        {project.status && (
-                            <p className="text-sm ">Status: {project.status}</p>
-                        )}
-                        <p className="text-sm ">Code: {project.code} </p>
-                        </Link>
-                    );
-                })}
-            </div>
+                            <option value="all">All Statuses</option>
+                            {uniqueStatuses.map(status => (
+                                <option key={status} value={status}>
+                                    {status}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
-            {projects?.length === 0 && (
-                <div className="text-center text-white/60">
-                    No projects registered yet.
+                    {/* Results Count */}
+                    <div className="flex items-center text-sm text-blue-900/70">
+                        {filteredAndSortedProjects.length} project{filteredAndSortedProjects.length !== 1 ? 's' : ''}
+                    </div>
                 </div>
+
+                {filteredAndSortedProjects && filteredAndSortedProjects.length > 0 ? (
+                    <div className="overflow-x-auto rounded-lg bg-white shadow">
+                        <table className="w-full">
+                            <thead className="bg-blue-100">
+                                <tr>
+                                    <th
+                                        className="cursor-pointer px-6 py-3 text-left text-sm font-semibold transition hover:bg-blue-200"
+                                        onClick={() => handleSort("name")}
+                                    >
+                                        Project Name
+                                        <SortIcon field="name" />
+                                    </th>
+                                    <th
+                                        className="cursor-pointer px-6 py-3 text-left text-sm font-semibold transition hover:bg-blue-200"
+                                        onClick={() => handleSort("code")}
+                                    >
+                                        Code
+                                        <SortIcon field="code" />
+                                    </th>
+                                    <th
+                                        className="cursor-pointer px-6 py-3 text-left text-sm font-semibold transition hover:bg-blue-200"
+                                        onClick={() => handleSort("status")}
+                                    >
+                                        Status
+                                        <SortIcon field="status" />
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-blue-100">
+                                {filteredAndSortedProjects.map((project) => {
+                                    return (
+                                        <tr
+                                            key={project.id}
+                                            className="transition hover:bg-blue-50"
+                                        >
+                                            <td className="px-6 py-4">
+                                                <Link
+                                                    href={`/projects/${project.id}`}
+                                                    className="font-medium text-blue-600 hover:text-blue-800 hover:underline"
+                                                >
+                                                    {project.name}
+                                                </Link>
+                                            </td>
+                                            <td className="px-6 py-4 text-sm text-blue-900/70">
+                                                {project.code}
+                                            </td>
+                                            <td className="px-6 py-4">
+                                                <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
+                                                    project.status === "ACTIVE" 
+                                                        ? "bg-green-100 text-green-800"
+                                                        : project.status === "COMPLETED"
+                                                        ? "bg-blue-100 text-blue-800"
+                                                        : project.status === "ON_HOLD"
+                                                        ? "bg-yellow-100 text-yellow-800"
+                                                        : "bg-gray-100 text-gray-800"
+                                                }`}>
+                                                    {project.status || "—"}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                ) : (
+                    <div className="text-center text-blue-900/60">
+                        {projects?.length === 0 
+                            ? "No projects registered yet."
+                            : "No projects match your filters."}
+                    </div>
                 )}
             </div>
         </main>

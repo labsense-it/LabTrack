@@ -23,7 +23,8 @@ export default function EmployeeDetailsForm({ employee }: {
             toast.success("Update successfull!"); 
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to update employee. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 
@@ -35,7 +36,8 @@ export default function EmployeeDetailsForm({ employee }: {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to delete employee. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     })
 

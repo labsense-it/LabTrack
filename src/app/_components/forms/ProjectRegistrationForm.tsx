@@ -18,7 +18,8 @@ export function ProjectRegistrationForm() {
             router.refresh();
         },
         onError: (error) => {
-            toast.error(`Error: ${error.message}`);
+            toast.error("Failed to register project. Please check your input and try again.");
+            console.error("Error:", error.message);
         },
     });
 

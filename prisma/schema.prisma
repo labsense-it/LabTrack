@@ -91,7 +91,6 @@ model Container {
   unit                  String   // e.g., "mL", "g", "kg"
 
   location              String?  // Storage location in lab
-  status                ContainerStatus @default(NOT_OPENED)
 
   usageLogs             UsageLog[]
 
@@ -99,15 +98,6 @@ model Container {
   updatedAt             DateTime @updatedAt
   
   @@index([chemicalId])
-  @@index([status])
-}
-
-enum ContainerStatus {
-  NOT_OPENED
-  IN_USE
-  EMPTY
-  EXPIRED
-  QUARANTINE
 }
 
 model Project {
@@ -117,7 +107,6 @@ model Project {
   description String?
   startDate   DateTime?
   endDate     DateTime?
-  status      ProjectStatus @default(NOT_STARTED)
 
   usageLogs   UsageLog[]
 
@@ -126,13 +115,6 @@ model Project {
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-}
-
-enum ProjectStatus {
-  NOT_STARTED
-  ACTIVE
-  COMPLETED
-  ON_HOLD
 }
 
 model Employee {

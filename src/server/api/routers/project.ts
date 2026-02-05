@@ -1,11 +1,18 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
+import { getProjectStatus } from "~/server/helper/status";
 
 export const projectRouter = createTRPCRouter({
     list: publicProcedure.query(async ({ ctx }) => {
-        return ctx.db.project.findMany({
+
+        const projects = await ctx.db.project.findMany({
             orderBy: { name: "asc" },
         });
+
+        return projects.map(project => ({
+            ...project,
+            status: getProjectStatus(project)
+        }))
     }),
 
     // Get project by ID
@@ -27,7 +34,7 @@ export const projectRouter = createTRPCRouter({
                 },
             },
         });
-        }),
+    }),
 
     create: publicProcedure
         .input(
@@ -46,8 +53,6 @@ export const projectRouter = createTRPCRouter({
         return ctx.db.project.create({
             data: {
                 ...data,
-                status: startDate && new Date(startDate) > new Date() ? "NOT_STARTED" : 
-                    endDate && new Date(endDate) < new Date() ? "COMPLETED" : "ACTIVE",
                 employee: {
                         connect: { id: employeeId }
                     }
@@ -69,26 +74,13 @@ export const projectRouter = createTRPCRouter({
             employeeId: z.string().optional()
         })).mutation(async ({ ctx, input }) => {
             const { id, ...data } = input;
-
-            let status = "NOT_STARTED"; 
             
-            const now = new Date();
-            const start = input.startDate ? new Date(input.startDate) : null;
-            const end = input.endDate ? new Date(input.endDate) : null;
-            
-            if (end && end < now) {
-                status = "COMPLETED";
-            } else if (start && start <= now) {
-                status = "ACTIVE";
-            }
-
             return ctx.db.project.update({
                 where: { id },
                 data: {
                     ...data,
-                    startDate: start,
-                    endDate: end,
-                    status,
+                    startDate: input.startDate ? new Date(input.startDate) : null,
+                    endDate: input.endDate ? new Date(input.endDate) : null,
                 }
             });
         }),

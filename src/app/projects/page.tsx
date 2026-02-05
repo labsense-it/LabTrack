@@ -194,7 +194,7 @@ export default function ProjectsPage() {
                                                         ? "bg-green-100 text-green-800"
                                                         : project.status === "COMPLETED"
                                                         ? "bg-blue-100 text-blue-800"
-                                                        : project.status === "ON_HOLD"
+                                                        : project.status === "ON HOLD"
                                                         ? "bg-yellow-100 text-yellow-800"
                                                         : "bg-gray-100 text-gray-800"
                                                 }`}>

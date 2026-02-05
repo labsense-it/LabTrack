@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 import { nanoid } from "nanoid";
+import { getContainerStatus } from "~/server/helper/status";
 
 export const containerRouter = createTRPCRouter({
     // Register new container
@@ -27,8 +28,6 @@ export const containerRouter = createTRPCRouter({
                 ...input,
                 barcode,
                 currentAmount: input.initialAmount,
-                status: input.expiryDate && 
-                    new Date(input.expiryDate) < new Date() ? "EXPIRED" : "NOT_OPENED",
             },
             include: {
                 chemical: true,
@@ -36,25 +35,19 @@ export const containerRouter = createTRPCRouter({
         });
         }),
 
-    // List all containers with filters
-    list: publicProcedure
-        .input(
-        z.object({
-            chemicalId: z.string().optional(),
-            status: z.array(z.string()).optional(),
-        }).optional()
-        )
-        .query(async ({ ctx, input }) => {
-        return ctx.db.container.findMany({
-            where: {
-                chemicalId: input?.chemicalId,
-                status: input?.status ? { in: input.status } : undefined,
-            },
+    // List all containers
+    list: publicProcedure.query(async ({ ctx }) => {
+        const containers = await ctx.db.container.findMany({
             include: {
                 chemical: true,
             },
-            orderBy: { receiveDate: "desc" },
+            orderBy: { receiveDate: "asc" },
         });
+
+        return containers.map(container => ({
+            ...container,
+            status: getContainerStatus(container)
+        }))
     }),
 
     // Get container by ID or barcode
@@ -107,14 +100,7 @@ export const containerRouter = createTRPCRouter({
             return ctx.db.container.update({
                 where: { id },
                 data: {
-                    ...data, 
-                    status: input.expiryDate && new Date(input.expiryDate) < new Date()
-                        ? "EXPIRED"
-                        : input.currentAmount <= 0 
-                            ? "EMPTY"
-                            : input.openingDate
-                                ? "IN_USE"
-                                : "NOT_OPENED",
+                    ...data
                 }
             });
         }),
@@ -170,8 +156,6 @@ export const containerRouter = createTRPCRouter({
             where: { id: input.containerId },
             data: {
                 currentAmount: newAmount,
-                status: newAmount <= 0 ? "EMPTY" : 
-                    container.expiryDate && new Date(container.expiryDate) < new Date() ? "EXPIRED" : "IN_USE",
             },
         });
     }),

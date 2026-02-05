@@ -2,6 +2,7 @@ import { chemicalRouter } from "./routers/chemical";
 import { containerRouter } from "./routers/container";
 import { employeeRouter } from "./routers/employee";
 import { projectRouter } from "./routers/project";
+import { analyticsRouter } from "./routers/analytics";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 
 /**
@@ -13,7 +14,8 @@ export const appRouter = createTRPCRouter({
   chemical: chemicalRouter,
   container: containerRouter,
   project: projectRouter,
-  employee: employeeRouter
+  employee: employeeRouter,
+  analytics: analyticsRouter,
 });
 
 // export type definition of API

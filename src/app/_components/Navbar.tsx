@@ -11,6 +11,7 @@ export default function Navbar() {
         { name: "Containers", href: "/containers" },
         { name: "Projects", href: "/projects" },
         { name: "Employees", href: "/employees" },
+        { name: "Analytics", href: "/analytics" },
     ];
 
     return (

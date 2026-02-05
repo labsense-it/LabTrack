@@ -254,9 +254,9 @@ export default function ContainersPage() {
                                             </td>
                                             <td className="px-6 py-4">
                                                 <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
-                                                    container.status === "IN_USE" 
+                                                    container.status === "IN USE" 
                                                         ? "bg-green-100 text-green-800"
-                                                        : container.status === "NOT_OPENED"
+                                                        : container.status === "NOT OPENED"
                                                         ? "bg-blue-100 text-blue-800"
                                                         : container.status === "EMPTY"
                                                         ? "bg-gray-100 text-gray-800"

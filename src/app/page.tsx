@@ -6,8 +6,6 @@ export default async function Home() {
   const containers = await api.container.list();
 
   const totalContainers = containers?.length ?? 0;
-  const activeContainers = containers?.filter((b) => b.status === "IN_USE").length ?? 0;
-  const emptyContainers = containers?.filter((b) => b.status === "EMPTY").length ?? 0;
 
   return (
     <main className="min-h-screen bg-slate-50 text-blue-900">
@@ -25,14 +23,6 @@ export default async function Home() {
           <div className="rounded-lg bg-blue-50 p-6">
             <h3 className="text-lg font-semibold ">Total Containers</h3>
             <p className="text-3xl font-bold text-blue">{totalContainers}</p>
-          </div>
-          <div className="rounded-lg bg-blue-50 p-6">
-            <h3 className="text-lg font-semibold ">Active</h3>
-            <p className="text-3xl font-bold text-green-400">{activeContainers}</p>
-          </div>
-          <div className="rounded-lg bg-blue-50 p-6">
-            <h3 className="text-lg font-semibold ">Empty</h3>
-            <p className="text-3xl font-bold text-red-400">{emptyContainers}</p>
           </div>
         </div>
 

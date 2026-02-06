@@ -88,7 +88,9 @@ model Container {
 
   initialAmount         Float    // Initial quantity (in specified unit)
   currentAmount         Float    // Remaining quantity
-  unit                  String   // e.g., "mL", "g", "kg"
+
+  uom                   UoM @relation(fields: [uomId], references: [id])
+  uomId                 String
 
   location              String?  // Storage location in lab
 
@@ -98,6 +100,25 @@ model Container {
   updatedAt             DateTime @updatedAt
   
   @@index([chemicalId])
+}
+
+model UoM {
+  id                String     @id @default(cuid())
+  symbol            String     @unique // e.g., "mL", "g", "kg"
+  category          UoMCategory 
+  baseUnit          String 
+  conversionToBase  Float     // Conversion factor to base unit, 1 if it is base
+
+  containers        Container[]
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+enum UoMCategory {
+  VOLUME
+  MASS
+  COUNT
 }
 
 model Project {

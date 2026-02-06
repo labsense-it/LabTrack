@@ -5,18 +5,19 @@ export const analyticsRouter = createTRPCRouter({
     chemicalUsageByProject: publicProcedure
         .input(
             z.object({
-                startDate: z.date(),
-                endDate: z.date(),
+                startDate: z.date().optional(),
+                endDate: z.date().optional(),
                 projectId: z.string().optional(),
                 chemicalId: z.string().optional(),
             })
         )
         .query(async ({ ctx, input }) => {
+
             const usageLogs = await ctx.db.usageLog.findMany({
                 where: {
                     usageDate: {
-                        gte: input.startDate,
-                        lte: input.endDate,
+                        gte: input.startDate ?? undefined,
+                        lte: input.endDate ?? undefined,
                     },
                     ...(input.projectId && { projectId: input.projectId }),
                     ...(input.chemicalId && {
@@ -29,6 +30,7 @@ export const analyticsRouter = createTRPCRouter({
                     container: {
                         include: {
                             chemical: true,
+                            uom: true,
                         },
                     },
                     project: true,
@@ -56,7 +58,7 @@ export const analyticsRouter = createTRPCRouter({
                     acc[projectKey].chemicals[chemicalKey] = {
                         chemical: log.container.chemical,
                         totalAmount: 0,
-                        unit: log.container.unit,
+                        unit: log.container.uom.symbol,
                         usageCount: 0,
                     };
                 }
@@ -71,6 +73,7 @@ export const analyticsRouter = createTRPCRouter({
             return Object.values(grouped);
     }),
 
+    /*
     topChemicals: publicProcedure
         .input(
             z.object({
@@ -119,4 +122,5 @@ export const analyticsRouter = createTRPCRouter({
                 .sort((a, b) => b.totalAmount - a.totalAmount)
                 .slice(0, input.limit);
     }),
+    */
 });

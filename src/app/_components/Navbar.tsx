@@ -11,7 +11,8 @@ export default function Navbar() {
         { name: "Containers", href: "/containers" },
         { name: "Projects", href: "/projects" },
         { name: "Employees", href: "/employees" },
-        { name: "Analytics", href: "/analytics" },
+        /* { name: "Analytics", href: "/analytics" }, */
+        { name: "Usage History", href: "/usage/history" },
     ];
 
     return (
@@ -20,11 +21,11 @@ export default function Navbar() {
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="text-2xl font-bold ">
-                        lab track
+                        LabTrack
                     </Link>
 
                     {/* Navigation Links */}
-                    <ul className="flex gap-20">
+                    <ul className="flex gap-10">
                         {links.map((link) => (
                             <li key={link.href}>
                                 <Link
@@ -42,7 +43,7 @@ export default function Navbar() {
                         href="/usage/log"
                         className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white font-semibold transition-all hover:bg-blue-700"
                     >
-                        Log Usage
+                        Log New Usage
                     </Link>
                 </div>
             </div>

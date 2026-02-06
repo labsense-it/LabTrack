@@ -169,20 +169,10 @@ export default function ChemicalsPage() {
                                         Category
                                         <SortIcon field="category" />
                                     </th>
-                                    <th className="px-6 py-3 text-left text-sm font-semibold">
-                                        Containers <br/>(opened / available)
-                                    </th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-blue-100">
                                 {filteredAndSortedChemicals.map((chemical) => {
-                                    const unopenedContainers = chemical.containers.filter(
-                                        (b) => b.status === "NOT_OPENED"
-                                    ).length;
-                                    const openedContainers = chemical.containers.filter(
-                                        (b) => b.status === "IN_USE"
-                                    ).length;
-
                                     return (
                                         <tr
                                             key={chemical.id}
@@ -201,9 +191,6 @@ export default function ChemicalsPage() {
                                             </td>
                                             <td className="px-6 py-4 text-sm text-blue-900/70">
                                                 {chemical.category}
-                                            </td>
-                                            <td className="px-6 py-4 text-sm text-blue-900/70">
-                                                {openedContainers} / {unopenedContainers + openedContainers}
                                             </td>
                                         </tr>
                                     );

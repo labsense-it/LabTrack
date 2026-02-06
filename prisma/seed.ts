@@ -1,4 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, UoMCategory } from "@prisma/client";
+import { symbol } from "zod";
 
 const prisma = new PrismaClient();
 
@@ -92,7 +93,6 @@ async function main() {
       code: "PSS-2026-001",
       description: "Long-term stability testing for Product XYZ",
       employeeId: employee1.id,
-      status: "ACTIVE",
       startDate: new Date("2026-01-15"),
     },
   });
@@ -105,7 +105,6 @@ async function main() {
       code: "MVP-2026-002",
       description: "HPLC method validation for new assay",
       employeeId: employee3.id,
-      status: "ACTIVE",
       startDate: new Date("2026-02-01"),
     },
   });
@@ -118,13 +117,92 @@ async function main() {
       code: "RMT-2025-045",
       description: "Incoming QC testing of raw materials",
       employeeId: employee2.id,
-      status: "COMPLETED",
       startDate: new Date("2025-11-01"),
       endDate: new Date("2026-01-31"),
     },
   });
 
-  // 4. Seed Containers
+  // 4. Seed UoM
+  console.log("Seeding units of measurement...")
+  const mL = await prisma.uoM.upsert({
+    where: { symbol: "mL" },
+    update: {},
+    create: {
+      symbol: "mL",
+      category: UoMCategory.VOLUME, 
+      baseUnit: "mL",
+      conversionToBase: 1
+    }
+  });
+
+  const L = await prisma.uoM.upsert({
+    where: { symbol: "L" },
+    update: {},
+    create: {
+      symbol: "L",
+      category: UoMCategory.VOLUME, 
+      baseUnit: "mL",
+      conversionToBase: 1000
+    }
+  });
+
+  const uL = await prisma.uoM.upsert({
+    where: { symbol: "uL" },
+    update: {},
+    create: {
+      symbol: "uL",
+      category: UoMCategory.VOLUME, 
+      baseUnit: "mL",
+      conversionToBase: 0.001
+    }
+  });
+
+  const g = await prisma.uoM.upsert({
+    where: { symbol: "g" },
+    update: {},
+    create: {
+      symbol: "g",
+      category: UoMCategory.MASS, 
+      baseUnit: "g",
+      conversionToBase: 1
+    }
+  });
+
+  const kg = await prisma.uoM.upsert({
+    where: { symbol: "kg" },
+    update: {},
+    create: {
+      symbol: "kg",
+      category: UoMCategory.MASS, 
+      baseUnit: "g",
+      conversionToBase: 1000
+    }
+  });
+
+  const mg = await prisma.uoM.upsert({
+    where: { symbol: "mg" },
+    update: {},
+    create: {
+      symbol: "mg",
+      category: UoMCategory.MASS, 
+      baseUnit: "g",
+      conversionToBase: 0.001
+    }
+  });
+
+  // Count units
+  const units = await prisma.uoM.upsert({
+    where: { symbol: "units" },
+    update: {},
+    create: {
+      symbol: "units",
+      category: UoMCategory.COUNT,
+      baseUnit: "units",
+      conversionToBase: 1,
+    },
+  });
+
+  // 5. Seed Containers
   console.log("Seeding containers...");
   const container1 = await prisma.container.upsert({
     where: { barcode: "ETH-2026-001" },
@@ -139,9 +217,8 @@ async function main() {
       openingDate: new Date("2026-01-20"),
       initialAmount: 2500,
       currentAmount: 2500,
-      unit: "mL",
+      uomId: mL.id,
       location: "Cabinet A1-Shelf 2",
-      status: "NOT_OPENED",
     },
   });
 
@@ -158,9 +235,8 @@ async function main() {
       openingDate: new Date("2026-01-15"),
       initialAmount: 1000,
       currentAmount: 450,
-      unit: "mL",
+      uomId: mL.id,
       location: "Cabinet A1-Shelf 3",
-      status: "IN_USE",
     },
   });
 
@@ -177,9 +253,8 @@ async function main() {
       openingDate: new Date("2025-12-05"),
       initialAmount: 500,
       currentAmount: 0,
-      unit: "mL",
+      uomId: mL.id,
       location: "Acid Cabinet",
-      status: "EMPTY",
     },
   });
 
@@ -195,13 +270,12 @@ async function main() {
       expiryDate: new Date("2029-02-01"),
       initialAmount: 5000,
       currentAmount: 5000,
-      unit: "g",
+      uomId: g.id,
       location: "Cabinet B2-Shelf 1",
-      status: "IN_USE",
     },
   });
 
-  // 5. Seed Usage Logs (using upsert individually)
+  // 6. Seed Usage Logs (using upsert individually)
   console.log("Seeding usage logs...");
   
   await prisma.usageLog.upsert({

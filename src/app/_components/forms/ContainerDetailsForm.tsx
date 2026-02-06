@@ -7,14 +7,17 @@ import { api } from "~/trpc/react";
 import { formatDateForInput } from "~/app/_lib/date-utils";
 
 
-export default function ContainerDetailsForm({ container }: {
+export default function ContainerDetailsForm({ container, uom }: {
     container: any;
+    uom: any;
 }) {
+    const { data: chemicals } = api.chemical.list.useQuery();
+
     const [formData, setFormData] = useState({
+        chemicalId: container.chemicalId,
         lotNumber: container.lotNumber,
         supplier: container.supplier,
         initialAmount: container.initialAmount,
-        unit: container.unit,
         expiryDate: formatDateForInput(container.expiryDate),
         receiveDate: formatDateForInput(container.receiveDate),
         openingDate: formatDateForInput(container.openingDate),
@@ -67,6 +70,24 @@ export default function ContainerDetailsForm({ container }: {
 
     return (
         <form onSubmit={handleSubmit} className="max-w-2xl rounded-lg bg-blue-100 text-blue-900 p-6">
+            {/* Chemical */}
+            <div className="mb-4">
+                <label className="mb-2 block ">Chemical <span className="text-red-400">*</span> </label>
+                <select
+                    value={formData.chemicalId ?? ""}
+                    onChange={(e) => setFormData({ ...formData, chemicalId: e.target.value })}
+                    className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                >
+                    <option className="bg-blue-200" value="">Select chemical...</option>
+                    {chemicals?.map((chem) => (
+                        <option className="bg-blue-200" key={chem.id} value={chem.id}>
+                            {chem.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
+            
             {/* Lot Number */}
             <div className="mb-4">
                 <label className="mb-2 block ">Lot Number <span className="text-red-400">*</span> </label>
@@ -117,21 +138,11 @@ export default function ContainerDetailsForm({ container }: {
                 </div>
                 <div>
                     <label className="mb-2 block text-sm font-medium ">
-                        Unit <span className="text-red-400">*</span>
+                        Unit
                     </label>
-                    <select
-                        value={formData.unit ?? ""}
-                        onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                        className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        required
-                        >
-                        <option value="mL" className="bg-blue-200">mL</option>
-                        <option value="L" className="bg-blue-200">L</option>
-                        <option value="g" className="bg-blue-200">g</option>
-                        <option value="kg" className="bg-blue-200">kg</option>
-                        <option value="mg" className="bg-blue-200">mg</option>
-                        <option value="units" className="bg-blue-200">units</option>
-                    </select>
+                        <div className="w-full rounded-lg bg-blue-200 p-2 text-blue-900">
+                            {uom.symbol}
+                        </div>
                 </div>
             </div>
 

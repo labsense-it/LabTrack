@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import { api } from "~/trpc/react";
-import Link from "next/link";
 
 export default function AnalyticsPage() {
     const [dateRange, setDateRange] = useState({
@@ -16,17 +15,19 @@ export default function AnalyticsPage() {
     const { data: chemicals } = api.chemical.list.useQuery();
     
     const { data: usageData, isLoading } = api.analytics.chemicalUsageByProject.useQuery({
-        startDate: new Date(dateRange.startDate!),
-        endDate: new Date(dateRange.endDate!),
+        startDate: dateRange.startDate ? new Date(dateRange.startDate) : undefined,
+        endDate: dateRange.endDate ? new Date(dateRange.endDate) : undefined,
         projectId: selectedProject !== "all" ? selectedProject : undefined,
         chemicalId: selectedChemical !== "all" ? selectedChemical : undefined,
     });
 
+    /*
     const { data: topChemicals } = api.analytics.topChemicals.useQuery({
         startDate: new Date(dateRange.startDate!),
         endDate: new Date(dateRange.endDate!),
         limit: 5,
     });
+    */
 
     // Calculate totals
     const totals = useMemo(() => {

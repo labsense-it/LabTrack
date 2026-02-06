@@ -38,12 +38,10 @@ export default function ContainersPage() {
         );
     }, [containers]);
 
-    // Get unique statuses for filter dropdown
     const uniqueStatuses = useMemo(() => {
         if (!containers) return [];
-        const statuses = containers
-            .map(c => c.status)
-            .filter((s): s is string => !!s);
+        
+        const statuses = containers.map(c => c.status);
         return Array.from(new Set(statuses)).sort();
     }, [containers]);
 
@@ -250,7 +248,7 @@ export default function ContainersPage() {
                                                 {container.chemical.name}
                                             </td>
                                             <td className="px-6 py-4 text-sm text-blue-900/70">
-                                                {container.currentAmount} {container.unit}
+                                                {container.currentAmount} {container.uom.symbol}
                                             </td>
                                             <td className="px-6 py-4">
                                                 <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${

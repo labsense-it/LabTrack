@@ -8,6 +8,8 @@ import toast from "react-hot-toast";
 export function ContainerRegistrationForm() {
     const router = useRouter();
     const { data: chemicals } = api.chemical.list.useQuery();
+    const { data: uoms } = api.uoM.list.useQuery();
+
     const registerContainer = api.container.register.useMutation({
         onSuccess: () => {
             toast.success("Container registered successfully!"); 
@@ -25,7 +27,7 @@ export function ContainerRegistrationForm() {
         lotNumber: string;
         supplier: string;
         initialAmount: number | null;
-        unit: string;
+        uomId: string;
         expiryDate: string;
         receiveDate: string;
         openingDate: string;
@@ -35,7 +37,7 @@ export function ContainerRegistrationForm() {
         lotNumber: "",
         supplier: "",
         initialAmount: null,
-        unit: "mL",
+        uomId: "",
         expiryDate: "",
         receiveDate: "",
         openingDate: "",
@@ -134,17 +136,17 @@ export function ContainerRegistrationForm() {
                     Unit <span className="text-red-400">*</span>
                 </label>
                 <select
-                    value={formData.unit}
-                    onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
+                    value={formData.uomId}
+                    onChange={(e) => setFormData({ ...formData, uomId: e.target.value })}
                     className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
-                    >
-                    <option value="mL" className="bg-blue-200">mL</option>
-                    <option value="L" className="bg-blue-200">L</option>
-                    <option value="g" className="bg-blue-200">g</option>
-                    <option value="kg" className="bg-blue-200">kg</option>
-                    <option value="mg" className="bg-blue-200">mg</option>
-                    <option value="units" className="bg-blue-200">units</option>
+                >
+                    <option className="bg-blue-200" value="">Select unit...</option>
+                    {uoms?.map((uom) => (
+                        <option className="bg-blue-200" key={uom.id} value={uom.id}>
+                            {uom.symbol}
+                        </option>
+                    ))}
                 </select>
             </div>
         </div>

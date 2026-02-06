@@ -8,16 +8,16 @@ import { formatDateForInput } from "~/app/_lib/date-utils";
 
 export function UsageLogForm() {
     const router = useRouter();
-    const { data: containers } = api.container.list.useQuery({ status: ["IN_USE", "NOT_OPENED"] });
+    const { data: containers } = api.container.list.useQuery({ excludeEmpty: true, excludeExpired: true });
     const { data: projects } = api.project.list.useQuery();
     const { data: employees } = api.employee.list.useQuery();
 
     const updateContainer = api.container.update.useMutation();
 
-    const logUsage = api.container.logUsage.useMutation({
+    const logUsage = api.usageLog.register.useMutation({
         onSuccess: () => {
             toast.success("Usage logged successfully!");
-            router.push("/");
+            router.push("/usage/history");
             router.refresh();
         },
         onError: (error) => {
@@ -33,7 +33,7 @@ export function UsageLogForm() {
         usageDate: "",
         amountUsed: null as number | null,
         notes: "",
-        openingDate: "", // For new opening date input
+        openingDate: "",
     });
 
     const selectedContainer = containers?.find((b) => b.id === formData.containerId);
@@ -59,9 +59,9 @@ export function UsageLogForm() {
                 await updateContainer.mutateAsync({
                     id: formData.containerId,
                     lotNumber: selectedContainer!.lotNumber,
+                    chemicalId: selectedContainer!.chemicalId,
                     supplier: selectedContainer!.supplier,
                     initialAmount: selectedContainer!.initialAmount,
-                    unit: selectedContainer!.unit,
                     currentAmount: selectedContainer!.currentAmount,
                     openingDate: new Date(formData.openingDate),
                 });
@@ -105,13 +105,13 @@ export function UsageLogForm() {
                     {containers?.map((container) => (
                         <option key={container.id} value={container.id} className="bg-blue-200">
                             {container.chemical.name} - {container.barcode} ({container.currentAmount}{" "}
-                            {container.unit} remaining)
+                            {container.uom.symbol} remaining)
                         </option>
                     ))}
                 </select>
                 {selectedContainer && (
                     <p className="mt-1 text-xs text-blue-900/60">
-                        Available: {selectedContainer.currentAmount} {selectedContainer.unit}
+                        Available: {selectedContainer.currentAmount} {selectedContainer.uom.symbol}
                     </p>
                 )}
             </div>
@@ -225,7 +225,7 @@ export function UsageLogForm() {
                     required
                 />
                 <p className="mt-1 text-xs text-blue-900/60">
-                    Unit: {selectedContainer?.unit ?? "container not selected"}
+                    Unit: {selectedContainer?.uom.symbol ?? "container not selected"}
                 </p>
             </div>
 

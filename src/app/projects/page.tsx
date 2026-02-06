@@ -26,9 +26,8 @@ export default function ProjectsPage() {
     // Get unique statuses for filter dropdown
     const uniqueStatuses = useMemo(() => {
         if (!projects) return [];
-        const statuses = projects
-            .map(p => p.status)
-            .filter((s): s is string => !!s);
+        
+        const statuses = projects.map(c => c.status);
         return Array.from(new Set(statuses)).sort();
     }, [projects]);
 

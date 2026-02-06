@@ -64,6 +64,7 @@ export function UsageLogForm() {
                     initialAmount: selectedContainer!.initialAmount,
                     currentAmount: selectedContainer!.currentAmount,
                     openingDate: new Date(formData.openingDate),
+                    receiveDate: selectedContainer!.receiveDate,
                 });
             }
 
@@ -86,7 +87,7 @@ export function UsageLogForm() {
         <form onSubmit={handleSubmit} className="max-w-2xl rounded-lg bg-blue-100 text-blue-900 p-6">
             {/* Container Selection */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Container <span className="text-red-400">*</span>
                 </label>
                 <select
@@ -119,7 +120,7 @@ export function UsageLogForm() {
             {/* Opening Date - Show or Edit */}
             {selectedContainer && (
                 <div className="mb-4">
-                    <label className="mb-2 block text-sm font-medium">
+                    <label className="mb-2 block ">
                         Opening Date <span className="text-red-400">*</span>
                     </label>
                     {isContainerOpened ? (
@@ -147,7 +148,7 @@ export function UsageLogForm() {
 
             {/* Project Selection */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Project <span className="text-red-400">*</span>
                 </label>
                 <select
@@ -167,7 +168,7 @@ export function UsageLogForm() {
 
             {/* Employee Selection */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Employee <span className="text-red-400">*</span>
                 </label>
                 <select
@@ -187,7 +188,7 @@ export function UsageLogForm() {
 
             {/* Date of usage */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Date of Usage <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -205,7 +206,7 @@ export function UsageLogForm() {
 
             {/* Amount Used */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Amount Used <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -231,7 +232,7 @@ export function UsageLogForm() {
 
             {/* Notes */}
             <div className="mb-6">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Notes / Analysis Details
                 </label>
                 <textarea

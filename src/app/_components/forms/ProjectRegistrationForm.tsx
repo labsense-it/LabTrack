@@ -75,29 +75,15 @@ export function ProjectRegistrationForm() {
                 placeholder="e.g. R&D-01-2026"
                 required
             />
-            <p className="mt-1 text-xs /60">
-                Internal project identification code.
+            <p className="mt-1 text-xs">
+                Internal project identification code
             </p>
-        </div>
-
-        {/* Description */}
-        <div className="mb-6">
-            <label className="mb-2 block text-sm font-medium ">
-            Project Description / Details
-            </label>
-            <textarea
-            value={formData.description}
-            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-            className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            rows={3}
-            placeholder="Optional description about this project..."
-            />
         </div>
 
 
         {/* Start Date */}
         <div className="mb-4">
-            <label className="mb-2 block text-sm font-medium ">
+            <label className="mb-2 block  ">
                 Start Date
             </label>
             <input
@@ -110,7 +96,7 @@ export function ProjectRegistrationForm() {
 
         {/* End Date */}
         <div className="mb-4">
-            <label className="mb-2 block text-sm font-medium ">
+            <label className="mb-2 block  ">
                 End Date
             </label>
             <input
@@ -123,7 +109,7 @@ export function ProjectRegistrationForm() {
 
         {/* Project Lead */}
         <div className="mb-6">
-            <label className="mb-2 block text-sm font-medium ">
+            <label className="mb-2 block  ">
                 Project Lead <span className="text-red-400">*</span>
             </label>
             <select
@@ -139,6 +125,20 @@ export function ProjectRegistrationForm() {
                     </option>
                 ))}
             </select>
+        </div>
+
+        {/* Description */}
+        <div className="mb-6">
+            <label className="mb-2 block  ">
+            Project Description / Details
+            </label>
+            <textarea
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            rows={3}
+            placeholder="Optional description about this project..."
+            />
         </div>
 
         <button

@@ -38,13 +38,12 @@ export const chemicalRouter = createTRPCRouter({
         z.object({
             name: z.string().min(1),
             casNumber: z.string().optional(),
-            category: z.string(),
-        })
-        )
+            category: z.string().optional(),
+        }))
         .mutation(async ({ ctx, input }) => {
-        return ctx.db.chemical.create({
-            data: input,
-        });
+            return ctx.db.chemical.create({
+                data: input,
+            });
         }),
 
     // Update chemical

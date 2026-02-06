@@ -14,7 +14,7 @@ export const containerRouter = createTRPCRouter({
             initialAmount: z.number().positive(),
             uomId: z.string(),
             expiryDate: z.date().nullable().optional(),
-            receiveDate: z.date().nullable().optional(),
+            receiveDate: z.date(),
             openingDate: z.date().nullable().optional(),
             location: z.string().optional(),
         })
@@ -111,7 +111,7 @@ export const containerRouter = createTRPCRouter({
             initialAmount: z.number().positive(),
             currentAmount: z.number(),
             expiryDate: z.date().nullable().optional(),
-            receiveDate: z.date().nullable().optional(),
+            receiveDate: z.date(),
             openingDate: z.date().nullable().optional(),
             location: z.string().optional(),
         })).mutation(async ({ ctx, input }) => {

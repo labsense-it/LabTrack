@@ -57,7 +57,7 @@ export default function ContainerDetailsForm({ container, uom }: {
                 ...formData, 
                 currentAmount: container.currentAmount,
                 expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : null,
-                receiveDate: formData.receiveDate ? new Date(formData.receiveDate) : null,
+                receiveDate: new Date(formData.receiveDate),
                 openingDate: formData.openingDate ? new Date(formData.openingDate) : null,
             })
             
@@ -99,14 +99,14 @@ export default function ContainerDetailsForm({ container, uom }: {
                     placeholder="e.g. LOT12345, B2024-001"
                     required
                 />
-                <p className="mt-1 text-xs /60">
+                <p className="mt-1 text-xs">
                     Manufacturers lot or batch number from the label
                 </p>
             </div>
 
             {/* Supplier */}
             <div className="mb-4">
-            <label className="mb-2 block text-sm font-medium ">
+            <label className="mb-2 block  ">
                 Supplier <span className="text-red-400">*</span>
             </label>
             <input
@@ -122,7 +122,7 @@ export default function ContainerDetailsForm({ container, uom }: {
             {/* Initial Amount and Unit (side by side) */}
             <div className="mb-4 grid grid-cols-2 gap-4">
                 <div>
-                    <label className="mb-2 block text-sm font-medium ">
+                    <label className="mb-2 block  ">
                         Initial Amount <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -137,7 +137,7 @@ export default function ContainerDetailsForm({ container, uom }: {
                     />
                 </div>
                 <div>
-                    <label className="mb-2 block text-sm font-medium ">
+                    <label className="mb-2 block  ">
                         Unit
                     </label>
                         <div className="w-full rounded-lg bg-blue-200 p-2 text-blue-900">
@@ -148,20 +148,21 @@ export default function ContainerDetailsForm({ container, uom }: {
 
             {/* Receive Date */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium ">
-                    Date Received
+                <label className="mb-2 block  ">
+                    Date Received <span className="text-red-400">*</span>
                 </label>
                 <input
                     type="date"
                     value={formData.receiveDate ?? ""}
                     onChange={(e) => setFormData({ ...formData, receiveDate: e.target.value })}
                     className="w-full rounded-lg bg-blue-50 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
                 />
             </div>
 
             {/* Expiry Date */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium ">
+                <label className="mb-2 block  ">
                     Expiration Date
                 </label>
                 <input
@@ -174,7 +175,7 @@ export default function ContainerDetailsForm({ container, uom }: {
 
             {/* Opening Date */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium ">
+                <label className="mb-2 block  ">
                     Date Opened
                 </label>
                 <input
@@ -187,7 +188,7 @@ export default function ContainerDetailsForm({ container, uom }: {
 
             {/* Storage Location */}
             <div className="mb-6">
-                <label className="mb-2 block text-sm font-medium ">
+                <label className="mb-2 block  ">
                     Storage Location
                 </label>
                 <input

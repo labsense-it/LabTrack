@@ -62,17 +62,16 @@ model VerificationToken {
 
 model Chemical {
   id                    String   @id @default(cuid())
-  name                  String   @unique // e.g., "Ethanol"
-  casNumber             String?  @unique // CAS registry number
-  category              String   // e.g., "Solvent", "Reagent", "Standard"
+  name                  String   @unique 
+  casNumber             String?
+  category              String? 
 
-  containers            Container[] // One chemical can have many Containers
+  containers            Container[] 
 
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 }
 
-// Individual Container instance
 model Container {
   id                    String   @id @default(cuid())
   barcode               String   @unique // Generated unique barcode (internal reference)
@@ -82,7 +81,7 @@ model Container {
 
   lotNumber             String
   supplier              String
-  receiveDate           DateTime?
+  receiveDate           DateTime
   expiryDate            DateTime?
   openingDate           DateTime?
 
@@ -111,8 +110,8 @@ model UoM {
 
   containers        Container[]
 
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 enum UoMCategory {
@@ -124,7 +123,7 @@ enum UoMCategory {
 model Project {
   id          String   @id @default(cuid())
   name        String
-  code        String   @unique // Project code
+  code        String   @unique
   description String?
   startDate   DateTime?
   endDate     DateTime?
@@ -154,22 +153,22 @@ model Employee {
 
 // Usage logging (audit trail)
 model UsageLog {
-  id          String   @id @default(cuid())
+  id              String   @id @default(cuid())
   
-  container      Container   @relation(fields: [containerId], references: [id], onDelete: Cascade)
-  containerId    String
+  container       Container   @relation(fields: [containerId], references: [id], onDelete: Cascade)
+  containerId     String
   
-  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  projectId   String
+  project         Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId       String
+
+  employee        Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employeeId      String
+
+  amountUsed      Float    // Amount consumed
+  usageDate       DateTime @default(now())
+  notes           String?  // Analysis notes or purpose
   
-  employee    Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
-  employeeId  String
-  
-  amountUsed  Float    // Amount consumed
-  usageDate   DateTime @default(now())
-  notes       String?  // Analysis notes or purpose
-  
-  createdAt   DateTime @default(now())
+  createdAt       DateTime @default(now())
   
   @@index([containerId])
   @@index([projectId])

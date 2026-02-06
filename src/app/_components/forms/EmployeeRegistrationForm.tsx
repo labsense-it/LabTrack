@@ -84,7 +84,7 @@ export function EmployeeRegistrationForm() {
 
         {/* Position */}
         <div className="mb-4">
-            <label className="mb-2 block ">Position </label>
+            <label className="mb-2 block ">Position <span className="text-red-400">*</span> </label>
             <input
                 type="text"
                 value={formData.position}

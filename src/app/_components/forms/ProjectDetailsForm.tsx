@@ -89,27 +89,13 @@ export default function ProjectDetailsForm({ project }: {
                     required
                 />
                 <p className="mt-1 text-xs text-blue-900/60">
-                    Internal project identification code.
+                    Internal project identification code
                 </p>
-            </div>
-
-            {/* Description */}
-            <div className="mb-6">
-                <label className="mb-2 block text-sm font-medium">
-                    Project Description / Details
-                </label>
-                <textarea
-                    value={formData.description ?? ""}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full rounded-lg bg-blue-50 p-2 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    rows={3}
-                    placeholder="Optional description about this project..."
-                />
             </div>
 
             {/* Start Date */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     Start Date
                 </label>
                 <input
@@ -122,7 +108,7 @@ export default function ProjectDetailsForm({ project }: {
 
             {/* End Date */}
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block ">
                     End Date
                 </label>
                 <input
@@ -135,8 +121,8 @@ export default function ProjectDetailsForm({ project }: {
 
             {/* Project Lead */}
             <div className="mb-6">
-                <label className="mb-2 block text-sm font-medium">
-                    Project Lead 
+                <label className="mb-2 block">
+                    Project Lead <span className="text-red-400">*</span>
                 </label>
                 <select
                     value={formData.employeeId ?? ""}
@@ -151,6 +137,20 @@ export default function ProjectDetailsForm({ project }: {
                         </option>
                     ))}
                 </select>
+            </div>
+
+            {/* Description */}
+            <div className="mb-6">
+                <label className="mb-2 block ">
+                    Project Description / Details
+                </label>
+                <textarea
+                    value={formData.description ?? ""}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    className="w-full rounded-lg bg-blue-50 p-2 focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    rows={3}
+                    placeholder="Optional description about this project..."
+                />
             </div>
 
             <div className="row flex gap-20">

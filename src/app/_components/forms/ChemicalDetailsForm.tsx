@@ -70,27 +70,25 @@ export default function ChemicalDetailsForm({ chemical }: {
 
             {/* CAS Number */}
             <div className="mb-4">
-                <label className="mb-2 block ">CAS Number <span className="text-red-400">*</span> </label>
+                <label className="mb-2 block ">CAS Number </label>
                 <input
                     type="text"
                     value={formData.casNumber}
                     onChange={(e) => setFormData({ ...formData, casNumber: e.target.value })}
                     className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="e.g. 64-17-5"
-                    required
                 />
             </div>
 
             {/* Category */}
             <div className="mb-4">
-                <label className="mb-2 block ">Category <span className="text-red-400">*</span> </label>
+                <label className="mb-2 block ">Category </label>
                 <input
                     type="text"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="e.g., Solvent, Reagent, Standard"
-                    required
                 />
             </div>  
 

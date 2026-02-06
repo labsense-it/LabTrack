@@ -15,6 +15,7 @@ export default function UsageHistoryPage() {
     const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
     const [searchQuery, setSearchQuery] = useState("");
     const [projectFilter, setProjectFilter] = useState<string>("all");
+    const [dateFilter, setDateFilter] = useState<string>("");  // New date filter
 
     const handleSort = (field: SortField) => {
         if (sortField === field) {
@@ -40,7 +41,11 @@ export default function UsageHistoryPage() {
                 projectFilter === "all" || 
                 log.project.id === projectFilter;
 
-            return matchesSearch && matchesProject;
+            // Date filter - compare dates without time
+            const matchesDate = !dateFilter || 
+                new Date(log.usageDate).toISOString().split('T')[0] === dateFilter;
+
+            return matchesSearch && matchesProject && matchesDate;
         });
 
         // Sort
@@ -77,7 +82,7 @@ export default function UsageHistoryPage() {
             if (aValue > bValue) return sortDirection === "asc" ? 1 : -1;
             return 0;
         });
-    }, [usageLogs, sortField, sortDirection, searchQuery, projectFilter]);
+    }, [usageLogs, sortField, sortDirection, searchQuery, projectFilter, dateFilter]);
 
     const SortIcon = ({ field }: { field: SortField }) => {
         if (sortField !== field) {
@@ -103,12 +108,12 @@ export default function UsageHistoryPage() {
             <div className="container mx-auto px-4 py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <h1 className="text-3xl font-bold">Usage History</h1>
-                        <Link
-                            href="/analytics"
-                            className="rounded-lg bg-green-600 px-4 py-2 text-center text-white transition hover:bg-green-700"
-                        >
-                            Show Analytics
-                        </Link>
+                    <Link
+                        href="/analytics"
+                        className="rounded-lg bg-green-600 px-4 py-2 text-center text-white transition hover:bg-green-700"
+                    >
+                        Show Analytics
+                    </Link>
                 </div>
 
                 {/* Filters */}
@@ -117,9 +122,19 @@ export default function UsageHistoryPage() {
                     <div className="flex-1">
                         <input
                             type="text"
-                            placeholder="Search by chemical, container, project, or employee..."
+                            placeholder="Search by chemical, container, project, or employee"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full rounded-lg border border-blue-200 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                    </div>
+
+                    {/* Date Filter */}
+                    <div className="w-full md:w-48">
+                        <input
+                            type="date"
+                            value={dateFilter}
+                            onChange={(e) => setDateFilter(e.target.value)}
                             className="w-full rounded-lg border border-blue-200 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         />
                     </div>
@@ -139,6 +154,20 @@ export default function UsageHistoryPage() {
                             ))}
                         </select>
                     </div>
+
+                    {/* Clear Filters Button (optional) */}
+                    {(searchQuery || dateFilter || projectFilter !== "all") && (
+                        <button
+                            onClick={() => {
+                                setSearchQuery("");
+                                setDateFilter("");
+                                setProjectFilter("all");
+                            }}
+                            className="rounded-lg border border-blue-300 px-4 py-2 text-sm text-blue-900 transition hover:bg-blue-50"
+                        >
+                            Clear
+                        </button>
+                    )}
 
                     {/* Results Count */}
                     <div className="flex items-center text-sm text-blue-900/70">

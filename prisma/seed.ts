@@ -1,4 +1,4 @@
-import { PrismaClient, UoMCategory } from "@prisma/client";
+import { CurrancyCategory, PrismaClient, UoMCategory } from "@prisma/client";
 import { symbol } from "zod";
 
 const prisma = new PrismaClient();
@@ -9,7 +9,7 @@ async function main() {
   // 1. Seed Chemicals
   console.log("Seeding chemicals...");
   const ethanol = await prisma.chemical.upsert({
-    where: { casNumber: "64-17-5" },
+    where: { name: "Ethanol" },
     update: {},
     create: {
       name: "Ethanol",
@@ -19,7 +19,7 @@ async function main() {
   });
 
   const acetone = await prisma.chemical.upsert({
-    where: { casNumber: "67-64-1" },
+    where: { name: "Acetone" },
     update: {},
     create: {
       name: "Acetone",
@@ -29,7 +29,7 @@ async function main() {
   });
 
   const hcl = await prisma.chemical.upsert({
-    where: { casNumber: "7647-01-0" },
+    where: { name: "Hydrochloric Acid" },
     update: {},
     create: {
       name: "Hydrochloric Acid",
@@ -39,7 +39,7 @@ async function main() {
   });
 
   const nacl = await prisma.chemical.upsert({
-    where: { casNumber: "7647-14-5" },
+    where: { name: "Sodium Chloride" },
     update: {},
     create: {
       name: "Sodium Chloride",
@@ -218,6 +218,8 @@ async function main() {
       initialAmount: 2500,
       currentAmount: 2500,
       uomId: mL.id,
+      unitPrice: 10,
+      currency: CurrancyCategory.EUR,
       location: "Cabinet A1-Shelf 2",
     },
   });
@@ -236,6 +238,8 @@ async function main() {
       initialAmount: 1000,
       currentAmount: 450,
       uomId: mL.id,
+      unitPrice: 15,
+      currency: CurrancyCategory.EUR,
       location: "Cabinet A1-Shelf 3",
     },
   });
@@ -254,6 +258,8 @@ async function main() {
       initialAmount: 500,
       currentAmount: 0,
       uomId: mL.id,
+      unitPrice: 20,
+      currency: CurrancyCategory.EUR,
       location: "Acid Cabinet",
     },
   });
@@ -271,6 +277,8 @@ async function main() {
       initialAmount: 5000,
       currentAmount: 5000,
       uomId: g.id,
+      unitPrice: 100,
+      currency: CurrancyCategory.EUR,
       location: "Cabinet B2-Shelf 1",
     },
   });

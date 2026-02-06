@@ -5,8 +5,8 @@ import { api } from "~/trpc/react";
 
 export default function AnalyticsPage() {
     const [dateRange, setDateRange] = useState({
-        startDate: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString().split('T')[0],
-        endDate: new Date().toISOString().split('T')[0],
+        startDate: "",
+        endDate: "",
     });
     const [selectedProject, setSelectedProject] = useState<string>("all");
     const [selectedChemical, setSelectedChemical] = useState<string>("all");
@@ -30,14 +30,17 @@ export default function AnalyticsPage() {
     */
 
     // Calculate totals
+// Update totals calculation
     const totals = useMemo(() => {
-        if (!usageData) return { projects: 0, chemicals: 0, usages: 0 };
+        if (!usageData) return { projects: 0, chemicals: 0, usages: 0, totalExpense: 0 };
 
         const uniqueChemicals = new Set();
         let totalUsages = 0;
+        let totalExpense = 0;
 
         usageData.forEach(project => {
             totalUsages += project.totalUsage;
+            totalExpense += project.totalExpense || 0;
             Object.keys(project.chemicals).forEach(chemId => {
                 uniqueChemicals.add(chemId);
             });
@@ -47,6 +50,7 @@ export default function AnalyticsPage() {
             projects: usageData.length,
             chemicals: uniqueChemicals.size,
             usages: totalUsages,
+            totalExpense: totalExpense,
         };
     }, [usageData]);
 
@@ -129,9 +133,15 @@ export default function AnalyticsPage() {
                         <p className="text-sm text-blue-900/70">Chemicals Used</p>
                         <p className="text-3xl font-bold">{totals.chemicals}</p>
                     </div>
+                    {/*
                     <div className="rounded-lg bg-white p-6 shadow">
                         <p className="text-sm text-blue-900/70">Total Usages</p>
                         <p className="text-3xl font-bold">{totals.usages}</p>
+                    </div>
+                    */}
+                    <div className="rounded-lg bg-white p-6 shadow">
+                        <p className="text-sm text-blue-900/70">Total Expense</p>
+                        <p className="text-3xl font-bold">{totals.totalExpense.toFixed(2)} €</p>
                     </div>
                 </div>
 
@@ -189,8 +199,9 @@ export default function AnalyticsPage() {
                                                 <tr>
                                                     <th className="px-4 py-2 text-left text-sm font-semibold">Chemical</th>
                                                     <th className="px-4 py-2 text-left text-sm font-semibold">CAS Number</th>
-                                                    <th className="px-4 py-2 text-right text-sm font-semibold">Total Amount</th>
+                                                    <th className="px-4 py-2 text-right text-sm font-semibold">Total Amount Used</th>
                                                     <th className="px-4 py-2 text-right text-sm font-semibold">Usage Count</th>
+                                                    <th className="px-4 py-2 text-right text-sm font-semibold">Total Expenses</th>
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-blue-100">
@@ -206,8 +217,20 @@ export default function AnalyticsPage() {
                                                         <td className="px-4 py-3 text-right text-sm">
                                                             {chemData.usageCount}
                                                         </td>
+                                                        <td className="px-4 py-3 text-right text-sm text-green-700">
+                                                            {chemData.totalExpense.toFixed(2)} €
+                                                        </td>
                                                     </tr>
                                                 ))}
+                                                {/* Total project expenses row */}
+                                                <tr className="bg-blue-100 font-semibold">
+                                                    <td colSpan={4} className="px-4 py-3 text-right text-sm">
+                                                        Project Total:
+                                                    </td>
+                                                    <td className="px-4 py-3 text-right text-sm text-green-700">
+                                                        {projectData.totalExpense.toFixed(2)} €
+                                                    </td>
+                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>

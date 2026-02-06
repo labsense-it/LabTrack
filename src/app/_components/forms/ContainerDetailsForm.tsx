@@ -18,6 +18,7 @@ export default function ContainerDetailsForm({ container, uom }: {
         lotNumber: container.lotNumber,
         supplier: container.supplier,
         initialAmount: container.initialAmount,
+        unitPrice: container.unitPrice,
         expiryDate: formatDateForInput(container.expiryDate),
         receiveDate: formatDateForInput(container.receiveDate),
         openingDate: formatDateForInput(container.openingDate),
@@ -56,6 +57,7 @@ export default function ContainerDetailsForm({ container, uom }: {
                 id: container.id, 
                 ...formData, 
                 currentAmount: container.currentAmount,
+                unitPrice: container.unitPrice,
                 expiryDate: formData.expiryDate ? new Date(formData.expiryDate) : null,
                 receiveDate: new Date(formData.receiveDate),
                 openingDate: formData.openingDate ? new Date(formData.openingDate) : null,
@@ -143,6 +145,38 @@ export default function ContainerDetailsForm({ container, uom }: {
                         <div className="w-full rounded-lg bg-blue-200 p-2 text-blue-900">
                             {uom.symbol}
                         </div>
+                </div>
+            </div>
+
+            {/* Unit Price and Currency */}
+            <div className="mb-4 grid grid-cols-2 gap-4">
+                <div>
+                    <label className="mb-2 block  ">
+                        Unit Price <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        step="1"
+                        min="0"
+                        value={formData.unitPrice ?? ""}
+                        onChange={(e) => setFormData({ ...formData, unitPrice: e.target.value ? parseFloat(e.target.value) : null })}
+                        className="w-full rounded-lg bg-blue-50 p-2   focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="10"
+                        required
+                    />
+                </div>
+                <div>
+                    <label className="mb-2 block  ">
+                        Currency
+                    </label>
+                    <select
+                        value="EUR"
+                        disabled
+                        className="w-full rounded-lg bg-blue-200 p-2  focus:bg-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                    <input type="hidden" name="currency" value="EUR" />
                 </div>
             </div>
 

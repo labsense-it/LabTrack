@@ -91,6 +91,9 @@ model Container {
   uom                   UoM @relation(fields: [uomId], references: [id])
   uomId                 String
 
+  unitPrice             Float?
+  currency              CurrancyCategory @default(EUR)
+
   location              String?  // Storage location in lab
 
   usageLogs             UsageLog[]
@@ -118,6 +121,11 @@ enum UoMCategory {
   VOLUME
   MASS
   COUNT
+}
+
+enum CurrancyCategory {
+  EUR
+  USD
 }
 
 model Project {

@@ -7,10 +7,10 @@ export default function Navbar() {
     const pathname = usePathname();
 
     const links = [
-        { name: "Chemicals", href: "/chemicals" },
-        { name: "Containers", href: "/containers" },
-        { name: "Projects", href: "/projects" },
-        { name: "Employees", href: "/employees" },
+        { name: "Chemicals", href: "/chemical" },
+        { name: "Containers", href: "/container" },
+        { name: "Projects", href: "/project" },
+        { name: "Employees", href: "/employee" },
         /* { name: "Analytics", href: "/analytics" }, */
         { name: "Usage History", href: "/usage/history" },
     ];

@@ -1,4 +1,4 @@
-import { UsageLogForm } from "~/app/_components/forms/UsageLogForm";
+import { UsageLogForm } from "~/app/_components/forms/usage/UsageLogForm";
 
 export default function LogUsagePage() {
     return (

@@ -46,7 +46,7 @@ export default function HomePage() {
               <span className="font-semibold">Log Usage</span>
             </Link>
             <Link
-              href="/containers/register"
+              href="/container/register"
               className="flex flex-col items-center rounded-lg bg-green-600 p-6 text-white transition hover:bg-green-700"
             >
               <svg className="mb-2 h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,7 +55,7 @@ export default function HomePage() {
               <span className="font-semibold">Add Container</span>
             </Link>
             <Link
-              href="/chemicals/register"
+              href="/chemical/register"
               className="flex flex-col items-center rounded-lg bg-purple-600 p-6 text-white transition hover:bg-purple-700"
             >
               <svg className="mb-2 h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ export default function HomePage() {
                       {stats.expiredContainers} container{stats.expiredContainers !== 1 ? 's have' : ' has'} expired and should be disposed of properly.
                     </p>
                   </div>
-                  <Link href="/containers?status=EXPIRED" className="rounded bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">
+                  <Link href="/container?status=EXPIRED" className="rounded bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">
                     View
                   </Link>
                 </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
                       {stats.emptyContainers} container{stats.emptyContainers !== 1 ? 's are' : ' is'} empty and should be disposed of properly.
                     </p>
                   </div>
-                  <Link href="/containers?status=EMPTY" className="rounded bg-yellow-600 px-4 py-2 text-sm font-semibold text-white hover:bg-yellow-700">
+                  <Link href="/container?status=EMPTY" className="rounded bg-yellow-600 px-4 py-2 text-sm font-semibold text-white hover:bg-yellow-700">
                     View
                   </Link>
                 </div>
@@ -196,19 +196,19 @@ export default function HomePage() {
 
         {/* Quick Links */}
         <div className="grid gap-4 md:grid-cols-3">
-          <Link href="/chemicals" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
+          <Link href="/chemical" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
             <h3 className="mb-2 text-lg font-semibold">Chemicals</h3>
             <p className="text-sm text-blue-900/70">
               View and manage all registered chemicals in the inventory.
             </p>
           </Link>
-          <Link href="/containers" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
+          <Link href="/container" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
             <h3 className="mb-2 text-lg font-semibold">Containers</h3>
             <p className="text-sm text-blue-900/70">
               Track individual container stock levels and expiry dates.
             </p>
           </Link>
-          <Link href="/projects" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
+          <Link href="/project" className="rounded-lg bg-white p-6 shadow transition hover:bg-blue-50">
             <h3 className="mb-2 text-lg font-semibold">Projects</h3>
             <p className="text-sm text-blue-900/70">
               Manage research projects and track chemical usage per project.
